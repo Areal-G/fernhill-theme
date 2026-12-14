@@ -304,6 +304,33 @@
           "label": "Photo darkening"
         }
       }
+    },
+    "values_row": {
+      "blocks": {
+        "value": {
+          "name": "Value",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options": {
+                "people": "People",
+                "shield": "Shield",
+                "sync": "Washing",
+                "tag": "Price tag",
+                "truck": "Delivery",
+                "undo": "Returns"
+              }
+            },
+            "text": {
+              "label": "Text"
+            },
+            "title": {
+              "label": "Title"
+            }
+          }
+        }
+      },
+      "name": "Values row"
     }
   },
   "settings_schema": {

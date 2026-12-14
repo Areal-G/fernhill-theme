@@ -189,7 +189,38 @@
         "articles_to_show": 3,
         "link_label": "All stories"
       }
+    },
+    "values": {
+      "type": "values-row",
+      "settings": {},
+      "blocks": {
+        "repairs": {
+          "type": "value",
+          "settings": {
+            "icon": "shield",
+            "title": "Free repairs for a year",
+            "text": "Torn pocket or loose button? Send it back, we fix it."
+          }
+        },
+        "washes": {
+          "type": "value",
+          "settings": {
+            "icon": "sync",
+            "title": "Washes at 60°C",
+            "text": "Tested for 100 hot washes without fading or shrinking."
+          }
+        },
+        "sizes": {
+          "type": "value",
+          "settings": {
+            "icon": "people",
+            "title": "Sizes XS to 4XL",
+            "text": "Every cut in every size, with a fit guide on each page."
+          }
+        }
+      },
+      "block_order": ["repairs", "washes", "sizes"]
     }
   },
-  "order": ["hero", "categories", "best_sellers", "team_band", "tested", "journal"]
+  "order": ["hero", "categories", "best_sellers", "team_band", "tested", "journal", "values"]
 }
