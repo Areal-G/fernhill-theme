@@ -28,6 +28,14 @@ export interface Engine {
   bundles: Bundles;
 }
 
+/**
+ * liquidjs looks up a variable that no scope defines on the globals object, and reads `size`, `first`
+ * and `last` of an object as its key count and its first and last entries. A snippet's unset optional
+ * `size` argument then printed the number of globals instead of nothing, as Shopify does. Defining the
+ * three names as nil on the globals keeps a snippet's scope to its own arguments.
+ */
+const UNSET_LOOKUP_NAMES = { size: undefined, first: undefined, last: undefined };
+
 export function createEngine(options: EngineOptions): Engine {
   const bundles = new Bundles();
   const liquid = new Liquid({
@@ -36,7 +44,7 @@ export function createEngine(options: EngineOptions): Engine {
     extname: '.liquid',
     strictFilters: true,
     ownPropertyOnly: false,
-    globals: options.globals,
+    globals: { ...options.globals, ...UNSET_LOOKUP_NAMES },
   });
 
   const filters: Record<string, FilterImplOptions> = {

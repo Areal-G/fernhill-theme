@@ -81,8 +81,7 @@
                       name: 'updates[]',
                       value: item.quantity,
                       min: 0,
-                      item: item.product.title,
-                      size: 'small'
+                      item: item.product.title
                     %}
                     <a href="{{ item.url_to_remove }}" class="cart-line__remove" data-remove>
                       {{- 'sections.main_cart.remove' | t -}}

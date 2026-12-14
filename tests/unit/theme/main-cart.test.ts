@@ -33,6 +33,8 @@ describe('main-cart', () => {
       '<label class="visually-hidden" for="Quantity-template--cart__main-1">Quantity of Line cook cap</label>',
     );
     expect(html).toMatch(/name="updates\[\]" value="4" min="0"/);
+    // The bag's steppers use the snippet's default, small size.
+    expect(html.match(/<quantity-input class="quantity quantity--small">/g)).toHaveLength(2);
     expect(html).toContain(
       '<a href="/cart/change?line=2&quantity=0" class="cart-line__remove" data-remove>Remove<span class="visually-hidden"> Wool scarf</span></a>',
     );
