@@ -2,28 +2,50 @@
 
 A Shopify Online Store 2.0 theme for **Fernhill Supply Co.**, a demo shop that sells kitchen workwear and tools.
 It works with the Staff Store app: staff sign in, see the staff-only uniforms and pay from an allowance that the
-app keeps.
+app keeps. Version 0.1.0; see [CHANGELOG.md](CHANGELOG.md).
 
-| Desktop                                     | Phone                                     |
-| ------------------------------------------- | ----------------------------------------- |
-| ![Page not found](docs/img/404-desktop.png) | ![Page not found](docs/img/404-phone.png) |
+| Page                         | Desktop                                                    | Phone                                                    |
+| ---------------------------- | ---------------------------------------------------------- | -------------------------------------------------------- |
+| Home, signed in as staff     | ![Home](docs/img/home-staff-desktop.png)                   | ![Home](docs/img/home-staff-phone.png)                   |
+| Collection                   | ![Collection](docs/img/collection-desktop.png)             | ![Collection](docs/img/collection-phone.png)             |
+| Staff collection, signed out | ![Staff collection](docs/img/collection-staff-desktop.png) | ![Staff collection](docs/img/collection-staff-phone.png) |
+| Product, signed in as staff  | ![Product](docs/img/product-staff-desktop.png)             | ![Product](docs/img/product-staff-phone.png)             |
+| Bag with a staff limit error | ![Bag with an error](docs/img/cart-cap-error-desktop.png)  | ![Bag with an error](docs/img/cart-cap-error-phone.png)  |
+| Account                      | ![Account](docs/img/account-desktop.png)                   | ![Account](docs/img/account-phone.png)                   |
+| Journal                      | ![Journal](docs/img/blog-desktop.png)                      | ![Journal](docs/img/blog-phone.png)                      |
 
-The pictures in `docs/img` come from `npm run screenshots`, one per preview route and screen size.
+`npm run screenshots` takes these pictures, one per preview route and screen size, into `docs/img`.
 
 ## How the theme and the Staff Store app split the work
 
-The app owns everything about allowances. The theme gives it room and reads one customer tag.
+The app owns everything about allowances. The theme gives it room, reads one customer tag and shows the errors the
+cart returns.
 
-- **App blocks.** The product, cart, collection and account sections accept `@app` blocks. In a real shop the app's
-  theme app extension renders "Paid from your staff allowance" on the product page, the allowance line in the bag and
-  the allowance card on the account page.
+- **App blocks.** These sections accept `@app` blocks and print them where the app expects them:
+
+  | Page       | Section                                    | What the Staff Store app puts there                                   |
+  | ---------- | ------------------------------------------ | --------------------------------------------------------------------- |
+  | Home       | `hero`, `team-band`                        | The "Team store" card on the photos and the "My staff allowance" card |
+  | Product    | `main-product`                             | "Paid from your staff allowance" under the size buttons               |
+  | Bag        | `main-cart`                                | The allowance line in the order summary                               |
+  | Collection | `main-collection-staff`, `main-collection` | The allowance card on the staff collection; a free slot on others     |
+  | Account    | `main-account`                             | The allowance card above the orders                                   |
+
 - **App embed.** The "$177 to spend" pill in the header is the app's embed. The header only leaves a slot for it
   (`data-app-slot="header"`); the theme draws no pill of its own.
 - **Staff-only products.** A product is staff only when it belongs to a collection that uses the `collection.staff`
-  template. Customers whose tags include the theme setting **Staff customer tag** (default `staff-store`) see those
-  products and their prices; everyone else sees "Staff only", "Staff price" and a sign-in prompt. This hiding is only
-  a courtesy: the app's cart validation Function blocks checkout for anyone who is not staff, and that is the
-  security boundary.
+  template. Customers whose tags include the theme setting **Staff customer tag** (`staff_tag`, default
+  `staff-store`) see those products and their prices; everyone else sees "Staff only", "Staff price" and a sign-in
+  prompt. `snippets/staff-customer.liquid` is the one place that reads the setting.
+- **Cart errors.** The app's limits reach the theme as Ajax Cart API errors: a `422` from `/cart/change.js` or
+  `/cart/add.js` with a `description` such as "You can buy up to 3 with your staff account." The bag shows it under
+  that line, keeps the quantity the shopper asked for and holds the Check out button until the line is fixed. The
+  product page shows add-to-bag errors next to its button.
+- **Checkout is the real boundary.** Hiding staff products and prices in the theme is a courtesy. The app's cart
+  validation Function blocks checkout for anyone who is not staff or who is over a limit, whatever the theme shows.
+- **Header bag count.** The header's bag link carries `data-cart-bag` and its count `data-cart-count`. Cart scripts
+  (the theme's, or an app's) find the link by `[data-cart-bag]` and replace it with the header section's fresh HTML;
+  a unit test fails if the header loses either hook.
 
 ## Theme settings
 
@@ -51,18 +73,26 @@ npm run check           # everything below, in order
 | `npm run lint`        | Theme Check (zero offenses), ESLint, Stylelint and Prettier, all with no warnings |
 | `npm run typecheck`   | `tsc` over the tools and tests, and `checkJs` over `assets/*.js`                  |
 | `npm test`            | Vitest: Liquid shims, fixtures, renderer, snippets, sections and theme scripts    |
-| `npm run test:e2e`    | Playwright at 1440 and 390 pixels wide, with an axe check on every route          |
+| `npm run test:e2e`    | Playwright at 1440 and 390 pixels wide (and 768 for the tablet check), with axe   |
 | `npm run screenshots` | Full-page pictures of every route into `docs/img`                                 |
+
+At 0.1.0, `npm run check` runs Theme Check with no offenses, 611 Vitest tests in 50 files, 226 Playwright tests
+(desktop and phone, including 28 tablet-width checks; 50 more are skipped where a test belongs to one size only) and 58
+screenshots.
 
 CI runs `npm run check` on every push and pull request (`.github/workflows/ci.yml`).
 
 ## How the preview works
 
-Shopify renders Liquid on its servers, so the tests render the theme locally instead. `tools/preview` runs the theme
+Shopify renders Liquid on its servers, so the preview renders the theme with sample shop data instead. `tools/preview` runs the theme
 through [liquidjs](https://liquidjs.com) with small, tested stand-ins for Shopify's tags and filters (`section`,
-`sections`, `render`, `form`, `paginate`, `t`, `money`, `image_url`, `image_tag`, `font_face` and others). Store data
-comes from JSON files in `fixtures/`. App blocks and the app embed are drawn by stubs in `tools/preview/app-stubs`,
+`sections`, `render`, `form`, `paginate`, `t`, `money`, `image_url`, `image_tag`, `font_face` and others). The sample
+shop data comes from JSON files in `fixtures/`. App blocks and the app embed are drawn by stubs in `tools/preview/app-stubs`,
 which exist only in the preview and never ship with the theme.
+
+Like Shopify, the preview server answers `?section_id=<id>` on any route with only that section's HTML (the Section
+Rendering API), so the theme's scripts and the end-to-end tests fetch real section markup. Only the Ajax Cart API
+(`/cart/*.js`) is answered inside the tests.
 
 The preview does not run Shopify's logic: it shows the state a route describes (a signed-in customer, a cart, a
 filtered URL) but does not filter, sort or check out.
@@ -70,18 +100,22 @@ filtered URL) but does not filter, sort or check out.
 ## Folders
 
 ```text
-assets/        base.css, one CSS file per section, and the scripts (custom elements, loaded with defer)
-config/        settings_schema.json and settings_data.json
-layout/        theme.liquid
-locales/       en.default.json (storefront text) and en.default.schema.json (editor labels)
-sections/      sections and the header and footer groups
-snippets/      icon, image, button, price, product-card and theme-styles
-templates/     JSON templates
-fixtures/      store data for the preview, one JSON file per product, collection, cart, customer, page and blog
-tools/         the preview renderer, its route list and server, and the Theme Check runner
-tests/unit/    Vitest tests; tests/unit/assets runs theme scripts in happy-dom
-tests/e2e/     Playwright tests and the axe helper
-docs/          screenshots and CONTRIBUTING.md
+assets/            base.css (tokens and shared rules such as .pill, .panel, .card-link), one CSS file per section
+                   or component, and 13 scripts: custom elements and helpers, loaded as modules with defer
+config/            settings_schema.json and settings_data.json
+layout/            theme.liquid
+locales/           en.default.json (storefront text) and en.default.schema.json (editor labels)
+sections/          28 sections, including the header and footer groups
+snippets/          shared pieces: product-card, article-card, price, image, icon, button, breadcrumbs, pagination,
+                   facets, variant-picker, quantity-input, form-errors, staff-customer and theme-styles
+templates/         JSON templates, including collection.staff and customers/*
+fixtures/          sample shop data for the preview: products, collections, carts, customers, pages and blogs
+tools/preview/     the renderer, Shopify tag and filter stand-ins, routes, app stubs and the preview server
+tools/             also the Theme Check runner
+tests/unit/        Vitest: preview, fixtures, Liquid tags, every section and snippet, and the scripts in happy-dom
+tests/e2e/         Playwright: behaviour, axe, layout shift and the tablet width
+tests/screenshots/ the specs that take docs/img
+docs/              screenshots and CONTRIBUTING.md
 ```
 
 ## Adding a page

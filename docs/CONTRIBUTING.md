@@ -21,19 +21,26 @@ Shared files that every area touches, and how to change them without conflicts:
 - **`fixtures/`**: one file per resource, so new products or collections never touch someone else's file.
 - **`tools/preview/routes/`**: one file per area (`home.ts`, `collections.ts`, `product.ts`, ...). The loader picks up
   every file in the folder.
-- **Shared snippets** (`product-card`, `price`, `image`, `button`, `icon`): ask the foundation area before changing
-  their output; the snippet tests pin it to boards S1 and S2.
+- **Shared snippets** (`product-card`, `price`, `image`, `button`, `icon`, `breadcrumbs`, `pagination`,
+  `staff-customer`): ask the foundation area before changing their output; the snippet tests pin it to boards S1 and
+  S2. `staff-customer` is the one place that decides who counts as staff.
 
 ## Sections and CSS
 
 - One CSS file per section, named `section-<section-name>.css`, loaded at the top of the section with
   `{{ 'section-<name>.css' | asset_url | stylesheet_tag }}`. Shared components get `component-<name>.css`; the product
   card's is `component-product-card.css`, which any section that renders cards must load.
+- Before writing a new rule, check `base.css` for a shared one: `.pill` (its selected look covers `aria-current`,
+  `aria-pressed` and `aria-selected`), `.panel` for cream summary cards, `.card-link` for a title link that covers its whole card, `.media` and
+  `.heading`.
 - Use the tokens in `assets/base.css` (`--color-*`, `--space-*`, `--radius-*`, `--font-size-*`, `--weight-*`). Hex
   colours are only allowed in `base.css`; Stylelint rejects them elsewhere. Class names follow BEM:
   `.block__element--modifier`.
-- Scripts are custom elements in `assets/<name>.js`, loaded with `defer`, typed with JSDoc and checked by
-  `tsc --checkJs`. The page must work without them where Shopify allows it. Unit tests go in `tests/unit/assets` with
+- Scripts are custom elements in `assets/<name>.js`, loaded with `type="module" defer`, typed with JSDoc and checked by
+  `tsc --checkJs`. Shared helpers are modules too (`focus-trap.js`, `section-html.js`). The page must work without
+  scripts where Shopify allows it. Swap a control for its no-script form with `@media (scripting: none)` or
+  `(scripting: enabled)`, never `:defined` or a class the script adds, so nothing moves when the script starts (the
+  layout-shift spec checks every route). Unit tests go in `tests/unit/assets` with
   `// @vitest-environment happy-dom`; behaviour across the page goes in Playwright.
 - Every visible string goes through `t`. Images use the `image` snippet (or `image_url` and `image_tag` with widths
   and sizes), sit in a fixed-ratio `.media` frame and load lazily below the fold.
