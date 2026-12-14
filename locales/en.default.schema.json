@@ -48,6 +48,31 @@
         }
       }
     },
+    "featured_collection": {
+      "blocks": {
+        "collection": {
+          "name": "Collection tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "info": "Leave empty to use the collection's title. With two or more collections, shoppers switch between them with tabs.",
+              "label": "Tab label"
+            }
+          }
+        }
+      },
+      "name": "Featured collection",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "products_to_show": {
+          "label": "Products per collection"
+        }
+      }
+    },
     "footer": {
       "blocks": {
         "link_list": {

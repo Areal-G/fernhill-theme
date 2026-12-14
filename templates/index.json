@@ -68,7 +68,45 @@
         }
       },
       "block_order": ["workwear", "kitchen", "coffee", "tools"]
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Best sellers this month",
+        "products_to_show": 4
+      },
+      "blocks": {
+        "all": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
+            "label": "All"
+          }
+        },
+        "workwear": {
+          "type": "collection",
+          "settings": {
+            "collection": "workwear",
+            "label": ""
+          }
+        },
+        "kitchen": {
+          "type": "collection",
+          "settings": {
+            "collection": "kitchen",
+            "label": ""
+          }
+        },
+        "coffee": {
+          "type": "collection",
+          "settings": {
+            "collection": "coffee",
+            "label": ""
+          }
+        }
+      },
+      "block_order": ["all", "workwear", "kitchen", "coffee"]
     }
   },
-  "order": ["hero", "categories"]
+  "order": ["hero", "categories", "best_sellers"]
 }

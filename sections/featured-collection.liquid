@@ -1,0 +1,116 @@
+{{ 'component-section-heading.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-tabs.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign heading_id = 'FeaturedCollection-' | append: section.id
+  assign tab_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign tab_count = tab_count | plus: 1
+    endif
+  endfor
+-%}
+
+<collection-tabs class="featured-collection page-width">
+  <div class="section-heading">
+    <h2 id="{{ heading_id }}" class="heading heading--md">{{ section.settings.heading | escape }}</h2>
+    {%- if tab_count > 1 -%}
+      <div class="featured-collection__tabs" role="tablist" aria-labelledby="{{ heading_id }}">
+        {%- assign first_tab = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.collection == blank %}{% continue %}{% endif -%}
+          <button
+            type="button"
+            role="tab"
+            id="{{ section.id }}-tab-{{ block.id }}"
+            class="pill featured-collection__tab"
+            aria-selected="{{ first_tab }}"
+            aria-controls="{{ section.id }}-panel-{{ block.id }}"
+            tabindex="{% if first_tab %}0{% else %}-1{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.label | default: block.settings.collection.title | escape -}}
+          </button>
+          {%- assign first_tab = false -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- assign first_panel = true -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.collection == blank %}{% continue %}{% endif -%}
+    <div
+      id="{{ section.id }}-panel-{{ block.id }}"
+      class="featured-collection__panel"
+      {% if tab_count > 1 %}
+        role="tabpanel" aria-labelledby="{{ section.id }}-tab-{{ block.id }}"
+      {% endif %}
+      {% unless first_panel %}
+        hidden
+      {% endunless %}
+    >
+      <ul class="featured-collection__grid" role="list">
+        {%- for product in block.settings.collection.products limit: section.settings.products_to_show -%}
+          <li>
+            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- assign first_panel = false -%}
+  {%- endfor -%}
+</collection-tabs>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured_collection.settings.heading.label",
+      "default": "Best sellers this month"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:sections.featured_collection.settings.products_to_show.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.featured_collection.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.featured_collection.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.featured_collection.blocks.collection.settings.label.label",
+          "info": "t:sections.featured_collection.blocks.collection.settings.label.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_collection.name",
+      "blocks": [{ "type": "collection" }]
+    }
+  ]
+}
+{% endschema %}
