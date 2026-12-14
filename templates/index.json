@@ -106,7 +106,45 @@
         }
       },
       "block_order": ["all", "workwear", "kitchen", "coffee"]
+    },
+    "team_band": {
+      "type": "team-band",
+      "settings": {
+        "eyebrow": "For restaurants, hotels and caterers",
+        "heading": "Give your whole team their own store.",
+        "button_label": "Set up a team store",
+        "button_link": "shopify://pages/for-teams",
+        "button_2_label": "Sign in as staff",
+        "button_2_link": "/account/login",
+        "image": "shopify://shop_images/team.jpg",
+        "overlay_opacity": 60
+      },
+      "blocks": {
+        "allowance": {
+          "type": "item",
+          "settings": {
+            "text": "An allowance per person that resets each quarter"
+          }
+        },
+        "uniforms": {
+          "type": "item",
+          "settings": {
+            "text": "Uniforms only your staff can see and order"
+          }
+        },
+        "invoice": {
+          "type": "item",
+          "settings": {
+            "text": "One monthly invoice, with every order on it"
+          }
+        },
+        "staff_allowance": {
+          "type": "shopify://apps/staff-store/blocks/staff-allowance/3f9d6c21-8a4e-4b7f-a2c5-6e1d0b9f4a72",
+          "settings": {}
+        }
+      },
+      "block_order": ["allowance", "uniforms", "invoice", "staff_allowance"]
     }
   },
-  "order": ["hero", "categories", "best_sellers"]
+  "order": ["hero", "categories", "best_sellers", "team_band"]
 }

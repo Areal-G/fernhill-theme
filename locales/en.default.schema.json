@@ -197,6 +197,52 @@
     },
     "main_page": {
       "name": "Page"
+    },
+    "team_band": {
+      "blocks": {
+        "item": {
+          "name": "Checklist item",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "name": "Team band",
+      "settings": {
+        "background": {
+          "content": "Photo",
+          "info": "Fills the right side of the band behind any app block. Phones show the heading and the first button only."
+        },
+        "button_2_label": {
+          "label": "Second button label"
+        },
+        "button_2_link": {
+          "label": "Second button link"
+        },
+        "button_label": {
+          "label": "First button label"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "buttons": {
+          "content": "Buttons"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Photo"
+        },
+        "overlay_opacity": {
+          "label": "Photo darkening"
+        }
+      }
     }
   },
   "settings_schema": {
