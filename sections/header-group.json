@@ -1,0 +1,30 @@
+{
+  "type": "header",
+  "name": "t:sections.header_group.name",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "shipping": {
+          "type": "message",
+          "settings": { "text": "Free shipping over $75", "link": "" }
+        },
+        "repairs": {
+          "type": "message",
+          "settings": { "text": "Free repairs for a year on all workwear", "link": "shopify://pages/repairs" }
+        }
+      },
+      "block_order": ["shipping", "repairs"],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "Fernhill",
+        "logo_tagline": "Supply Co.",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

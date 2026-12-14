@@ -1,0 +1,145 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'header-drawer.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign item_count = cart.item_count
+  if customer
+    assign account_url = routes.account_url
+    assign account_label = 'sections.header.account' | t
+  else
+    assign account_url = routes.account_login_url
+    assign account_label = 'sections.header.sign_in' | t
+  endif
+  assign search_submit = 'sections.header.search_submit' | t
+-%}
+
+<div class="header page-width">
+  {%- comment -%} Phones open the menu in a drawer; it is a plain <details>, so it opens without JavaScript. {%- endcomment -%}
+  <header-drawer class="header__drawer">
+    <details class="header__disclosure">
+      <summary class="header__icon-button" aria-label="{{ 'sections.header.menu' | t }}">
+        {%- render 'icon', name: 'menu', size: 22, class: 'header__icon-open' -%}
+        {%- render 'icon', name: 'close', size: 22, class: 'header__icon-close' -%}
+      </summary>
+      <nav class="menu-drawer" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul class="menu-drawer__list" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              <a
+                href="{{ link.url }}"
+                class="menu-drawer__link"
+                {% if link.active or link.child_active %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- link.title -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <a href="{{ account_url }}" class="menu-drawer__account">
+          {%- render 'icon', name: 'account', size: 20 -%}
+          {{- account_label -}}
+        </a>
+      </nav>
+    </details>
+  </header-drawer>
+
+  <a href="{{ routes.root_url }}" class="header__logo">
+    <span class="header__logo-name">{{ section.settings.logo_text | default: shop.name }}</span>
+    {%- if section.settings.logo_tagline != blank -%}
+      <span class="header__logo-tagline">{{ section.settings.logo_tagline }}</span>
+    {%- endif -%}
+  </a>
+
+  <nav class="header__nav" aria-label="{{ 'sections.header.navigation' | t }}">
+    <ul class="header__nav-list" role="list">
+      {%- for link in menu.links -%}
+        <li>
+          <a
+            href="{{ link.url }}"
+            class="header__nav-link"
+            {% if link.active or link.child_active %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- link.title -}}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <div class="header__actions">
+    {%- comment -%} The Staff Store app embed puts the allowance pill here for signed-in staff. {%- endcomment -%}
+    <div class="header__app-slot" data-app-slot="header"></div>
+
+    <header-drawer class="header__search">
+      <details class="header__disclosure">
+        <summary class="header__icon-button" aria-label="{{ 'sections.header.search' | t }}">
+          {%- render 'icon', name: 'search', class: 'header__icon-open' -%}
+          {%- render 'icon', name: 'close', class: 'header__icon-close' -%}
+        </summary>
+        <div class="search-panel">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search-panel__form page-width">
+            <label class="visually-hidden" for="HeaderSearch">{{ 'sections.header.search_label' | t }}</label>
+            <input
+              id="HeaderSearch"
+              class="field__input search-panel__input"
+              type="search"
+              name="q"
+              placeholder="{{ 'sections.header.search_placeholder' | t }}"
+              autocomplete="off"
+            >
+            <input type="hidden" name="type" value="product">
+            {% render 'button', label: search_submit, type: 'submit' %}
+          </form>
+        </div>
+      </details>
+    </header-drawer>
+
+    <a href="{{ account_url }}" class="header__icon-button header__account" aria-label="{{ account_label }}">
+      {%- render 'icon', name: 'account' -%}
+    </a>
+
+    <a
+      href="{{ routes.cart_url }}"
+      class="header__icon-button header__bag"
+      aria-label="{{ 'sections.header.bag' | t: count: item_count }}"
+    >
+      {%- render 'icon', name: 'bag' -%}
+      {%- if item_count > 0 -%}
+        <span class="header__bag-count" aria-hidden="true">{{ item_count }}</span>
+      {%- endif -%}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:sections.header.settings.logo_text.label",
+      "default": "Fernhill"
+    },
+    {
+      "type": "text",
+      "id": "logo_tagline",
+      "label": "t:sections.header.settings.logo_tagline.label",
+      "default": "Supply Co."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

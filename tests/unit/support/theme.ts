@@ -19,5 +19,5 @@ export function renderPage(route: Route) {
 
 /** Collapses whitespace so assertions do not depend on how Prettier wrapped the Liquid. */
 export function squish(html: string): string {
-  return html.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+  return html.replace(/\s+/g, ' ').replace(/> </g, '><').replace(/ >/g, '>').trim();
 }

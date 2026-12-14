@@ -1,0 +1,31 @@
+{
+  "type": "footer",
+  "name": "t:sections.footer_group.name",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "link_list",
+          "settings": { "heading": "Shop", "menu": "footer-shop" }
+        },
+        "teams": {
+          "type": "link_list",
+          "settings": { "heading": "Teams", "menu": "footer-teams" }
+        },
+        "help": {
+          "type": "link_list",
+          "settings": { "heading": "Help", "menu": "footer-help" }
+        }
+      },
+      "block_order": ["shop", "teams", "help"],
+      "settings": {
+        "heading": "Fernhill",
+        "text": "Kitchen workwear and tools that last through long shifts. Repaired free for a year.",
+        "show_newsletter": true,
+        "legal_menu": "footer-legal"
+      }
+    }
+  },
+  "order": ["footer"]
+}

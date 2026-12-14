@@ -3,6 +3,38 @@
     "skip_to_content": "Skip to content"
   },
   "sections": {
+    "announcement_bar": {
+      "label": "Announcements"
+    },
+    "footer": {
+      "copyright": "© {{ year }} {{ shop }} · a demo store",
+      "email_error": "Enter an email address like name@example.com.",
+      "email_label": "Email",
+      "email_placeholder": "Email for new drops",
+      "email_success": "Thanks. You're on the list for new drops.",
+      "join": "Join",
+      "legal": "Legal",
+      "social": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "tiktok": "TikTok"
+      }
+    },
+    "header": {
+      "account": "Account",
+      "bag": {
+        "one": "Bag, {{ count }} item",
+        "other": "Bag, {{ count }} items",
+        "zero": "Bag, empty"
+      },
+      "menu": "Menu",
+      "navigation": "Main",
+      "search": "Search",
+      "search_label": "Search the shop",
+      "search_placeholder": "Search jackets, aprons, knives…",
+      "search_submit": "Search",
+      "sign_in": "Sign in"
+    },
     "main_404": {
       "eyebrow": "Error 404",
       "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",

@@ -1,0 +1,39 @@
+.announcement-bar {
+  background: var(--color-forest);
+  color: var(--color-page);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-medium);
+  line-height: 18px;
+  text-align: center;
+}
+
+.announcement-bar__messages {
+  margin: 0 auto;
+  padding-block: 9px;
+}
+
+.announcement-bar__link {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.announcement-bar__link:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-page);
+}
+
+/* Phones have room for one line: only the first message shows (board S8). */
+@media (width < 750px) {
+  .announcement-bar {
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-regular);
+  }
+
+  .announcement-bar__messages {
+    padding-block: 7px;
+  }
+
+  .announcement-bar__separator,
+  .announcement-bar__message:not(:first-of-type) {
+    display: none;
+  }
+}

@@ -22,8 +22,12 @@
   <body class="template-{{ template.name | handleize }}">
     <a class="skip-link button button--dark" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
+    {% sections 'header-group' %}
+
     <main id="MainContent" class="main" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
+
+    {% sections 'footer-group' %}
   </body>
 </html>

@@ -1,5 +1,71 @@
 {
   "sections": {
+    "announcement_bar": {
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "link": {
+              "label": "Link"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "name": "Announcement bar"
+    },
+    "footer": {
+      "blocks": {
+        "link_list": {
+          "name": "Link column",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        }
+      },
+      "name": "Footer",
+      "settings": {
+        "heading": {
+          "label": "Brand name"
+        },
+        "legal_menu": {
+          "label": "Legal menu"
+        },
+        "show_newsletter": {
+          "label": "Show the newsletter form"
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "footer_group": {
+      "name": "Footer group"
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo_tagline": {
+          "label": "Tagline after the logo"
+        },
+        "logo_text": {
+          "label": "Logo text"
+        },
+        "menu": {
+          "label": "Menu"
+        }
+      }
+    },
+    "header_group": {
+      "name": "Header group"
+    },
     "main_404": {
       "name": "Page not found",
       "settings": {

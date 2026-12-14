@@ -16,7 +16,7 @@
     "lint:css": "stylelint \"**/*.css\" --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.assets.json",
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test"
   },
