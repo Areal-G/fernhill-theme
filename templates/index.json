@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Kitchen workwear and tools",
+        "heading": "Made for long shifts and busy kitchens.",
+        "text": "Jackets that survive a 60° wash, aprons that soften with age, and knives that hold an edge. Repaired free for a year.",
+        "button_label": "Shop workwear",
+        "button_link": "shopify://collections/workwear",
+        "button_2_label": "Set up a team store",
+        "button_2_link": "shopify://pages/for-teams",
+        "image_1": "shopify://shop_images/hero.jpg",
+        "image_2": "shopify://shop_images/coat.jpg",
+        "image_3": "shopify://shop_images/knife.jpg"
+      },
+      "blocks": {
+        "returns": {
+          "type": "tick",
+          "settings": { "text": "Free 30-day returns" }
+        },
+        "sizes": {
+          "type": "tick",
+          "settings": { "text": "Sizes XS to 4XL" }
+        },
+        "team_store": {
+          "type": "shopify://apps/staff-store/blocks/team-store-card/7c1e2a90-4b6d-4f1a-9c3e-2d8f5b6a1e01",
+          "settings": {}
+        }
+      },
+      "block_order": ["returns", "sizes", "team_store"]
+    }
+  },
+  "order": ["hero"]
+}

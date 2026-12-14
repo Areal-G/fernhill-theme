@@ -66,6 +66,58 @@
     "header_group": {
       "name": "Header group"
     },
+    "hero": {
+      "blocks": {
+        "tick": {
+          "name": "Tick",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "name": "Hero",
+      "settings": {
+        "button_2_label": {
+          "label": "Second button label"
+        },
+        "button_2_link": {
+          "label": "Second button link"
+        },
+        "button_label": {
+          "label": "First button label"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "buttons": {
+          "content": "Buttons"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image_1": {
+          "label": "Tall photo"
+        },
+        "image_2": {
+          "label": "Top photo"
+        },
+        "image_3": {
+          "label": "Bottom photo"
+        },
+        "images": {
+          "content": "Photos",
+          "info": "The first photo fills the tall frame and is the only one shown on phones."
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
     "main_404": {
       "name": "Page not found",
       "settings": {
