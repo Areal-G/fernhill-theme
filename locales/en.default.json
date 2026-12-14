@@ -71,6 +71,12 @@
       "signed_in_as": "You're signed in as {{ email }}, which isn't on a Fernhill team.",
       "submit": "Send me a sign-in code"
     },
+    "main_list_collections": {
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
     "main_search": {
       "empty": "Check the spelling, or try a broader word like apron or knife.",
       "empty_heading": "No results for “{{ terms }}”",

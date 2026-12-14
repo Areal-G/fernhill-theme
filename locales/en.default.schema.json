@@ -139,6 +139,17 @@
         }
       }
     },
+    "main_list_collections": {
+      "name": "Collections list",
+      "settings": {
+        "collections": {
+          "label": "Collections"
+        },
+        "heading": {
+          "label": "Heading"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
     },

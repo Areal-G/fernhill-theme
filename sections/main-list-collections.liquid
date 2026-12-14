@@ -1,0 +1,53 @@
+{{ 'section-main-list-collections.css' | asset_url | stylesheet_tag }}
+
+<div class="list-collections page-width">
+  <h1 class="heading heading--lg">{{ section.settings.heading }}</h1>
+  <ul class="list-collections__grid" role="list">
+    {%- for collection in section.settings.collections -%}
+      {%- liquid
+        assign card_loading = 'lazy'
+        if forloop.index <= 4
+          assign card_loading = 'eager'
+        endif
+      -%}
+      <li class="list-collections__card">
+        <div class="list-collections__media media">
+          {% render 'image',
+            image: collection.featured_image,
+            sizes: '(min-width: 990px) 25vw, 50vw',
+            loading: card_loading,
+            alt: ''
+          %}
+        </div>
+        <h2 class="list-collections__title">
+          <a href="{{ collection.url }}" class="list-collections__link">{{ collection.title }}</a>
+        </h2>
+        <p class="list-collections__count text-muted">
+          {{- 'sections.main_list_collections.product_count' | t: count: collection.products_count -}}
+        </p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main_list_collections.settings.heading.label",
+      "default": "Collections"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "t:sections.main_list_collections.settings.collections.label",
+      "limit": 12
+    }
+  ]
+}
+{% endschema %}

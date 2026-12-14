@@ -47,4 +47,5 @@ export default defineRoutes([
     query: { q: 'tablecloth', type: 'product' },
     search: 'tablecloth',
   },
+  { name: 'list-collections', template: 'list-collections', path: '/collections', title: 'Collections' },
 ]);
