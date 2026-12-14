@@ -1,4 +1,5 @@
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag }}
 {{ 'component-quantity.css' | asset_url | stylesheet_tag }}
 {{ 'component-variant-picker.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'media-gallery.js' | asset_url }}" type="module" defer></script>
@@ -44,19 +45,7 @@
 
 <div class="main-product page-width" data-product>
   {%- if section.settings.show_breadcrumbs -%}
-    <nav class="main-product__breadcrumbs" aria-label="{{ 'sections.main_product.breadcrumbs' | t }}">
-      <ol role="list">
-        <li>
-          <a href="{{ routes.root_url }}">{{ 'sections.main_product.home' | t }}</a>
-        </li>
-        {%- if crumb != blank -%}
-          <li>
-            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
-          </li>
-        {%- endif -%}
-        <li aria-current="page">{{ product.title }}</li>
-      </ol>
-    </nav>
+    {% render 'breadcrumbs', title: product.title, parent: crumb, class: 'main-product__breadcrumbs' %}
   {%- endif -%}
 
   <div class="main-product__layout">

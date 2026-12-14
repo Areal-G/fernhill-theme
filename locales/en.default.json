@@ -201,12 +201,10 @@
       "add_to_bag": "Add to bag",
       "add_to_bag_price": "Add to bag · {{ price }}",
       "added": "{{ title }} is in your bag.",
-      "breadcrumbs": "Breadcrumbs",
       "choose_photo": "Product photos",
       "choose_variant": "Choose an option",
       "error_network": "We couldn't reach the shop. Check your connection and try again.",
       "error_server": "Something went wrong on our side. Try again in a moment.",
-      "home": "Home",
       "photos": "Product photos, swipe for more",
       "rating": "Rated {{ rating }} out of 5",
       "reviews": {
@@ -242,7 +240,7 @@
         "other": "{{ count }} min read"
       }
     },
-    "collection_breadcrumbs": {
+    "breadcrumbs": {
       "home": "Home",
       "label": "Breadcrumbs"
     },

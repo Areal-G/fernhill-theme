@@ -15,7 +15,7 @@ describe('main-product', () => {
   it('leads with breadcrumbs through the first collection in the main menu', async () => {
     const html = await main();
     expect(html).toContain(
-      '<nav class="main-product__breadcrumbs" aria-label="Breadcrumbs"><ol role="list"><li><a href="/">Home</a></li><li><a href="/collections/workwear">Workwear</a></li><li aria-current="page">Classic chef jacket</li></ol></nav>',
+      '<nav class="breadcrumbs main-product__breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumbs__list" role="list"><li class="breadcrumbs__item"><a href="/" class="breadcrumbs__link">Home</a></li><li class="breadcrumbs__item"><a href="/collections/workwear" class="breadcrumbs__link">Workwear</a></li><li class="breadcrumbs__item" aria-current="page">Classic chef jacket</li></ol></nav>',
     );
   });
 

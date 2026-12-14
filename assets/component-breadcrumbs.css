@@ -1,4 +1,4 @@
-/* The "Home / Collection" trail (snippets/collection-breadcrumbs.liquid). */
+/* The "Home / Collection / Page" trail (snippets/breadcrumbs.liquid). */
 .breadcrumbs__list {
   display: flex;
   flex-wrap: wrap;
@@ -7,6 +7,11 @@
   list-style: none;
   color: var(--color-muted);
   font-size: var(--font-size-md);
+}
+
+/* A flex item, so the space before a wrapped link never widens the gap after the slash. */
+.breadcrumbs__item {
+  display: flex;
 }
 
 .breadcrumbs__item + .breadcrumbs__item::before {

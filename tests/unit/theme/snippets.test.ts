@@ -7,6 +7,35 @@ import { renderInTheme, squish } from '../support/theme.ts';
 const card = async (handle: string, customer: string | null = null, extra = '') =>
   squish(await renderInTheme(`{% render 'product-card', product: all_products['${handle}']${extra} %}`, { customer }));
 
+describe('breadcrumbs', () => {
+  it('links home and marks the current page', async () => {
+    const html = squish(await renderInTheme("{% render 'breadcrumbs', title: 'Workwear' %}"));
+    expect(html).toBe(
+      '<nav class="breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumbs__list" role="list"><li class="breadcrumbs__item"><a href="/" class="breadcrumbs__link">Home</a></li><li class="breadcrumbs__item" aria-current="page">Workwear</li></ol></nav>',
+    );
+  });
+
+  it('puts a parent collection between home and the page, and takes extra classes', async () => {
+    const html = squish(
+      await renderInTheme(
+        "{% render 'breadcrumbs', title: 'Gyuto knife', parent: collections['kitchen'], class: 'main-product__breadcrumbs' %}",
+      ),
+    );
+    expect(html).toContain('<nav class="breadcrumbs main-product__breadcrumbs"');
+    expect(html).toContain(
+      '<li class="breadcrumbs__item"><a href="/collections/kitchen" class="breadcrumbs__link">Kitchen</a></li><li class="breadcrumbs__item" aria-current="page">Gyuto knife</li>',
+    );
+  });
+
+  it('is the one trail the collection, staff collection and product pages use', () => {
+    for (const file of ['main-collection', 'main-collection-staff', 'main-product']) {
+      const liquid = readFileSync(path.join(REPO_ROOT, `sections/${file}.liquid`), 'utf8');
+      expect(liquid, file).toContain("render 'breadcrumbs'");
+      expect(liquid, file).toContain("'component-breadcrumbs.css' | asset_url | stylesheet_tag");
+    }
+  });
+});
+
 describe('icon', () => {
   it('renders a decorative svg at the given size', async () => {
     const html = squish(await renderInTheme("{% render 'icon', name: 'bag', size: 18, class: 'header__icon' %}"));
