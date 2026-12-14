@@ -1,0 +1,67 @@
+{{ 'component-section-heading.css' | asset_url | stylesheet_tag }}
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-journal-list.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign blog = section.settings.blog
+  assign heading_id = 'JournalList-' | append: section.id
+-%}
+
+<div class="journal-list page-width">
+  <div class="section-heading">
+    <h2 id="{{ heading_id }}" class="heading heading--md">{{ section.settings.heading | escape }}</h2>
+    {%- if blog != blank and section.settings.link_label != blank -%}
+      <a href="{{ blog.url }}" class="link">{{ section.settings.link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if blog.articles.size > 0 -%}
+    <ul class="journal-list__grid" role="list" aria-labelledby="{{ heading_id }}">
+      {%- for article in blog.articles limit: section.settings.articles_to_show -%}
+        <li>{% render 'article-card', article: article, sizes: '(min-width: 990px) 33vw, 100vw' %}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.journal_list.name",
+  "tag": "section",
+  "class": "section-journal-list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.journal_list.settings.heading.label",
+      "default": "From the journal"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.journal_list.settings.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "articles_to_show",
+      "label": "t:sections.journal_list.settings.articles_to_show.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.journal_list.settings.link_label.label",
+      "info": "t:sections.journal_list.settings.link_label.info",
+      "default": "All stories"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.journal_list.name"
+    }
+  ]
+}
+{% endschema %}

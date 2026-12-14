@@ -180,7 +180,16 @@
         }
       },
       "block_order": ["weight", "wash", "repairs"]
+    },
+    "journal": {
+      "type": "journal-list",
+      "settings": {
+        "heading": "From the journal",
+        "blog": "journal",
+        "articles_to_show": 3,
+        "link_label": "All stories"
+      }
     }
   },
-  "order": ["hero", "categories", "best_sellers", "team_band", "tested"]
+  "order": ["hero", "categories", "best_sellers", "team_band", "tested", "journal"]
 }

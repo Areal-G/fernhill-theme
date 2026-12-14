@@ -48,6 +48,12 @@
     }
   },
   "snippets": {
+    "article_card": {
+      "reading_time": {
+        "one": "{{ count }} min read",
+        "other": "{{ count }} min read"
+      }
+    },
     "price": {
       "from": "From {{ price }}",
       "regular_price": "Regular price",

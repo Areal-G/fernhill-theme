@@ -218,6 +218,24 @@
         }
       }
     },
+    "journal_list": {
+      "name": "Journal list",
+      "settings": {
+        "articles_to_show": {
+          "label": "Stories to show"
+        },
+        "blog": {
+          "label": "Blog"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "link_label": {
+          "info": "Links to the blog. Leave empty to hide the link.",
+          "label": "Link label"
+        }
+      }
+    },
     "main_404": {
       "name": "Page not found",
       "settings": {
