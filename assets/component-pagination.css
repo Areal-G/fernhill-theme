@@ -36,12 +36,3 @@ a.pagination__link:hover {
 .pagination__link--gap {
   color: var(--color-muted);
 }
-
-/* The arrows reuse the down chevron, turned to point left and right. */
-.pagination__link--previous .icon {
-  transform: rotate(90deg);
-}
-
-.pagination__link--next .icon {
-  transform: rotate(-90deg);
-}

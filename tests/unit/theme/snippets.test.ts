@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { REPO_ROOT } from '../../../tools/preview/theme.ts';
 import { renderInTheme, squish } from '../support/theme.ts';
 
 const card = async (handle: string, customer: string | null = null, extra = '') =>
@@ -18,9 +21,11 @@ describe('icon', () => {
   });
 
   it('draws a shape for every icon name it documents', async () => {
-    const names = ['search', 'account', 'bag', 'menu', 'close', 'wallet', 'lock', 'check', 'chevron-down', 'plus'];
-    const more = ['minus', 'alert', 'shield', 'sync', 'people', 'truck', 'undo', 'tag', 'star', 'instagram'];
-    for (const name of [...names, ...more, 'facebook', 'tiktok']) {
+    const source = readFileSync(path.join(REPO_ROOT, 'snippets/icon.liquid'), 'utf8');
+    const documented = /@param \{string\} name - (.+)/.exec(source)?.[1] ?? '';
+    const names = documented.split(/, | or /);
+    expect(names).toEqual(expect.arrayContaining(['chevron-down', 'chevron-left', 'chevron-right', 'tiktok']));
+    for (const name of names) {
       const html = await renderInTheme(`{% render 'icon', name: '${name}' %}`);
       expect(html, name).toMatch(/<(path|circle|rect) /);
     }

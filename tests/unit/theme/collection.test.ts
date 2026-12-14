@@ -267,6 +267,7 @@ describe('collection pagination', () => {
     expect(html).toContain('aria-label="Page 8" data-facets-link>8</a>');
     expect(html).toContain('class="pagination__link pagination__link--next" aria-label="Next page"');
     expect(html).not.toContain('pagination__link--previous');
+    expect(html).toContain('<svg class="icon icon--chevron-right"');
   });
 
   it('links back to page 1 from page 2', async () => {
@@ -274,6 +275,7 @@ describe('collection pagination', () => {
     expect(html).toContain(
       '<a href="/collections/workwear?page=1" class="pagination__link pagination__link--previous" aria-label="Previous page" data-facets-link>',
     );
+    expect(html).toContain('<svg class="icon icon--chevron-left"');
     expect(html).toContain('<span class="visually-hidden">Page 2</span>');
     expect(html).toContain('aria-label="Page 4" data-facets-link>4</a>');
     expect(count(html, /loading="eager"/g)).toBe(0);

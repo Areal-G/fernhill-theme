@@ -1,7 +1,7 @@
 {%- doc -%}
   Renders one of the theme's line icons. Icons are decorative: label the control that holds them.
 
-  @param {string} name - search, account, bag, menu, close, wallet, lock, check, chevron-down, plus, minus, alert, shield, sync, people, truck, undo, tag, star, instagram, facebook or tiktok
+  @param {string} name - search, account, bag, menu, close, wallet, lock, check, chevron-down, chevron-left, chevron-right, plus, minus, alert, shield, sync, people, truck, undo, tag, star, instagram, facebook or tiktok
   @param {number} [size] - width and height in pixels, 20 by default
   @param {number} [stroke] - stroke width, 2 by default
   @param {string} [class] - extra classes
@@ -52,6 +52,10 @@
       <path d="m5 12 5 5 9-10"/>
     {%- when 'chevron-down' -%}
       <path d="m6 9 6 6 6-6"/>
+    {%- when 'chevron-left' -%}
+      <path d="m15 6-6 6 6 6"/>
+    {%- when 'chevron-right' -%}
+      <path d="m9 6 6 6-6 6"/>
     {%- when 'plus' -%}
       <path d="M12 5v14M5 12h14"/>
     {%- when 'minus' -%}
