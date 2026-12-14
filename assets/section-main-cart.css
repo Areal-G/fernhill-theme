@@ -178,9 +178,11 @@
   color: var(--color-muted);
 }
 
-/* The script saves each change as it happens, so the no-JavaScript Update button goes. */
-cart-items:defined .main-cart__update {
-  display: none;
+/* The script saves each change as it happens, so the Update button is only for pages without scripts. */
+@media (scripting: enabled) {
+  .main-cart__update {
+    display: none;
+  }
 }
 
 @media (width < 990px) {

@@ -88,10 +88,12 @@
   list-style: none;
 }
 
-/* The thumbnails switch photos through the script; without it the track scrolls instead. */
-media-gallery:not(:defined) .main-product__thumbs,
-media-gallery:not(:defined) .main-product__dots {
-  display: none;
+/* The thumbnails switch photos through the script; without scripts the track scrolls instead. */
+@media (scripting: none) {
+  .main-product__thumbs,
+  .main-product__dots {
+    display: none;
+  }
 }
 
 .main-product__thumb {

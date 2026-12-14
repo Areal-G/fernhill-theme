@@ -137,10 +137,20 @@
   flex-direction: column;
 }
 
-/* Without the script the radios cannot pick a variant, so the select takes their place. */
-variant-picker:not(:defined) .variant-picker__option,
-variant-picker:defined .variant-picker__fallback {
-  display: none;
+/*
+ * Without scripts the radios cannot pick a variant, so the select takes their place. The scripting
+ * media feature decides from the first paint, so nothing moves when the script starts.
+ */
+@media (scripting: none) {
+  .variant-picker__option {
+    display: none;
+  }
+}
+
+@media (scripting: enabled) {
+  .variant-picker__fallback {
+    display: none;
+  }
 }
 
 @media (width < 750px) {

@@ -11,9 +11,11 @@
   gap: var(--space-3);
 }
 
-/* Without the script the tabs could not switch anything, so they keep their space but stay hidden. */
-collection-tabs:not(:defined) .featured-collection__tabs {
-  visibility: hidden;
+/* Without scripts the tabs could not switch anything, so they keep their space but stay hidden. */
+@media (scripting: none) {
+  .featured-collection__tabs {
+    visibility: hidden;
+  }
 }
 
 .featured-collection__tab {

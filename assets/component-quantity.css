@@ -42,11 +42,6 @@
   cursor: default;
 }
 
-/* The buttons need the script; without it the field is typed into instead. */
-quantity-input:not(:defined) .quantity__button {
-  display: none;
-}
-
 .quantity__input {
   width: var(--quantity-field);
   padding: 0;
@@ -62,8 +57,15 @@ quantity-input:not(:defined) .quantity__button {
   border-radius: var(--space-1);
 }
 
-quantity-input:not(:defined) .quantity__input {
-  width: calc(var(--quantity-field) + 2 * var(--quantity-pad));
+/* The buttons need the script; without scripts the wider field is typed into instead. */
+@media (scripting: none) {
+  .quantity__button {
+    display: none;
+  }
+
+  .quantity__input {
+    width: calc(var(--quantity-field) + 2 * var(--quantity-pad));
+  }
 }
 
 .quantity__input::-webkit-inner-spin-button,
