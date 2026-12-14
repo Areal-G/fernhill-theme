@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseThemeJson, readSchema } from '../../../tools/preview/schema.ts';
+import { parseThemeJson, readSchema, type SectionSchema } from '../../../tools/preview/schema.ts';
 import { REPO_ROOT } from '../../../tools/preview/theme.ts';
 
 const read = (file: string) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
@@ -51,6 +51,19 @@ describe('theme files', () => {
     for (const section of Object.values(json.sections)) {
       expect(sectionFiles, `${file}: ${section.type}`).toContain(`sections/${section.type}.liquid`);
     }
+  });
+
+  // A merchant adds sections from the editor only through presets. Main sections belong to their
+  // template and group sections to their group, so those two kinds say where they may go instead.
+  it.each(sectionFiles)('%s offers a preset or says where it belongs', (file) => {
+    const schema = readSchema(read(file), file) as SectionSchema & { presets?: unknown[]; enabled_on?: unknown };
+    const isMain = path.basename(file).startsWith('main-');
+    const inGroup = jsonTemplates.some(
+      (template) =>
+        template.startsWith('sections/') && read(template).includes(`"type": "${path.basename(file, '.liquid')}"`),
+    );
+    if (inGroup) expect(schema.enabled_on, file).toHaveProperty('groups');
+    else if (!isMain) expect(schema.presets?.length, file).toBeGreaterThan(0);
   });
 
   it('only renders icons that the icon snippet draws', () => {

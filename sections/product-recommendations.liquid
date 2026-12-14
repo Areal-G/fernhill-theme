@@ -40,6 +40,7 @@
   "name": "t:sections.product_recommendations.name",
   "tag": "section",
   "class": "section-product-recommendations",
+  "enabled_on": { "templates": ["product"] },
   "settings": [
     {
       "type": "text",
@@ -76,6 +77,7 @@
       "step": 1,
       "default": 4
     }
-  ]
+  ],
+  "presets": [{ "name": "t:sections.product_recommendations.name" }]
 }
 {% endschema %}
