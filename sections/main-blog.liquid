@@ -1,0 +1,125 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- paginate blog.articles by section.settings.articles_per_page -%}
+  <div class="main-blog page-width">
+    <header class="main-blog__header">
+      <h1 class="heading heading--lg">{{ blog.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="main-blog__text text-muted">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_tags and blog.all_tags.size > 1 -%}
+        <nav class="main-blog__topics" aria-label="{{ 'sections.main_blog.topics' | t }}">
+          <ul class="main-blog__topic-list" role="list">
+            <li>
+              <a
+                href="{{ blog.url }}"
+                class="pill"
+                {% if current_tags == blank %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- 'sections.main_blog.all_topics' | t -}}
+              </a>
+            </li>
+            {%- for tag in blog.all_tags -%}
+              <li>
+                <a
+                  href="{{ blog.url }}/tagged/{{ tag | handleize }}"
+                  class="pill"
+                  {% if current_tags contains tag %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- tag | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </header>
+
+    {%- if blog.articles.size > 0 -%}
+      <ul class="main-blog__grid" role="list">
+        {%- for article in blog.articles -%}
+          {%- liquid
+            if forloop.index <= 3 and paginate.current_page == 1
+              assign card_loading = 'eager'
+            else
+              assign card_loading = 'lazy'
+            endif
+          -%}
+          <li>{% render 'article-card', article: article, heading_tag: 'h2', loading: card_loading %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="main-blog__empty text-muted">{{ 'sections.main_blog.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="main-blog__pagination" aria-label="{{ 'sections.main_blog.pagination.label' | t }}">
+        <ul class="main-blog__pages" role="list">
+          {%- if paginate.previous -%}
+            <li>
+              <a href="{{ paginate.previous.url }}" class="pill">{{ 'sections.main_blog.pagination.previous' | t }}</a>
+            </li>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            <li>
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="pill main-blog__page">
+                  <span class="visually-hidden">{{ 'sections.main_blog.pagination.page' | t }}</span>
+                  {{- part.title -}}
+                </a>
+              {%- elsif part.url == blank -%}
+                <span class="main-blog__gap">{{ part.title }}</span>
+              {%- else -%}
+                <span class="pill main-blog__page" aria-current="page">
+                  <span class="visually-hidden">{{ 'sections.main_blog.pagination.page' | t }}</span>
+                  {{- part.title -}}
+                </span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <li>
+              <a href="{{ paginate.next.url }}" class="pill">{{ 'sections.main_blog.pagination.next' | t }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.main_blog.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:sections.main_blog.settings.show_tags.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "t:sections.main_blog.settings.articles_per_page.label",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 9
+    }
+  ]
+}
+{% endschema %}

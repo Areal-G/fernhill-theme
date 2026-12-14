@@ -256,6 +256,34 @@
         }
       }
     },
+    "main_article": {
+      "name": "Story",
+      "settings": {
+        "show_author": {
+          "label": "Show the author"
+        },
+        "show_date": {
+          "label": "Show the date"
+        },
+        "show_reading_time": {
+          "label": "Show the reading time"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "articles_per_page": {
+          "label": "Stories per page"
+        },
+        "show_tags": {
+          "label": "Show topic links"
+        },
+        "text": {
+          "label": "Introduction"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
     },

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "text": "Care guides, fit notes and brewing tips from the cooks who test our kit.",
+        "show_tags": true,
+        "articles_per_page": 9
+      }
+    }
+  },
+  "order": ["main"]
+}

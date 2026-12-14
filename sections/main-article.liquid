@@ -1,0 +1,67 @@
+{{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reading_minutes = article.metafields.custom.reading_minutes.value
+  assign date_format = 'sections.main_article.date_format' | t
+-%}
+
+<article class="main-article page-width">
+  <header class="main-article__header">
+    <a href="{{ blog.url }}" class="main-article__back link">
+      {{- 'sections.main_article.back' | t: blog: blog.title -}}
+    </a>
+    {%- if article.tags.size > 0 -%}
+      <p class="eyebrow eyebrow--accent">{{ article.tags.first | escape }}</p>
+    {%- endif -%}
+    <h1 class="heading heading--lg">{{ article.title | escape }}</h1>
+    <p class="main-article__meta text-muted">
+      {%- if section.settings.show_author -%}
+        <span>{{ 'sections.main_article.author' | t: author: article.author }}</span>
+      {%- endif -%}
+      {%- if section.settings.show_date -%}
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{- article.published_at | date: date_format -}}
+        </time>
+      {%- endif -%}
+      {%- if section.settings.show_reading_time and reading_minutes -%}
+        <span>{{ 'snippets.article_card.reading_time' | t: count: reading_minutes }}</span>
+      {%- endif -%}
+    </p>
+  </header>
+
+  {%- if article.image -%}
+    <div class="main-article__media media">
+      {% render 'image', image: article.image, sizes: '(min-width: 990px) 960px, 100vw', loading: 'eager' %}
+    </div>
+  {%- endif -%}
+
+  <div class="main-article__content rte">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_article.settings.show_author.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.main_article.settings.show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "t:sections.main_article.settings.show_reading_time.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

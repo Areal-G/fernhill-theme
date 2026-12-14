@@ -45,6 +45,22 @@
       "eyebrow": "Error 404",
       "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",
       "title": "Page not found"
+    },
+    "main_article": {
+      "author": "By {{ author }}",
+      "back": "Back to {{ blog }}",
+      "date_format": "%B %-d, %Y"
+    },
+    "main_blog": {
+      "all_topics": "All",
+      "empty": "No stories here yet.",
+      "pagination": {
+        "label": "Pages",
+        "next": "Next",
+        "page": "Page",
+        "previous": "Previous"
+      },
+      "topics": "Topics"
     }
   },
   "snippets": {

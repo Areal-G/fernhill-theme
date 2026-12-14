@@ -20,8 +20,11 @@ describe('article card', () => {
     );
   });
 
-  it('takes the image sizes', async () => {
-    expect(await card(", sizes: '50vw'")).toContain('sizes="50vw"');
+  it('takes a heading level, sizes and eager loading', async () => {
+    const html = await card(", heading_tag: 'h2', sizes: '50vw', loading: 'eager'");
+    expect(html).toContain('<h2 class="article-card__title">');
+    expect(html).toContain('sizes="50vw"');
+    expect(html).toContain('loading="eager"');
   });
 
   it('leaves out the reading time when the article has none', async () => {
