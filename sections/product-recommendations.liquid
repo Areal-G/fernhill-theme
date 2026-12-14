@@ -27,7 +27,7 @@
         {%- if pick.id != product.id and shown < limit -%}
           {%- assign shown = shown | plus: 1 -%}
           <li data-recommendation>
-            {% render 'product-card', product: pick, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            {% render 'product-card', product: pick %}
           </li>
         {%- endif -%}
       {%- endfor -%}

@@ -13,17 +13,16 @@ describe('article card', () => {
     expect(html).toMatch(
       /^<div class="article-card"><div class="article-card__media media"><img src="\/images\/board\.jpg[^>]*alt=""/,
     );
-    expect(html).toContain('sizes="(min-width: 990px) 33vw, 100vw"');
+    expect(html).toContain('sizes="(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain(
       '<p class="article-card__topic">Care guide</p><h3 class="article-card__title"><a href="/blogs/journal/keep-a-carbon-steel-knife-sharp" class="article-card__link card-link">How to keep a carbon steel knife sharp for years</a></h3><p class="article-card__meta">6 min read</p></div>',
     );
   });
 
-  it('takes a heading level, sizes and eager loading', async () => {
-    const html = await card(", heading_tag: 'h2', sizes: '50vw', loading: 'eager'");
+  it('takes a heading level and eager loading', async () => {
+    const html = await card(", heading_tag: 'h2', loading: 'eager'");
     expect(html).toContain('<h2 class="article-card__title">');
-    expect(html).toContain('sizes="50vw"');
     expect(html).toContain('loading="eager"');
   });
 

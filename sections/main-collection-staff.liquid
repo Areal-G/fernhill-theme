@@ -47,7 +47,7 @@
       <ul class="product-grid staff-collection__grid" role="list">
         {%- for product in collection.products -%}
           <li>
-            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'eager' %}
+            {% render 'product-card', product: product, loading: 'eager' %}
           </li>
         {%- endfor -%}
       </ul>
@@ -60,7 +60,7 @@
           {%- if block.type == 'placeholder' -%}
             <li class="staff-collection__ghost" {{ block.shopify_attributes }}>
               <div class="staff-collection__ghost-media media">
-                {%- render 'image', image: block.settings.image, sizes: '25vw', alt: '' -%}
+                {%- render 'image', image: block.settings.image, sizes: '(min-width: 990px) 25vw, 50vw', alt: '' -%}
               </div>
               <span class="staff-collection__ghost-line"></span>
               <span class="staff-collection__ghost-line staff-collection__ghost-line--short"></span>

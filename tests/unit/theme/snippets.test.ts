@@ -225,6 +225,10 @@ describe('product-card', () => {
     expect(html).toContain('Sage twill · embroidered');
   });
 
+  it('sizes its photo for a grid four across, two below 990px', async () => {
+    expect(await card('wool-scarf')).toContain('sizes="(min-width: 990px) 25vw, 50vw"');
+  });
+
   it('titles the card with an h3 and takes image sizes and eager loading', async () => {
     const html = await card('wool-scarf', null, ", sizes: '50vw', loading: 'eager'");
     expect(html).toContain('<h3 class="product-card__title">');

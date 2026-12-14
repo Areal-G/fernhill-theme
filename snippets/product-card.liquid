@@ -8,15 +8,15 @@
   Staff-only products show "Staff price" and "Sign in to order" to anyone without the staff tag.
 
   @param {product} product - the product
-  @param {string} [sizes] - the image sizes attribute
+  @param {string} [sizes] - the image sizes attribute; by default four across, two below 990px
   @param {string} [loading] - lazy (default) or eager for cards above the fold
 
   @example
-  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'eager' %}
+  {% render 'product-card', product: product, loading: 'eager' %}
 {%- enddoc -%}
 
 {%- liquid
-  assign card_sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign card_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
 
   assign staff_collections = product.collections | where: 'template_suffix', 'staff'
   assign staff_only = false

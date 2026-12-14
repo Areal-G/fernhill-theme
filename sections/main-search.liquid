@@ -34,7 +34,7 @@
         <ul class="product-grid main-search__grid" role="list">
           {%- for item in search.results -%}
             <li>
-              {% render 'product-card', product: item, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'eager' %}
+              {% render 'product-card', product: item, loading: 'eager' %}
             </li>
           {%- endfor -%}
         </ul>

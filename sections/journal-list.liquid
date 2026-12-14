@@ -18,7 +18,7 @@
   {%- if blog.articles.size > 0 -%}
     <ul class="journal-list__grid" role="list" aria-labelledby="{{ heading_id }}">
       {%- for article in blog.articles limit: section.settings.articles_to_show -%}
-        <li>{% render 'article-card', article: article, sizes: '(min-width: 990px) 33vw, 100vw' %}</li>
+        <li>{% render 'article-card', article: article %}</li>
       {%- endfor -%}
     </ul>
   {%- endif -%}

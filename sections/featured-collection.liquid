@@ -55,7 +55,7 @@
       <ul class="featured-collection__grid" role="list">
         {%- for product in block.settings.collection.products limit: section.settings.products_to_show -%}
           <li>
-            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            {% render 'product-card', product: product %}
           </li>
         {%- endfor -%}
       </ul>
