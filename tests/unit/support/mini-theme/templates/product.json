@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": { "show_vendor": true },
+      "blocks": {
+        "title": { "type": "title" },
+        "hidden": { "type": "title", "disabled": true },
+        "allowance": { "type": "shopify://apps/staff-store/blocks/product-allowance/0000" }
+      },
+      "block_order": ["title", "hidden", "allowance"]
+    },
+    "related": {
+      "type": "featured",
+      "settings": { "collection": "workwear", "image": "shopify://shop_images/hero.jpg" }
+    },
+    "off": { "type": "featured", "disabled": true }
+  },
+  "order": ["main", "related", "off"]
+}

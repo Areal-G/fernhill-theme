@@ -1,0 +1,11 @@
+<div class="bar" data-cart="{{ cart.item_count }}">
+  {{ section.settings.text }}
+  <div data-app-slot="header"></div>
+</div>
+{% schema %}
+{
+  "name": "Bar",
+  "tag": "header",
+  "settings": [{ "type": "text", "id": "text", "label": "Text" }]
+}
+{% endschema %}

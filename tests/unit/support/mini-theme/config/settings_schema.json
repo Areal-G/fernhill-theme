@@ -1,0 +1,10 @@
+[
+  { "name": "theme_info", "theme_name": "Mini", "theme_version": "1.0.0", "theme_author": "Tests" },
+  {
+    "name": "Type",
+    "settings": [
+      { "type": "font_picker", "id": "heading_font", "label": "Heading", "default": "fraunces_n5" },
+      { "type": "text", "id": "staff_tag", "label": "Tag", "default": "staff-store" }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "layout": false,
+  "sections": { "main": { "type": "featured", "settings": { "heading": "Hi {{ x }}" } } },
+  "order": ["main"]
+}

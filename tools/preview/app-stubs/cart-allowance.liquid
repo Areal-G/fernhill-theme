@@ -1,0 +1,22 @@
+{%- comment -%}
+  Stub of the Staff Store app block in the bag's order summary (board S5). Shown to signed-in staff.
+{%- endcomment -%}
+{%- if allowance and cart.item_count > 0 -%}
+  {%- liquid
+    assign paid = cart.total_price
+    if paid > allowance.remaining_cents
+      assign paid = allowance.remaining_cents
+    endif
+    assign left = allowance.remaining_cents | minus: paid
+    assign used_percent = paid | times: 100 | divided_by: allowance.remaining_cents
+  -%}
+  <div class="app-allowance app-allowance--cart">
+    <p class="app-allowance__row">
+      <span>Paid from your allowance</span><span>−{{ paid | money }}</span>
+    </p>
+    <div class="app-allowance__bar" style="--fill: {{ used_percent }}%"><span></span></div>
+    <p class="app-allowance__text">
+      {{ left | money }} of your {{ allowance.remaining_cents | money }} left after this order.
+    </p>
+  </div>
+{%- endif -%}

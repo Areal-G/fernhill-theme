@@ -1,0 +1,29 @@
+<h1>{{ product.title }}</h1>
+{%- if section.settings.show_vendor %}
+  <p>{{ product.vendor }}</p>
+{% endif -%}
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'title' -%}
+      <h2>{{ block.settings.text }}</h2>
+    {%- when '@app' -%}
+      {% render block %}
+  {%- endcase -%}
+{%- endfor -%}
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "product-section",
+  "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Vendor" }],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 2,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Details" }]
+    },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}

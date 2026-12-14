@@ -1,0 +1,27 @@
+{%- comment -%}
+  Stub of the Staff Store app block on the product page (board S3). Shown to signed-in staff.
+{%- endcomment -%}
+{%- if allowance -%}
+  <div class="app-allowance app-allowance--product">
+    <span class="app-allowance__icon">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>
+      </svg>
+    </span>
+    <div>
+      <p class="app-allowance__title">Paid from your staff allowance</p>
+      <p class="app-allowance__text">
+        You have <strong>{{ allowance.remaining_cents | money }}</strong> left this quarter. Staff can buy up to
+        {{ allowance.per_item_limit }} of this {{ product.type | downcase }} per order.
+      </p>
+    </div>
+  </div>
+{%- endif -%}

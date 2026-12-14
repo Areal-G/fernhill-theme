@@ -8,6 +8,8 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "preview:build": "tsx tools/preview/build.ts",
+    "preview:serve": "tsx tools/preview/serve.ts",
     "lint": "npm run lint:theme && npm run lint:js && npm run lint:css && npm run format:check",
     "lint:theme": "tsx tools/theme-check.ts",
     "lint:js": "eslint . --max-warnings 0",

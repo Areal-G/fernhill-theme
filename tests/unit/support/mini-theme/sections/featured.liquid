@@ -1,0 +1,15 @@
+<p>
+  {{ section.settings.heading }}|{{ section.settings.collection.title }}|{{ section.settings.image.src }}|
+  {{- section.index }}
+</p>
+{% schema %}
+{
+  "name": "Featured",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ]
+}
+{% endschema %}

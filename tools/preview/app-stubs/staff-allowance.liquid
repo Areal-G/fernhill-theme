@@ -1,0 +1,26 @@
+{%- comment -%}
+  Stub of the Staff Store app block on the customer account page: the allowance card. Shown to staff.
+{%- endcomment -%}
+{%- if allowance -%}
+  {%- liquid
+    assign spent = allowance.total_cents | minus: allowance.remaining_cents
+    assign spent_percent = spent | times: 100 | divided_by: allowance.total_cents
+    assign staff_collection = collections[allowance.collection]
+  -%}
+  <section class="app-allowance app-allowance--card" aria-label="Staff allowance">
+    <p class="app-allowance__row app-allowance__row--muted">
+      <span>My staff allowance</span><span>Resets {{ allowance.resets_on | date: '%b %-d' }}</span>
+    </p>
+    <p class="app-allowance__amount">
+      <strong>{{ allowance.remaining_cents | money_without_trailing_zeros }}</strong>
+      <span>left of {{ allowance.total_cents | money_without_trailing_zeros }}</span>
+    </p>
+    <div class="app-allowance__bar app-allowance__bar--track" style="--fill: {{ spent_percent }}%"><span></span></div>
+    <ul class="app-allowance__chips" role="list">
+      <li>Up to {{ allowance.per_item_limit }} of each item</li>
+      <li>
+        <a href="{{ staff_collection.url }}">{{ staff_collection.title }}</a>
+      </li>
+    </ul>
+  </section>
+{%- endif -%}
