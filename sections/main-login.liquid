@@ -1,0 +1,83 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="customer customer--narrow page-width">
+  <h1 class="customer__title heading">{{ 'customer.login.title' | t }}</h1>
+  <p class="customer__intro">{{ 'customer.login.intro' | t }}</p>
+
+  {%- form 'customer_login', class: 'customer__form', novalidate: 'novalidate' -%}
+    {% render 'form-errors', form: form %}
+    <div class="customer__field">
+      <label for="LoginEmail">{{ 'customer.fields.email' | t }}</label>
+      <input
+        id="LoginEmail"
+        class="field__input"
+        type="email"
+        name="customer[email]"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+      >
+    </div>
+    <div class="customer__field">
+      <label for="LoginPassword">{{ 'customer.fields.password' | t }}</label>
+      <input
+        id="LoginPassword"
+        class="field__input"
+        type="password"
+        name="customer[password]"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+    <button type="submit" class="button button--dark button--full">{{ 'customer.login.submit' | t }}</button>
+  {%- endform -%}
+
+  <p class="customer__aside">
+    {{ 'customer.login.new' | t }}
+    <a href="{{ routes.account_register_url }}" class="link">{{ 'customer.login.register' | t }}</a>
+  </p>
+
+  {%- comment -%}
+    The reset form sits behind a disclosure, so it works without JavaScript and stays out of the way.
+  {%- endcomment -%}
+  {%- form 'recover_customer_password', class: 'customer__recover' -%}
+    <details
+      {% if form.posted_successfully? or form.errors %}
+        open
+      {% endif %}
+    >
+      <summary class="link">{{ 'customer.recover.title' | t }}</summary>
+      <div class="customer__form">
+        {%- if form.posted_successfully? -%}
+          <p class="customer__success" role="status">{{ 'customer.recover.success' | t }}</p>
+        {%- endif -%}
+        {% render 'form-errors', form: form %}
+        <p class="customer__intro">{{ 'customer.recover.intro' | t }}</p>
+        <div class="customer__field">
+          <label for="RecoverEmail">{{ 'customer.fields.email' | t }}</label>
+          <input
+            id="RecoverEmail"
+            class="field__input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+          >
+        </div>
+        <button type="submit" class="button button--light button--full">{{ 'customer.recover.submit' | t }}</button>
+      </div>
+    </details>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_login.name",
+  "tag": "section",
+  "class": "section-main-login",
+  "settings": []
+}
+{% endschema %}

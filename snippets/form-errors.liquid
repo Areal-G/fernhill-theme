@@ -1,0 +1,25 @@
+{%- doc -%}
+  Lists a customer form's errors above its fields, so they are read out when the page loads.
+
+  @param {object} form - the form object inside {% form %}
+{%- enddoc -%}
+{%- if form.errors -%}
+  <div class="form-errors" role="alert">
+    {%- render 'icon', name: 'alert', size: 18 -%}
+    <div>
+      <p class="form-errors__title">{{ 'snippets.form_errors.title' | t }}</p>
+      <ul class="form-errors__list" role="list">
+        {%- for field in form.errors -%}
+          <li>
+            {%- if field == 'form' -%}
+              {{ form.errors.messages[field] }}
+            {%- else -%}
+              {{ form.errors.translated_fields[field] }}
+              {{ form.errors.messages[field] }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}

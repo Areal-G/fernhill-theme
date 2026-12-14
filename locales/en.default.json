@@ -2,6 +2,81 @@
   "accessibility": {
     "skip_to_content": "Skip to content"
   },
+  "customer": {
+    "account": {
+      "addresses": "Addresses ({{ count }})",
+      "details": "Account details",
+      "no_orders": "You haven't placed any orders yet.",
+      "orders": "Order history",
+      "sign_out": "Sign out",
+      "title": "Hi, {{ name }}"
+    },
+    "addresses": {
+      "add": "Add an address",
+      "back": "Back to your account",
+      "default": "Default",
+      "make_default": "Use as my default address",
+      "none": "No saved addresses yet. Add one to check out faster.",
+      "save": "Save address",
+      "title": "Addresses"
+    },
+    "fields": {
+      "address1": "Address",
+      "address2": "Apartment, suite or unit (optional)",
+      "city": "City",
+      "company": "Company (optional)",
+      "country": "Country",
+      "email": "Email",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "password": "Password",
+      "phone": "Phone (optional)",
+      "zip": "Postcode"
+    },
+    "login": {
+      "intro": "Staff see their allowance and staff prices once signed in.",
+      "new": "New here?",
+      "register": "Create an account",
+      "submit": "Sign in",
+      "title": "Sign in"
+    },
+    "order": {
+      "back": "Back to your account",
+      "items": "Items in this order",
+      "placed": "Placed on {{ date }}",
+      "price": "Price",
+      "product": "Product",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "title": "Order {{ name }}",
+      "total": "Total"
+    },
+    "orders": {
+      "date": "Date",
+      "delivery": "Delivery",
+      "newer": "Newer orders",
+      "older": "Older orders",
+      "order": "Order",
+      "pages": "Order pages",
+      "payment": "Payment",
+      "total": "Total",
+      "view": "details"
+    },
+    "recover": {
+      "intro": "We'll email you a link to set a new password.",
+      "submit": "Send the link",
+      "success": "Check your inbox: we've sent you a link to reset your password.",
+      "title": "Forgot your password?"
+    },
+    "register": {
+      "have_account": "Already have an account?",
+      "intro": "Track orders and save addresses. Staff accounts are set up by your employer.",
+      "password_hint": "At least 5 characters.",
+      "sign_in": "Sign in",
+      "submit": "Create account",
+      "title": "Create an account"
+    }
+  },
   "sections": {
     "announcement_bar": {
       "label": "Announcements"
@@ -88,6 +163,9 @@
     }
   },
   "snippets": {
+    "form_errors": {
+      "title": "Please check the following:"
+    },
     "price": {
       "from": "From {{ price }}",
       "regular_price": "Regular price",

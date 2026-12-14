@@ -86,6 +86,12 @@
         }
       }
     },
+    "main_account": {
+      "name": "Account"
+    },
+    "main_addresses": {
+      "name": "Addresses"
+    },
     "main_cart": {
       "name": "Bag",
       "settings": {
@@ -97,6 +103,12 @@
           "label": "Free shipping from"
         }
       }
+    },
+    "main_login": {
+      "name": "Sign in"
+    },
+    "main_order": {
+      "name": "Order"
     },
     "main_page": {
       "name": "Page"
@@ -179,6 +191,9 @@
           "label": "Show breadcrumbs"
         }
       }
+    },
+    "main_register": {
+      "name": "Create account"
     },
     "product_recommendations": {
       "name": "Product recommendations",
