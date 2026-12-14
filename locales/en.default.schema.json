@@ -175,6 +175,49 @@
         }
       }
     },
+    "image_with_text": {
+      "blocks": {
+        "stat": {
+          "name": "Figure",
+          "settings": {
+            "label": {
+              "label": "Caption"
+            },
+            "value": {
+              "label": "Figure"
+            }
+          }
+        }
+      },
+      "name": "Image with text",
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Photo"
+        },
+        "image_position": {
+          "label": "Photo position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
     "main_404": {
       "name": "Page not found",
       "settings": {

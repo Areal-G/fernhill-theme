@@ -144,7 +144,43 @@
         }
       },
       "block_order": ["allowance", "uniforms", "invoice", "staff_allowance"]
+    },
+    "tested": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/prep.jpg",
+        "image_position": "left",
+        "eyebrow": "Tested on the line",
+        "heading": "Every jacket spends a month in a working kitchen before we sell it.",
+        "text": "We send new cuts to cooks, bakers and baristas first. They wear them through double shifts and hot washes, and tell us what rubs, rips or fades. Then we change it.",
+        "button_label": "Read how we test",
+        "button_link": "shopify://blogs/journal/choosing-a-chef-jacket"
+      },
+      "blocks": {
+        "weight": {
+          "type": "stat",
+          "settings": {
+            "value": "240 g",
+            "label": "Cotton twill, light enough for the pass"
+          }
+        },
+        "wash": {
+          "type": "stat",
+          "settings": {
+            "value": "60°C",
+            "label": "Hot washes, colour stays put"
+          }
+        },
+        "repairs": {
+          "type": "stat",
+          "settings": {
+            "value": "1 year",
+            "label": "Free repairs on all workwear"
+          }
+        }
+      },
+      "block_order": ["weight", "wash", "repairs"]
     }
   },
-  "order": ["hero", "categories", "best_sellers", "team_band"]
+  "order": ["hero", "categories", "best_sellers", "team_band", "tested"]
 }

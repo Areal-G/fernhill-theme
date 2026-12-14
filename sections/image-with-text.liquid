@@ -1,0 +1,125 @@
+{{ 'section-image-with-text.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign show_button = false
+  if section.settings.button_label != blank and section.settings.button_link != blank
+    assign show_button = true
+  endif
+-%}
+
+<div class="image-with-text image-with-text--image-{{ section.settings.image_position }} page-width">
+  <div class="image-with-text__media media">
+    {%- if section.settings.image != blank -%}
+      {% render 'image', image: section.settings.image, sizes: '(min-width: 990px) 50vw, 100vw', alt: '' %}
+    {%- endif -%}
+  </div>
+
+  <div class="image-with-text__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow eyebrow--accent">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="heading image-with-text__heading">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}
+      <p class="image-with-text__text text-muted">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+
+    {%- if stats.size > 0 -%}
+      <dl class="image-with-text__stats" style="--stat-count: {{ stats.size }}">
+        {%- for block in stats -%}
+          <div class="image-with-text__stat" {{ block.shopify_attributes }}>
+            <dt class="image-with-text__stat-value">{{ block.settings.value | escape }}</dt>
+            <dd class="image-with-text__stat-label">{{ block.settings.label | escape }}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if show_button -%}
+      <div>
+        {% render 'button', label: section.settings.button_label, url: section.settings.button_link, style: 'light' %}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.image_with_text.name",
+  "tag": "section",
+  "class": "section-image-with-text",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image_with_text.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.image_with_text.settings.image_position.label",
+      "options": [
+        { "value": "left", "label": "t:sections.image_with_text.settings.image_position.options.left" },
+        { "value": "right", "label": "t:sections.image_with_text.settings.image_position.options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.image_with_text.settings.eyebrow.label",
+      "default": "Tested on the line"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.image_with_text.settings.heading.label",
+      "default": "Every jacket spends a month in a working kitchen before we sell it."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.image_with_text.settings.text.label",
+      "default": "We send new cuts to cooks, bakers and baristas first. They wear them through double shifts and hot washes, and tell us what rubs, rips or fades. Then we change it."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.image_with_text.settings.button_label.label",
+      "default": "Read how we test"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.image_with_text.settings.button_link.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "t:sections.image_with_text.blocks.stat.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.image_with_text.blocks.stat.settings.value.label",
+          "default": "240 g"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.image_with_text.blocks.stat.settings.label.label",
+          "default": "Cotton twill, light enough for the pass"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_with_text.name",
+      "blocks": [{ "type": "stat" }]
+    }
+  ]
+}
+{% endschema %}
