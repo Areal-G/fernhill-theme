@@ -1,5 +1,6 @@
 // A small static server for the rendered preview. Storefront paths (/collections/workwear) open the
 // route rendered for them; /_/<name> opens any route by name; unknown paths get the 404 page.
+// ?section_id=<id> on any page answers with only that section, like Shopify's Section Rendering API.
 // Usage: npm run preview:serve (port 4318, or PREVIEW_PORT).
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
@@ -31,8 +32,20 @@ const STATIC_FOLDERS: [string, string][] = [
   ['/harness/', APP_STUBS_DIR],
 ];
 
-const manifestSchema = z.array(z.object({ name: z.string(), path: z.string(), query: z.string(), file: z.string() }));
+const manifestSchema = z.array(
+  z.object({
+    name: z.string(),
+    path: z.string(),
+    query: z.string(),
+    file: z.string(),
+    sections: z.record(z.string(), z.string()),
+  }),
+);
 type Manifest = z.infer<typeof manifestSchema>;
+type ManifestEntry = Manifest[number];
+
+/** The Section Rendering API's parameter: it picks a section and is not part of the page's own query. */
+export const SECTION_PARAM = 'section_id';
 
 /** Resolves a file inside a folder, refusing paths that climb out of it. */
 export function safeJoin(folder: string, relative: string): string | undefined {
@@ -41,14 +54,21 @@ export function safeJoin(folder: string, relative: string): string | undefined {
   return file.startsWith(folder + path.sep) ? file : undefined;
 }
 
-export function findPage(manifest: Manifest, url: URL): string | undefined {
+export function findPage(manifest: Manifest, url: URL): ManifestEntry | undefined {
   if (url.pathname.startsWith('/_/')) {
-    return manifest.find((entry) => entry.name === url.pathname.slice(3))?.file;
+    return manifest.find((entry) => entry.name === url.pathname.slice(3));
   }
   const query = new URLSearchParams(url.search);
+  query.delete(SECTION_PARAM);
   query.sort();
   const exact = manifest.find((entry) => entry.path === url.pathname && entry.query === query.toString());
-  return (exact ?? manifest.find((entry) => entry.path === url.pathname))?.file;
+  return exact ?? manifest.find((entry) => entry.path === url.pathname);
+}
+
+/** The page's file, or with ?section_id= only that section's file; undefined when the page has no such section. */
+export function pageFile(entry: ManifestEntry, url: URL): string | undefined {
+  const sectionId = url.searchParams.get(SECTION_PARAM);
+  return sectionId === null ? entry.file : entry.sections[sectionId];
 }
 
 function send(response: ServerResponse, status: number, file: string): void {
@@ -73,9 +93,11 @@ export function handler(manifest: Manifest) {
       else response.writeHead(404).end('Not found');
       return;
     }
-    const page = findPage(manifest, url);
-    if (page) {
-      send(response, 200, path.join(PREVIEW_DIR, page));
+    const entry = findPage(manifest, url);
+    if (entry) {
+      const file = pageFile(entry, url);
+      if (file) send(response, 200, path.join(PREVIEW_DIR, file));
+      else response.writeHead(404).end(`No section "${url.searchParams.get(SECTION_PARAM) ?? ''}" on this page`);
       return;
     }
     const notFound = manifest.find((entry) => entry.name === '404');

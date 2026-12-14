@@ -18,4 +18,6 @@ export interface ManifestEntry {
   path: string;
   query: string;
   file: string;
+  /** Section id → file holding only that section, for ?section_id= requests. */
+  sections: Record<string, string>;
 }

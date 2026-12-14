@@ -119,6 +119,8 @@ class PageRenderer {
   private readonly appBlocks = new WeakMap<object, AppBlockRef>();
   private sectionIndex = 0;
   readonly engine: Engine;
+  /** Every section rendered so far, by id, wrapper included: what the Section Rendering API returns. */
+  readonly sections = new Map<string, string>();
 
   constructor(
     private readonly theme: Theme,
@@ -194,7 +196,9 @@ class PageRenderer {
     const html = (await this.engine.liquid.renderFile(`sections/${type}`, { section })) as string;
     const tag = schema.tag ?? 'div';
     const classes = ['shopify-section', groupClass, schema.class].filter(Boolean).join(' ');
-    return `<${tag} id="shopify-section-${id}" class="${classes}">${html}</${tag}>`;
+    const wrapped = `<${tag} id="shopify-section-${id}" class="${classes}">${html}</${tag}>`;
+    this.sections.set(id, wrapped);
+    return wrapped;
   }
 
   async renderGroup(name: string): Promise<string> {
@@ -412,7 +416,14 @@ export async function renderLiquid(
   return (await pageRenderer(route, fixtures, theme).engine.liquid.parseAndRender(source, scope)) as string;
 }
 
-export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme): Promise<string> {
+export interface RenderedPage {
+  html: string;
+  /** Each section's HTML by section id, as Shopify's Section Rendering API (?section_id=) answers. */
+  sections: Map<string, string>;
+}
+
+/** Renders a route to a whole page, and keeps each section's HTML for section requests. */
+export async function renderRoutePage(route: Route, fixtures: Fixtures, theme: Theme): Promise<RenderedPage> {
   const renderer = pageRenderer(route, fixtures, theme);
   const { html: content, layout } = await renderer.renderTemplate(route.template);
   let html =
@@ -420,9 +431,12 @@ export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme
       ? content
       : ((await renderer.engine.liquid.renderFile(`layout/${layout}`, { content_for_layout: content })) as string);
 
+  const sections = new Map(renderer.sections);
   for (const embed of APP_EMBEDS) {
     const pill = await renderer.renderStub(embed.stub, {});
-    if (pill) html = fillSlot(html, embed.slot, pill);
+    if (!pill) continue;
+    html = fillSlot(html, embed.slot, pill);
+    for (const [id, section] of sections) sections.set(id, fillSlot(section, embed.slot, pill));
   }
   const { scripts, styles } = renderer.engine.bundles;
   const head = [
@@ -431,5 +445,9 @@ export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme
   ].join('');
   html = injectBeforeClosing(html, 'head', head);
   if (scripts.length) html = injectBeforeClosing(html, 'body', `<script>${scripts.join('\n')}</script>`);
-  return html;
+  return { html, sections };
+}
+
+export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme): Promise<string> {
+  return (await renderRoutePage(route, fixtures, theme)).html;
 }

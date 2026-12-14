@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadFixtures } from '../../../tools/preview/fixtures/load.ts';
-import { renderRoute, type Theme } from '../../../tools/preview/render-page.ts';
+import { renderRoute, renderRoutePage, type Theme } from '../../../tools/preview/render-page.ts';
 import type { Route } from '../../../tools/preview/routes/types.ts';
 import { MINI_THEME } from '../support/engine.ts';
 
@@ -62,6 +62,20 @@ describe('renderRoute', () => {
     expect(signedOut).toContain('<div data-app-slot="header"></div>');
     const staff = await renderRoute({ ...product, customer: 'staff' }, fixtures, theme);
     expect(staff).toMatch(/data-app-slot="header"><span class="app-allowance-pill">[\s\S]*\$177 to spend/);
+  });
+
+  it('keeps each section on its own, as the Section Rendering API sends it', async () => {
+    const { html, sections } = await renderRoutePage({ ...product, customer: 'staff' }, fixtures, theme);
+    expect([...sections.keys()]).toEqual(
+      expect.arrayContaining(['template--product__main', 'template--product__related', 'sections--header-group__bar']),
+    );
+    const main = sections.get('template--product__main') ?? '';
+    expect(main).toMatch(
+      /^<section id="shopify-section-template--product__main" class="shopify-section product-section">/,
+    );
+    expect(main).toMatch(/<\/section>$/);
+    expect(html).toContain(main);
+    expect(sections.get('sections--header-group__bar')).toContain('$177 to spend');
   });
 
   it('uses the cart fixture named by the route', async () => {
