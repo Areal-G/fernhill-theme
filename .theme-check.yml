@@ -5,6 +5,7 @@ ignore:
   - fixtures/**
   - tests/**
   - preview/**
+  - dist/**
   - docs/**
   - test-results/**
   - playwright-report/**

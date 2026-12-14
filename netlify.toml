@@ -1,0 +1,8 @@
+# The public demo at https://fernhill.arealjagema.com: the preview pages as static files, with the bag kept in the
+# visitor's browser. Netlify runs npm ci, then this build; dist/_redirects gives every page its shop address.
+[build]
+  command = "npm run demo:build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

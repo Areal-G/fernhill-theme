@@ -1,0 +1,12 @@
+/*
+  Styles for the parts only the public demo has. They use the theme's tokens from base.css, so they
+  follow the theme settings.
+*/
+
+/* Until the stored bag is drawn, the page's sample bag stays out of sight. */
+@media (scripting: enabled) {
+  html[data-demo-pending] .section-main-cart,
+  html[data-demo-pending] [data-cart-count] {
+    visibility: hidden;
+  }
+}

@@ -10,6 +10,8 @@
   "scripts": {
     "preview:build": "tsx tools/preview/build.ts",
     "preview:serve": "tsx tools/preview/serve.ts",
+    "demo:build": "tsx tools/demo/build.ts",
+    "demo:serve": "tsx tools/demo/serve.ts",
     "lint": "npm run lint:theme && npm run lint:js && npm run lint:css && npm run format:check",
     "lint:theme": "tsx tools/theme-check.ts",
     "lint:js": "eslint . --max-warnings 0",
@@ -19,8 +21,9 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.assets.json && tsc -p tests/unit/assets && tsc -p tests/unit/demo",
     "test": "vitest run",
     "test:e2e": "playwright test --project=desktop --project=phone",
+    "test:demo": "playwright test --config playwright.demo.config.ts",
     "screenshots": "playwright test --project=screenshots",
-    "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run screenshots"
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e && npm run test:demo && npm run screenshots"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

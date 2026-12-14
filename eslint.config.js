@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/', 'preview/', 'test-results/', 'playwright-report/'],
+    ignores: ['node_modules/', 'preview/', 'dist/', 'test-results/', 'playwright-report/'],
   },
   js.configs.recommended,
   {
