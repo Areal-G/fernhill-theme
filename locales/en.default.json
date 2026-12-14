@@ -70,6 +70,20 @@
       "products": "Products",
       "signed_in_as": "You're signed in as {{ email }}, which isn't on a Fernhill team.",
       "submit": "Send me a sign-in code"
+    },
+    "main_search": {
+      "empty": "Check the spelling, or try a broader word like apron or knife.",
+      "empty_heading": "No results for “{{ terms }}”",
+      "label": "Search the shop",
+      "placeholder": "Search jackets, aprons, knives…",
+      "products": "Products",
+      "results": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      },
+      "start": "Type what you're looking for, like apron or knife.",
+      "submit": "Search",
+      "title": "Search"
     }
   },
   "snippets": {

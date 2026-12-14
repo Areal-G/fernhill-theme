@@ -39,4 +39,12 @@ export default defineRoutes([
     customer: 'staff',
     cart: 'staff-bag',
   },
+  { name: 'search', template: 'search', path: '/search', query: { q: 'apron', type: 'product' }, search: 'apron' },
+  {
+    name: 'search-empty',
+    template: 'search',
+    path: '/search',
+    query: { q: 'tablecloth', type: 'product' },
+    search: 'tablecloth',
+  },
 ]);

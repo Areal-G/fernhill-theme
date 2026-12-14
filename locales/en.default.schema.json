@@ -141,6 +141,14 @@
     },
     "main_page": {
       "name": "Page"
+    },
+    "main_search": {
+      "name": "Search results",
+      "settings": {
+        "products_per_page": {
+          "label": "Products per page"
+        }
+      }
     }
   },
   "settings_schema": {
