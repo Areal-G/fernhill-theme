@@ -103,14 +103,20 @@
       {%- render 'icon', name: 'account' -%}
     </a>
 
+    {%- comment -%}
+      Contract with assets/section-html.js: after a cart change, the product form and the bag ask
+      for the section holding [data-cart-bag] and swap that link in. Keep the attribute, the count
+      in the label and [data-cart-count] on the bubble; tests/unit/theme/header-footer.test.ts pins them.
+    {%- endcomment -%}
     <a
       href="{{ routes.cart_url }}"
       class="header__icon-button header__bag"
       aria-label="{{ 'sections.header.bag' | t: count: item_count }}"
+      data-cart-bag
     >
       {%- render 'icon', name: 'bag' -%}
       {%- if item_count > 0 -%}
-        <span class="header__bag-count" aria-hidden="true">{{ item_count }}</span>
+        <span class="header__bag-count" aria-hidden="true" data-cart-count>{{ item_count }}</span>
       {%- endif -%}
     </a>
   </div>

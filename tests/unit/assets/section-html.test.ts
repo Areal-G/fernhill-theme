@@ -4,9 +4,9 @@ import { headerSectionId, refreshHeaderBag, replaceFromHtml, sectionIdOf } from 
 import { mount } from './support/mount.ts';
 
 const header = (count: number) => `
-  <header id="shopify-section-sections--header-group__header" class="shopify-section section-header">
+  <header id="shopify-section-sections--header-group__header" class="shopify-section">
     <a href="/search">Search</a>
-    <a href="/cart" class="header__bag" aria-label="Bag, ${count} items"><span>${count}</span></a>
+    <a href="/cart" data-cart-bag aria-label="Bag, ${count} items"><span>${count}</span></a>
   </header>`;
 
 describe('section-html', () => {
@@ -28,7 +28,7 @@ describe('section-html', () => {
     const label = refreshHeaderBag({ 'sections--header-group__header': header(3) }, 'sections--header-group__header');
 
     expect(label).toBe('Bag, 3 items');
-    expect(root.querySelector('.header__bag')?.textContent).toBe('3');
+    expect(root.querySelector('[data-cart-bag]')?.textContent).toBe('3');
     expect(root.querySelector('a[href="/search"]')).toBe(search);
   });
 
@@ -36,7 +36,7 @@ describe('section-html', () => {
     const root = mount(header(2));
     expect(refreshHeaderBag({}, 'sections--header-group__header')).toBeNull();
     expect(refreshHeaderBag({ other: header(9) }, null)).toBeNull();
-    expect(replaceFromHtml('<p>nothing</p>', '.header__bag')).toBeNull();
-    expect(root.querySelector('.header__bag')?.textContent).toBe('2');
+    expect(replaceFromHtml('<p>nothing</p>', '[data-cart-bag]')).toBeNull();
+    expect(root.querySelector('[data-cart-bag]')?.textContent).toBe('2');
   });
 });

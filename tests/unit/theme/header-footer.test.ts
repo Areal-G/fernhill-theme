@@ -46,13 +46,21 @@ describe('header', () => {
     expect(await part('header')).toContain('aria-label="Bag, 2 items"');
     const staff = await part('header', { cart: 'staff-bag' });
     expect(staff).toContain('aria-label="Bag, 5 items"');
-    expect(staff).toContain('<span class="header__bag-count" aria-hidden="true">5</span>');
+    expect(staff).toContain('<span class="header__bag-count" aria-hidden="true" data-cart-count>5</span>');
   });
 
   it('hides the bubble for an empty bag', async () => {
     const html = await part('header', { cart: 'empty' });
     expect(html).toContain('aria-label="Bag, empty"');
-    expect(html).not.toContain('header__bag-count');
+    expect(html).not.toContain('data-cart-count');
+  });
+
+  // assets/section-html.js finds the header section and swaps the bag link through these hooks.
+  it('keeps the bag link hooks that cart scripts update', async () => {
+    const html = await part('header', { cart: 'staff-bag' });
+    expect(html.match(/data-cart-bag/g)).toHaveLength(1);
+    expect(html).toMatch(/<a href="\/cart" [^>]*aria-label="Bag, 5 items" data-cart-bag>/);
+    expect(html).toMatch(/data-cart-bag>[\s\S]*data-cart-count>5</);
   });
 
   it('links to sign in for guests and to the account for customers', async () => {

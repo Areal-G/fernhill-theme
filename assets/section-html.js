@@ -8,6 +8,12 @@
 const SECTION_PREFIX = 'shopify-section-';
 
 /**
+ * The header's bag link. The header section marks it with this attribute (see sections/header.liquid),
+ * so the bag count follows the link wherever the header puts it, whatever its classes.
+ */
+export const CART_BAG_SELECTOR = '[data-cart-bag]';
+
+/**
  * The id Shopify uses for a section, read from its wrapper (id="shopify-section-<id>").
  * @param {Element | null} element - the wrapper or anything inside it
  * @returns {string | null}
@@ -17,9 +23,9 @@ export function sectionIdOf(element) {
   return wrapper ? wrapper.id.slice(SECTION_PREFIX.length) : null;
 }
 
-/** The header section's id, so a cart request can ask for its new bag count. */
+/** The id of the section holding the bag link, so a cart request can ask for its new count. */
 export function headerSectionId() {
-  return sectionIdOf(document.querySelector('.section-header'));
+  return sectionIdOf(document.querySelector(CART_BAG_SELECTOR));
 }
 
 /**
@@ -55,5 +61,5 @@ export function replaceFromHtml(html, selector) {
 export function refreshHeaderBag(sections, headerId) {
   const html = headerId ? sections[headerId] : undefined;
   if (html === undefined) return null;
-  return replaceFromHtml(html, '.header__bag')?.getAttribute('aria-label') ?? null;
+  return replaceFromHtml(html, CART_BAG_SELECTOR)?.getAttribute('aria-label') ?? null;
 }

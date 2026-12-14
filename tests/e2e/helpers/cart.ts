@@ -10,13 +10,13 @@ export const CAP_MESSAGE = 'You can buy up to 3 with your staff account. Lower t
  * change. Built from the header on the page, so it follows the header's markup.
  */
 export async function headerWithCount(page: Page, count: number): Promise<{ id: string; html: string }> {
-  const header = page.locator('.section-header').first();
+  const header = page.locator('[id^="shopify-section-"]', { has: page.locator('[data-cart-bag]') }).first();
   const id = (await header.getAttribute('id'))?.replace('shopify-section-', '');
-  if (!id) throw new Error('The header has no section id');
+  if (!id) throw new Error('No section holds the bag link');
   const inner = (await header.innerHTML())
     .replace(/Bag, \d+ items?/, `Bag, ${String(count)} items`)
-    .replace(/(class="header__bag-count"[^>]*>)\d+</, `$1${String(count)}<`);
-  return { id, html: `<div id="shopify-section-${id}" class="shopify-section section-header">${inner}</div>` };
+    .replace(/(data-cart-count[^>]*>)\d+</, `$1${String(count)}<`);
+  return { id, html: `<div id="shopify-section-${id}" class="shopify-section">${inner}</div>` };
 }
 
 /** A section of another preview page, from the preview's own Section Rendering API answer. */

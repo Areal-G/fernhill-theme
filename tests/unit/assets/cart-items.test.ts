@@ -14,7 +14,7 @@ const labels = {
 };
 
 const header = (count: number) =>
-  `<header id="shopify-section-${HEADER_ID}" class="shopify-section section-header"><a href="/cart" class="header__bag" aria-label="Bag, ${String(count)} items">${String(count)}</a></header>`;
+  `<header id="shopify-section-${HEADER_ID}" class="shopify-section"><a href="/cart" data-cart-bag aria-label="Bag, ${String(count)} items">${String(count)}</a></header>`;
 
 const line = (index: number, key: string, title: string, quantity: number) => `
   <li data-line="${String(index)}" data-key="${key}" data-quantity="${String(quantity)}" data-reason="Change ${title} to check out.">
@@ -157,7 +157,7 @@ describe('cart-items', () => {
     expect(sent(fetchMock, 0)).toMatchObject({ line: 1, quantity: 3, sections: `${SECTION_ID},${HEADER_ID}` });
     expect(bag.capInput().value).toBe('3');
     expect(bag.query('[data-subtotal]').textContent).toBe('84');
-    expect(bag.query('.header__bag').getAttribute('aria-label')).toBe('Bag, 4 items');
+    expect(bag.query('[data-cart-bag]').getAttribute('aria-label')).toBe('Bag, 4 items');
     expect(bag.status().textContent).toBe('Bag updated. Bag, 4 items');
   });
 

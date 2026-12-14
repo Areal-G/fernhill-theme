@@ -7,8 +7,8 @@ import { mount } from './support/mount.ts';
 const HEADER_ID = 'sections--header-group__header';
 
 const header = (count: number) => `
-  <header id="shopify-section-${HEADER_ID}" class="shopify-section section-header">
-    <a href="/cart" class="header__bag" aria-label="Bag, ${String(count)} items">${String(count)}</a>
+  <header id="shopify-section-${HEADER_ID}" class="shopify-section">
+    <a href="/cart" data-cart-bag aria-label="Bag, ${String(count)} items">${String(count)}</a>
   </header>`;
 
 function json(status: number, body: unknown): Response {
@@ -84,7 +84,7 @@ describe('product-form', () => {
       items: [{ id: 101003, quantity: 2 }],
       sections: HEADER_ID,
     });
-    expect(root.querySelector('.header__bag')?.textContent).toBe('4');
+    expect(root.querySelector('[data-cart-bag]')?.textContent).toBe('4');
     expect(status.textContent).toBe('Classic chef jacket is in your bag. Bag, 4 items');
   });
 
