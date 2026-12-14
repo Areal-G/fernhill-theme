@@ -121,16 +121,6 @@
   font-weight: var(--weight-bold);
 }
 
-.customer__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-11);
-  border-radius: 20px;
-  background: var(--color-paper);
-  box-shadow: 0 0 0 1px var(--color-line);
-}
-
 .customer__card p {
   margin: 0;
 }
@@ -241,9 +231,5 @@
 
   .customer__row {
     flex-direction: column;
-  }
-
-  .customer__card {
-    padding: var(--space-9);
   }
 }

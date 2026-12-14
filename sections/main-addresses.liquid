@@ -9,7 +9,7 @@
       {%- if customer.addresses.size > 0 -%}
         <ul class="customer__addresses" role="list">
           {%- for address in customer.addresses -%}
-            <li class="customer__card">
+            <li class="panel customer__card">
               {%- if address == customer.default_address -%}
                 <span class="badge badge--staff">{{ 'customer.addresses.default' | t }}</span>
               {%- endif -%}
@@ -35,7 +35,7 @@
       {%- endif -%}
     </div>
 
-    <div class="customer__card">
+    <div class="panel customer__card">
       <h2 class="customer__subtitle" id="NewAddress">{{ 'customer.addresses.add' | t }}</h2>
       {%- form 'customer_address', customer.new_address, class: 'customer__form', aria-labelledby: 'NewAddress' -%}
         {% render 'form-errors', form: form %}

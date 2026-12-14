@@ -77,6 +77,7 @@
   --radius-lg: 14px;
   --radius-xl: 18px;
   --radius-2xl: 24px;
+  --radius-panel: 20px;
   --radius-pill: 999px;
   --border-width: 1px;
   --control-border-width: 1.5px;
@@ -404,6 +405,23 @@ a {
 
 .card-link:focus-visible::after {
   box-shadow: var(--focus-ring);
+}
+
+/* A paper panel with a hairline edge: the bag summary and the account cards (board S5). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-11);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  box-shadow: 0 0 0 var(--border-width) var(--color-line);
+}
+
+@media (width < 750px) {
+  .panel {
+    padding: var(--space-9);
+  }
 }
 
 /* Badges on product photos */
