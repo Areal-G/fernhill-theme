@@ -30,7 +30,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['assets/**/*.js'],
+    files: ['assets/**/*.js', 'tools/demo/browser/**/*.js'],
     languageOptions: {
       sourceType: 'module',
       globals: globals.browser,

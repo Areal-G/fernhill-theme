@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["assets/**/*.js"]
+  "include": ["assets/**/*.js", "tools/demo/browser/**/*.js"]
 }
