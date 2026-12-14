@@ -1,0 +1,9 @@
+{%- doc -%}
+  Prints "true" when the signed-in customer has the theme's staff tag (Theme settings > Staff) and
+  nothing otherwise. The staff-only collection, the product page and the product card all ask this
+  one snippet, so they never disagree about who counts as staff.
+
+  @example
+  {%- capture is_staff -%}{% render 'staff-customer' %}{%- endcapture -%}
+{%- enddoc -%}
+{%- if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag -%}true{%- endif -%}

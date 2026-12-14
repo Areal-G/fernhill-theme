@@ -11,10 +11,9 @@
   photos. This is a courtesy: the Staff Store app's cart validation blocks checkout for anyone else.
 {%- endcomment -%}
 {%- liquid
-  assign is_staff = false
-  if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
-    assign is_staff = true
-  endif
+  capture is_staff
+    render 'staff-customer'
+  endcapture
   assign heading_id = 'StaffHeading-' | append: section.id
   assign email_id = 'StaffEmail-' | append: section.id
 -%}
@@ -30,12 +29,12 @@
         {{- 'sections.main_collection_staff.badge' | t -}}
       </span>
     </h1>
-    {%- if is_staff and collection.description != blank -%}
+    {%- if is_staff == 'true' and collection.description != blank -%}
       <div class="staff-collection__description rte">{{ collection.description }}</div>
     {%- endif -%}
   </div>
 
-  {%- if is_staff -%}
+  {%- if is_staff == 'true' -%}
     {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when '@app' -%}

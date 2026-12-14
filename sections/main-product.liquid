@@ -18,12 +18,12 @@
   # Staff-only products follow the product card's rule: anyone without the staff tag sees
   # "Staff price" and a sign-in link. The app's cart validation still guards checkout.
   assign staff_collections = product.collections | where: 'template_suffix', 'staff'
+  capture is_staff
+    render 'staff-customer'
+  endcapture
   assign locked = false
-  if staff_collections.size > 0
+  if staff_collections.size > 0 and is_staff != 'true'
     assign locked = true
-    if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
-      assign locked = false
-    endif
   endif
 
   assign crumb = collection

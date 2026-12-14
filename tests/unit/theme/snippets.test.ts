@@ -116,6 +116,35 @@ describe('price', () => {
   });
 });
 
+describe('staff-customer', () => {
+  const source = readFileSync(path.join(REPO_ROOT, 'snippets/staff-customer.liquid'), 'utf8');
+  const check = async (customer: string | null, staffTag = 'staff-store') =>
+    (await renderInTheme(source, { customer }, { settings: { staff_tag: staffTag } })).trim();
+
+  it('says true only for a signed-in customer with the staff tag', async () => {
+    expect(await check('staff')).toBe('true');
+    expect(await check('regular')).toBe('');
+    expect(await check(null)).toBe('');
+  });
+
+  it('follows the Staff customer tag setting, and a blank tag lets nobody in', async () => {
+    expect(await check('staff', 'kitchen-crew')).toBe('');
+    expect(await check('staff', '')).toBe('');
+  });
+
+  it('is what the product card, product page and staff collection ask', () => {
+    for (const file of [
+      'snippets/product-card.liquid',
+      'sections/main-product.liquid',
+      'sections/main-collection-staff.liquid',
+    ]) {
+      const liquid = readFileSync(path.join(REPO_ROOT, file), 'utf8');
+      expect(liquid, file).toContain("render 'staff-customer'");
+      expect(liquid, file).not.toContain('settings.staff_tag');
+    }
+  });
+});
+
 describe('product-card', () => {
   it('matches the S1 jacket card: plain badge, short price, subtitle and swatches', async () => {
     const html = await card('classic-chef-jacket');

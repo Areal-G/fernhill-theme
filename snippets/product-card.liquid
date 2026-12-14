@@ -25,12 +25,11 @@
   if staff_collections.size > 0
     assign staff_only = true
   endif
-  assign is_staff = false
-  if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
-    assign is_staff = true
-  endif
+  capture is_staff
+    render 'staff-customer'
+  endcapture
   assign locked = false
-  if staff_only and is_staff == false
+  if staff_only and is_staff != 'true'
     assign locked = true
   endif
 
