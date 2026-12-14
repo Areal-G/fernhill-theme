@@ -19,6 +19,10 @@
   list-style: none;
 }
 
+.main-product__breadcrumbs li {
+  display: flex;
+}
+
 .main-product__breadcrumbs li + li::before {
   content: '/';
   padding: 0 var(--space-1);
@@ -197,6 +201,11 @@ media-gallery:not(:defined) .main-product__dots {
 .main-product__title + .main-product__price-row,
 .main-product__price-row + .main-product__description {
   margin-top: calc(var(--space-4) - var(--info-gap));
+}
+
+/* An app block with nothing to say, such as the allowance box for a guest, takes no room. */
+.main-product__info > .shopify-app-block:empty {
+  display: none;
 }
 
 /* Buy buttons */
