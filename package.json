@@ -18,7 +18,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.assets.json",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "test:e2e": "playwright test --project=desktop --project=phone",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -9,7 +9,7 @@
       {%- endif -%}
 
       {%- if section.settings.show_newsletter -%}
-        {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter', novalidate: 'novalidate' -%}
+        {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
           <div class="newsletter__row">
             <label class="visually-hidden" for="FooterNewsletterEmail">{{ 'sections.footer.email_label' | t }}</label>
