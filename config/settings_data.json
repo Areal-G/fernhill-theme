@@ -1,0 +1,21 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_ink": "#1f2a22",
+      "color_muted": "#6b6457",
+      "color_line": "#e7e1d6",
+      "color_page": "#f6f2ea",
+      "color_paper": "#fffdf8",
+      "color_forest": "#2f5d46",
+      "color_forest_light": "#e6f0ea",
+      "color_clay": "#a4482a",
+      "type_heading_font": "fraunces_n5",
+      "type_body_font": "inter_n4",
+      "staff_tag": "staff-store",
+      "social_instagram_link": "",
+      "social_facebook_link": "",
+      "social_tiktok_link": ""
+    }
+  }
+}

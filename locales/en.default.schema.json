@@ -1,0 +1,71 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "color_clay": {
+          "label": "Sale"
+        },
+        "color_forest": {
+          "label": "Accent"
+        },
+        "color_forest_light": {
+          "label": "Accent background"
+        },
+        "color_ink": {
+          "label": "Text and dark backgrounds"
+        },
+        "color_line": {
+          "label": "Borders"
+        },
+        "color_muted": {
+          "label": "Secondary text"
+        },
+        "color_page": {
+          "label": "Page background"
+        },
+        "color_paper": {
+          "label": "Card background"
+        },
+        "paragraph": {
+          "content": "Keep text at a 4.5:1 contrast with the background it sits on."
+        }
+      }
+    },
+    "social": {
+      "name": "Social media",
+      "settings": {
+        "social_facebook_link": {
+          "label": "Facebook"
+        },
+        "social_instagram_link": {
+          "label": "Instagram"
+        },
+        "social_tiktok_link": {
+          "label": "TikTok"
+        }
+      }
+    },
+    "staff": {
+      "name": "Staff store",
+      "settings": {
+        "staff_tag": {
+          "info": "Signed-in customers with this tag see collections that use the staff template. Use the tag set in the Staff Store app.",
+          "label": "Staff customer tag"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "type_body_font": {
+          "label": "Body"
+        },
+        "type_heading_font": {
+          "info": "Used for headings and the logo.",
+          "label": "Headings"
+        }
+      }
+    }
+  }
+}

@@ -8,9 +8,10 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "lint": "npm run lint:js && npm run lint:css && npm run format:check",
+    "lint": "npm run lint:theme && npm run lint:js && npm run lint:css && npm run format:check",
+    "lint:theme": "tsx tools/theme-check.ts",
     "lint:js": "eslint . --max-warnings 0",
-    "lint:css": "stylelint \"**/*.css\" --max-warnings 0 --allow-empty-input",
+    "lint:css": "stylelint \"**/*.css\" --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json",

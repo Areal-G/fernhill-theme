@@ -1,0 +1,10 @@
+extends: theme-check:recommended
+ignore:
+  - node_modules/**
+  - tools/**
+  - fixtures/**
+  - tests/**
+  - preview/**
+  - docs/**
+  - test-results/**
+  - playwright-report/**

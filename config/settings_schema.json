@@ -1,0 +1,117 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Fernhill",
+    "theme_version": "0.1.0",
+    "theme_author": "Areal",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.colors.settings.paragraph.content"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "t:settings_schema.colors.settings.color_ink.label",
+        "default": "#1f2a22"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "t:settings_schema.colors.settings.color_muted.label",
+        "default": "#6b6457"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "t:settings_schema.colors.settings.color_line.label",
+        "default": "#e7e1d6"
+      },
+      {
+        "type": "color",
+        "id": "color_page",
+        "label": "t:settings_schema.colors.settings.color_page.label",
+        "default": "#f6f2ea"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "t:settings_schema.colors.settings.color_paper.label",
+        "default": "#fffdf8"
+      },
+      {
+        "type": "color",
+        "id": "color_forest",
+        "label": "t:settings_schema.colors.settings.color_forest.label",
+        "default": "#2f5d46"
+      },
+      {
+        "type": "color",
+        "id": "color_forest_light",
+        "label": "t:settings_schema.colors.settings.color_forest_light.label",
+        "default": "#e6f0ea"
+      },
+      {
+        "type": "color",
+        "id": "color_clay",
+        "label": "t:settings_schema.colors.settings.color_clay.label",
+        "default": "#a4482a"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "t:settings_schema.typography.settings.type_heading_font.label",
+        "info": "t:settings_schema.typography.settings.type_heading_font.info",
+        "default": "fraunces_n5"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "t:settings_schema.typography.settings.type_body_font.label",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.staff.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "staff_tag",
+        "label": "t:settings_schema.staff.settings.staff_tag.label",
+        "info": "t:settings_schema.staff.settings.staff_tag.info",
+        "default": "staff-store"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social.name",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "t:settings_schema.social.settings.social_instagram_link.label"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "t:settings_schema.social.settings.social_facebook_link.label"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "t:settings_schema.social.settings.social_tiktok_link.label"
+      }
+    ]
+  }
+]
