@@ -1,0 +1,226 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Kitchen workwear and tools",
+        "heading": "Made for long shifts and busy kitchens.",
+        "text": "Jackets that survive a 60° wash, aprons that soften with age, and knives that hold an edge. Repaired free for a year.",
+        "button_label": "Shop workwear",
+        "button_link": "shopify://collections/workwear",
+        "button_2_label": "Set up a team store",
+        "button_2_link": "shopify://pages/for-teams",
+        "image_1": "shopify://shop_images/hero.jpg",
+        "image_2": "shopify://shop_images/coat.jpg",
+        "image_3": "shopify://shop_images/knife.jpg"
+      },
+      "blocks": {
+        "returns": {
+          "type": "tick",
+          "settings": {
+            "text": "Free 30-day returns"
+          }
+        },
+        "sizes": {
+          "type": "tick",
+          "settings": {
+            "text": "Sizes XS to 4XL"
+          }
+        },
+        "team_store": {
+          "type": "shopify://apps/staff-store/blocks/team-store-card/7c1e2a90-4b6d-4f1a-9c3e-2d8f5b6a1e01",
+          "settings": {}
+        }
+      },
+      "block_order": ["returns", "sizes", "team_store"]
+    },
+    "categories": {
+      "type": "category-grid",
+      "settings": {
+        "heading": "Shop by category",
+        "link_label": "All categories",
+        "link": "/collections"
+      },
+      "blocks": {
+        "workwear": {
+          "type": "collection",
+          "settings": {
+            "collection": "workwear"
+          }
+        },
+        "kitchen": {
+          "type": "collection",
+          "settings": {
+            "collection": "kitchen"
+          }
+        },
+        "coffee": {
+          "type": "collection",
+          "settings": {
+            "collection": "coffee"
+          }
+        },
+        "tools": {
+          "type": "collection",
+          "settings": {
+            "collection": "tools"
+          }
+        }
+      },
+      "block_order": ["workwear", "kitchen", "coffee", "tools"]
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Best sellers this month",
+        "products_to_show": 4
+      },
+      "blocks": {
+        "all": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
+            "label": "All"
+          }
+        },
+        "workwear": {
+          "type": "collection",
+          "settings": {
+            "collection": "workwear",
+            "label": ""
+          }
+        },
+        "kitchen": {
+          "type": "collection",
+          "settings": {
+            "collection": "kitchen",
+            "label": ""
+          }
+        },
+        "coffee": {
+          "type": "collection",
+          "settings": {
+            "collection": "coffee",
+            "label": ""
+          }
+        }
+      },
+      "block_order": ["all", "workwear", "kitchen", "coffee"]
+    },
+    "team_band": {
+      "type": "team-band",
+      "settings": {
+        "eyebrow": "For restaurants, hotels and caterers",
+        "heading": "Give your whole team their own store.",
+        "button_label": "Set up a team store",
+        "button_link": "shopify://pages/for-teams",
+        "button_2_label": "Sign in as staff",
+        "button_2_link": "/account/login",
+        "image": "shopify://shop_images/team.jpg",
+        "overlay_opacity": 60
+      },
+      "blocks": {
+        "allowance": {
+          "type": "item",
+          "settings": {
+            "text": "An allowance per person that resets each quarter"
+          }
+        },
+        "uniforms": {
+          "type": "item",
+          "settings": {
+            "text": "Uniforms only your staff can see and order"
+          }
+        },
+        "invoice": {
+          "type": "item",
+          "settings": {
+            "text": "One monthly invoice, with every order on it"
+          }
+        },
+        "staff_allowance": {
+          "type": "shopify://apps/staff-store/blocks/staff-allowance/3f9d6c21-8a4e-4b7f-a2c5-6e1d0b9f4a72",
+          "settings": {}
+        }
+      },
+      "block_order": ["allowance", "uniforms", "invoice", "staff_allowance"]
+    },
+    "tested": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/prep.jpg",
+        "image_position": "left",
+        "eyebrow": "Tested on the line",
+        "heading": "Every jacket spends a month in a working kitchen before we sell it.",
+        "text": "We send new cuts to cooks, bakers and baristas first. They wear them through double shifts and hot washes, and tell us what rubs, rips or fades. Then we change it.",
+        "button_label": "Read how we test",
+        "button_link": "shopify://blogs/journal/choosing-a-chef-jacket"
+      },
+      "blocks": {
+        "weight": {
+          "type": "stat",
+          "settings": {
+            "value": "240 g",
+            "label": "Cotton twill, light enough for the pass"
+          }
+        },
+        "wash": {
+          "type": "stat",
+          "settings": {
+            "value": "60°C",
+            "label": "Hot washes, colour stays put"
+          }
+        },
+        "repairs": {
+          "type": "stat",
+          "settings": {
+            "value": "1 year",
+            "label": "Free repairs on all workwear"
+          }
+        }
+      },
+      "block_order": ["weight", "wash", "repairs"]
+    },
+    "journal": {
+      "type": "journal-list",
+      "settings": {
+        "heading": "From the journal",
+        "blog": "journal",
+        "articles_to_show": 3,
+        "link_label": "All stories"
+      }
+    },
+    "values": {
+      "type": "values-row",
+      "settings": {},
+      "blocks": {
+        "repairs": {
+          "type": "value",
+          "settings": {
+            "icon": "shield",
+            "title": "Free repairs for a year",
+            "text": "Torn pocket or loose button? Send it back, we fix it."
+          }
+        },
+        "washes": {
+          "type": "value",
+          "settings": {
+            "icon": "sync",
+            "title": "Washes at 60°C",
+            "text": "Tested for 100 hot washes without fading or shrinking."
+          }
+        },
+        "sizes": {
+          "type": "value",
+          "settings": {
+            "icon": "people",
+            "title": "Sizes XS to 4XL",
+            "text": "Every cut in every size, with a fit guide on each page."
+          }
+        }
+      },
+      "block_order": ["repairs", "washes", "sizes"]
+    }
+  },
+  "order": ["hero", "categories", "best_sellers", "team_band", "tested", "journal", "values"]
+}

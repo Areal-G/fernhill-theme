@@ -1,0 +1,83 @@
+/* Journal story card (snippets/article-card.liquid), as in "From the journal" on board S1. */
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--color-ink);
+}
+
+.article-card__media {
+  aspect-ratio: 10 / 7;
+}
+
+.article-card__media > img {
+  transition: transform var(--duration-base) ease;
+}
+
+.article-card:hover .article-card__media > img {
+  transform: scale(1.02);
+}
+
+.article-card__topic {
+  color: var(--color-forest);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-bold);
+}
+
+.article-card__title {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--display-sm);
+  line-height: 1.25;
+}
+
+.article-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the card, so the photo is clickable too. */
+.article-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.article-card__link:focus-visible {
+  box-shadow: none;
+}
+
+.article-card__link:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
+.article-card:hover .article-card__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.article-card__meta {
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+}
+
+@media (width < 750px) {
+  .article-card {
+    gap: var(--space-4);
+  }
+
+  .article-card__title {
+    font-size: var(--font-size-2xl);
+    line-height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-card:hover .article-card__media > img {
+    transform: none;
+  }
+}

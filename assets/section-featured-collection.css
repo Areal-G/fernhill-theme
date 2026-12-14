@@ -1,0 +1,62 @@
+/* Featured collection (board S1): a product grid with pills that switch between collections. */
+.featured-collection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-11);
+  padding-bottom: var(--section-gap);
+}
+
+.featured-collection__tabs {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Without the script the tabs could not switch anything, so they keep their space but stay hidden. */
+collection-tabs:not(:defined) .featured-collection__tabs {
+  visibility: hidden;
+}
+
+.featured-collection__tab {
+  flex: none;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.featured-collection__tab:hover {
+  border-color: var(--color-ink);
+}
+
+.featured-collection__tab[aria-selected='true'] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.featured-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-13) var(--space-9);
+}
+
+@media (width < 990px) {
+  .featured-collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-11) var(--space-6);
+  }
+}
+
+@media (width < 750px) {
+  .featured-collection {
+    gap: var(--space-6);
+  }
+
+  /* On phones the pills scroll sideways under the heading instead of wrapping. */
+  .featured-collection__tabs {
+    width: calc(100% + 2 * var(--page-gutter));
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding: var(--space-1) var(--page-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

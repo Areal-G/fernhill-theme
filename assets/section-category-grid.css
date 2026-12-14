@@ -1,0 +1,86 @@
+/* Shop by category (board S1): square collection photos with the title and product count. */
+.category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-11);
+  padding-bottom: var(--space-17);
+}
+
+.category-grid__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-9);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.category-card__media {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.category-card__media > img {
+  transition: transform var(--duration-base) ease;
+}
+
+.category-card:hover .category-card__media > img {
+  transform: scale(1.02);
+}
+
+.category-card__row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.category-card__title {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.category-card:hover .category-card__title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.category-card__count {
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+@media (width < 990px) {
+  .category-grid__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+}
+
+@media (width < 750px) {
+  .category-grid {
+    gap: var(--space-6);
+    padding-bottom: var(--section-gap);
+  }
+
+  .category-card__title {
+    font-size: var(--font-size-2xl);
+    line-height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card:hover .category-card__media > img {
+    transform: none;
+  }
+}

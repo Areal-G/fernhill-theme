@@ -1,0 +1,157 @@
+/* Team band (board S1): a dark panel that sells team stores, with a photo side that holds an app block. */
+.team-band {
+  --team-band-heading-size: 48px;
+  --team-band-media-width: 42%;
+
+  padding-bottom: var(--section-gap);
+}
+
+.team-band__panel {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.team-band__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 22px;
+  padding: var(--space-16);
+}
+
+.team-band__eyebrow {
+  color: var(--color-on-dark-accent);
+}
+
+.team-band__heading {
+  color: var(--color-on-dark);
+  max-width: 11em;
+  font-size: var(--team-band-heading-size);
+  line-height: 1.125;
+  letter-spacing: -0.02em;
+}
+
+.team-band__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  font-size: var(--font-size-xl);
+}
+
+.team-band__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.team-band__item .icon {
+  --icon-size: 18px;
+
+  color: var(--color-on-dark-accent);
+}
+
+.team-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.team-band__media {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--team-band-media-width);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-14);
+}
+
+.team-band__image {
+  position: absolute;
+  inset: 0;
+}
+
+.team-band__image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focal-point, 50% 50%);
+}
+
+/* Darkens the photo towards the bottom, so the panel reads as one dark band and the card stands out. */
+.team-band__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--color-ink) 40%, transparent), var(--color-ink));
+  opacity: var(--overlay-opacity, 0.6);
+}
+
+.team-band__app {
+  position: relative;
+  width: 100%;
+}
+
+.team-band__app > :not(:empty) {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-dialog);
+}
+
+@media (width < 990px) {
+  .team-band__panel {
+    flex-direction: column;
+  }
+
+  .team-band__content {
+    padding: var(--space-13);
+  }
+
+  .team-band__media {
+    flex-basis: auto;
+    min-height: 360px;
+    padding: var(--space-13);
+  }
+}
+
+@media (width < 750px) {
+  .team-band {
+    --team-band-heading-size: 28px;
+  }
+
+  .team-band__panel {
+    border-radius: var(--radius-xl);
+  }
+
+  .team-band__content {
+    gap: var(--space-6);
+    padding: 26px;
+  }
+
+  /* The phone board keeps the band to its heading and main button; the app card stays below them. */
+  .team-band__eyebrow,
+  .team-band__list,
+  .team-band__secondary,
+  .team-band__image {
+    display: none;
+  }
+
+  .team-band__actions {
+    margin-top: 0;
+  }
+
+  .team-band__actions .button {
+    flex: 1;
+  }
+
+  .team-band__media {
+    min-height: 0;
+    padding: 0 26px 26px;
+  }
+
+  .team-band__media:not(:has(.team-band__app > :not(:empty))) {
+    display: none;
+  }
+}

@@ -1,0 +1,167 @@
+{{ 'section-team-band.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign items = section.blocks | where: 'type', 'item'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign show_button = false
+  if section.settings.button_label != blank and section.settings.button_link != blank
+    assign show_button = true
+  endif
+  assign show_button_2 = false
+  if section.settings.button_2_label != blank and section.settings.button_2_link != blank
+    assign show_button_2 = true
+  endif
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+
+<div class="team-band page-width">
+  <div class="team-band__panel">
+    <div class="team-band__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow team-band__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="heading team-band__heading">{{ section.settings.heading | escape }}</h2>
+
+      {%- if items.size > 0 -%}
+        <ul class="team-band__list" role="list">
+          {%- for block in items -%}
+            <li class="team-band__item" {{ block.shopify_attributes }}>
+              {% render 'icon', name: 'check', size: 18, stroke: 2.6 %}
+              {{- block.settings.text | escape -}}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if show_button or show_button_2 -%}
+        <div class="team-band__actions">
+          {%- if show_button -%}
+            {% render 'button',
+              label: section.settings.button_label,
+              url: section.settings.button_link,
+              style: 'cream'
+            %}
+          {%- endif -%}
+          {%- if show_button_2 -%}
+            {% render 'button',
+              label: section.settings.button_2_label,
+              url: section.settings.button_2_link,
+              style: 'on-dark',
+              class: 'team-band__secondary'
+            %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank or app_blocks.size > 0 -%}
+      <div class="team-band__media">
+        {%- if section.settings.image != blank -%}
+          <div class="team-band__image" style="--overlay-opacity: {{ overlay_opacity }}">
+            {% render 'image', image: section.settings.image, sizes: '(min-width: 990px) 40vw, 100vw', alt: '' %}
+          </div>
+        {%- endif -%}
+        {%- if app_blocks.size > 0 -%}
+          <div class="team-band__app">
+            {%- for block in app_blocks -%}
+              {% render block %}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.team_band.name",
+  "tag": "section",
+  "class": "section-team-band",
+  "max_blocks": 7,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.team_band.settings.eyebrow.label",
+      "default": "For restaurants, hotels and caterers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.team_band.settings.heading.label",
+      "default": "Give your whole team their own store."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.team_band.settings.buttons.content"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.team_band.settings.button_label.label",
+      "default": "Set up a team store"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.team_band.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "t:sections.team_band.settings.button_2_label.label",
+      "default": "Sign in as staff"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "t:sections.team_band.settings.button_2_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.team_band.settings.background.content",
+      "info": "t:sections.team_band.settings.background.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.team_band.settings.image.label"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sections.team_band.settings.overlay_opacity.label",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.team_band.blocks.item.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.team_band.blocks.item.settings.text.label",
+          "default": "An allowance per person that resets each quarter"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.team_band.name",
+      "blocks": [{ "type": "item" }]
+    }
+  ]
+}
+{% endschema %}

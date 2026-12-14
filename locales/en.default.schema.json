@@ -16,6 +16,63 @@
       },
       "name": "Announcement bar"
     },
+    "category_grid": {
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "info": "Leave empty to use the collection's photo.",
+              "label": "Photo"
+            },
+            "title": {
+              "info": "Leave empty to use the collection's title.",
+              "label": "Title"
+            }
+          }
+        }
+      },
+      "name": "Category grid",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "link_label": {
+          "label": "Link label"
+        }
+      }
+    },
+    "featured_collection": {
+      "blocks": {
+        "collection": {
+          "name": "Collection tab",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "label": {
+              "info": "Leave empty to use the collection's title. With two or more collections, shoppers switch between them with tabs.",
+              "label": "Tab label"
+            }
+          }
+        }
+      },
+      "name": "Featured collection",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "products_to_show": {
+          "label": "Products per collection"
+        }
+      }
+    },
     "footer": {
       "blocks": {
         "link_list": {
@@ -66,6 +123,119 @@
     "header_group": {
       "name": "Header group"
     },
+    "hero": {
+      "blocks": {
+        "tick": {
+          "name": "Tick",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "name": "Hero",
+      "settings": {
+        "button_2_label": {
+          "label": "Second button label"
+        },
+        "button_2_link": {
+          "label": "Second button link"
+        },
+        "button_label": {
+          "label": "First button label"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "buttons": {
+          "content": "Buttons"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image_1": {
+          "label": "Tall photo"
+        },
+        "image_2": {
+          "label": "Top photo"
+        },
+        "image_3": {
+          "label": "Bottom photo"
+        },
+        "images": {
+          "content": "Photos",
+          "info": "The first photo fills the tall frame and is the only one shown on phones."
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "image_with_text": {
+      "blocks": {
+        "stat": {
+          "name": "Figure",
+          "settings": {
+            "label": {
+              "label": "Caption"
+            },
+            "value": {
+              "label": "Figure"
+            }
+          }
+        }
+      },
+      "name": "Image with text",
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Photo"
+        },
+        "image_position": {
+          "label": "Photo position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "journal_list": {
+      "name": "Journal list",
+      "settings": {
+        "articles_to_show": {
+          "label": "Stories to show"
+        },
+        "blog": {
+          "label": "Blog"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "link_label": {
+          "info": "Links to the blog. Leave empty to hide the link.",
+          "label": "Link label"
+        }
+      }
+    },
     "main_404": {
       "name": "Page not found",
       "settings": {
@@ -86,8 +256,109 @@
         }
       }
     },
+    "main_article": {
+      "name": "Story",
+      "settings": {
+        "show_author": {
+          "label": "Show the author"
+        },
+        "show_date": {
+          "label": "Show the date"
+        },
+        "show_reading_time": {
+          "label": "Show the reading time"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Blog",
+      "settings": {
+        "articles_per_page": {
+          "label": "Stories per page"
+        },
+        "show_tags": {
+          "label": "Show topic links"
+        },
+        "text": {
+          "label": "Introduction"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
+    },
+    "team_band": {
+      "blocks": {
+        "item": {
+          "name": "Checklist item",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "name": "Team band",
+      "settings": {
+        "background": {
+          "content": "Photo",
+          "info": "Fills the right side of the band behind any app block. Phones show the heading and the first button only."
+        },
+        "button_2_label": {
+          "label": "Second button label"
+        },
+        "button_2_link": {
+          "label": "Second button link"
+        },
+        "button_label": {
+          "label": "First button label"
+        },
+        "button_link": {
+          "label": "First button link"
+        },
+        "buttons": {
+          "content": "Buttons"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "image": {
+          "label": "Photo"
+        },
+        "overlay_opacity": {
+          "label": "Photo darkening"
+        }
+      }
+    },
+    "values_row": {
+      "blocks": {
+        "value": {
+          "name": "Value",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options": {
+                "people": "People",
+                "shield": "Shield",
+                "sync": "Washing",
+                "tag": "Price tag",
+                "truck": "Delivery",
+                "undo": "Returns"
+              }
+            },
+            "text": {
+              "label": "Text"
+            },
+            "title": {
+              "label": "Title"
+            }
+          }
+        }
+      },
+      "name": "Values row"
     }
   },
   "settings_schema": {

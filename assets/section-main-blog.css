@@ -1,0 +1,77 @@
+/* The journal's blog page: title, topic pills, story cards and page links. */
+.main-blog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding-block: var(--space-15) var(--section-gap);
+}
+
+.main-blog__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.main-blog__text {
+  max-width: 560px;
+  font-size: var(--font-size-2xl);
+  line-height: 28px;
+}
+
+.main-blog__topic-list,
+.main-blog__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.main-blog__topics {
+  margin-top: var(--space-3);
+}
+
+.main-blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-14) var(--space-9);
+}
+
+.main-blog__pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.main-blog__page {
+  justify-content: center;
+  min-width: var(--control-height-sm);
+  padding: 0 var(--space-5);
+}
+
+.main-blog__gap {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-sm);
+  color: var(--color-muted);
+}
+
+@media (width < 990px) {
+  .main-blog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 750px) {
+  .main-blog {
+    gap: var(--space-11);
+    padding-top: var(--space-11);
+  }
+
+  .main-blog__text {
+    font-size: var(--font-size-lg);
+    line-height: 24px;
+  }
+
+  .main-blog__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-11);
+  }
+}

@@ -1,0 +1,30 @@
+/* From the journal (board S1): the latest stories of a blog in three columns. */
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-11);
+  padding-bottom: var(--section-gap);
+}
+
+.journal-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-13) var(--space-9);
+}
+
+@media (width < 990px) {
+  .journal-list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 750px) {
+  .journal-list {
+    gap: var(--space-6);
+  }
+
+  .journal-list__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-11);
+  }
+}

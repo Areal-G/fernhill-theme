@@ -1,0 +1,33 @@
+/* Values row (board S1): short promises, each with a round icon. */
+.values-row {
+  padding-bottom: var(--section-gap);
+}
+
+.values-row__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-9) var(--space-12);
+}
+
+.values-row__item {
+  display: flex;
+  flex: 1 1 260px;
+  gap: var(--space-6);
+}
+
+.values-row__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-forest-light);
+  color: var(--color-forest);
+}
+
+.values-row__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--weight-bold);
+}

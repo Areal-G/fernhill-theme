@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_author": true,
+        "show_date": true,
+        "show_reading_time": true
+      }
+    }
+  },
+  "order": ["main"]
+}

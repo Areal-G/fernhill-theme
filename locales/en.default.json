@@ -6,6 +6,12 @@
     "announcement_bar": {
       "label": "Announcements"
     },
+    "category_grid": {
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
     "footer": {
       "copyright": "© {{ year }} {{ shop }} · a demo store",
       "email_error": "Enter an email address like name@example.com.",
@@ -39,9 +45,31 @@
       "eyebrow": "Error 404",
       "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",
       "title": "Page not found"
+    },
+    "main_article": {
+      "author": "By {{ author }}",
+      "back": "Back to {{ blog }}",
+      "date_format": "%B %-d, %Y"
+    },
+    "main_blog": {
+      "all_topics": "All",
+      "empty": "No stories here yet.",
+      "pagination": {
+        "label": "Pages",
+        "next": "Next",
+        "page": "Page",
+        "previous": "Previous"
+      },
+      "topics": "Topics"
     }
   },
   "snippets": {
+    "article_card": {
+      "reading_time": {
+        "one": "{{ count }} min read",
+        "other": "{{ count }} min read"
+      }
+    },
     "price": {
       "from": "From {{ price }}",
       "regular_price": "Regular price",

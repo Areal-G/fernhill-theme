@@ -1,0 +1,69 @@
+{{ 'section-values-row.css' | asset_url | stylesheet_tag }}
+
+<div class="values-row page-width">
+  {%- if section.blocks.size > 0 -%}
+    <ul class="values-row__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="values-row__item" {{ block.shopify_attributes }}>
+          <span class="values-row__icon">{% render 'icon', name: block.settings.icon, size: 20 %}</span>
+          <div>
+            <p class="values-row__title">{{ block.settings.title | escape }}</p>
+            {%- if block.settings.text != blank -%}
+              <p class="values-row__text text-muted">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.values_row.name",
+  "tag": "section",
+  "class": "section-values-row",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "t:sections.values_row.blocks.value.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.values_row.blocks.value.settings.icon.label",
+          "options": [
+            { "value": "shield", "label": "t:sections.values_row.blocks.value.settings.icon.options.shield" },
+            { "value": "sync", "label": "t:sections.values_row.blocks.value.settings.icon.options.sync" },
+            { "value": "people", "label": "t:sections.values_row.blocks.value.settings.icon.options.people" },
+            { "value": "truck", "label": "t:sections.values_row.blocks.value.settings.icon.options.truck" },
+            { "value": "undo", "label": "t:sections.values_row.blocks.value.settings.icon.options.undo" },
+            { "value": "tag", "label": "t:sections.values_row.blocks.value.settings.icon.options.tag" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.values_row.blocks.value.settings.title.label",
+          "default": "Free repairs for a year"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.values_row.blocks.value.settings.text.label",
+          "default": "Torn pocket or loose button? Send it back, we fix it."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.values_row.name",
+      "blocks": [{ "type": "value" }, { "type": "value" }, { "type": "value" }]
+    }
+  ]
+}
+{% endschema %}

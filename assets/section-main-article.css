@@ -1,0 +1,80 @@
+/* A journal story: a narrow reading column under a wide photo. */
+.main-article {
+  --main-article-measure: 680px;
+  --main-article-media-width: 960px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-13);
+  padding-block: var(--space-15) var(--section-gap);
+}
+
+.main-article__header,
+.main-article__content {
+  width: 100%;
+  max-width: var(--main-article-measure);
+  margin-inline: auto;
+}
+
+.main-article__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.main-article__back {
+  align-self: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.main-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  font-size: var(--font-size-lg);
+}
+
+/* A dot between the parts that are shown, drawn by CSS so screen readers skip it. */
+.main-article__meta > * + *::before {
+  content: '·';
+  margin-right: var(--space-5);
+}
+
+.main-article__media {
+  width: 100%;
+  max-width: var(--main-article-media-width);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-2xl);
+}
+
+.main-article__content {
+  font-size: var(--font-size-2xl);
+  line-height: 30px;
+}
+
+.main-article__content h2 {
+  margin-top: var(--space-13);
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--display-sm);
+  line-height: 1.25;
+}
+
+@media (width < 750px) {
+  .main-article {
+    gap: var(--space-11);
+    padding-top: var(--space-11);
+  }
+
+  .main-article__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+  }
+
+  .main-article__content {
+    font-size: var(--font-size-xl);
+    line-height: 26px;
+  }
+}

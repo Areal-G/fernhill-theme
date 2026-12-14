@@ -1,0 +1,40 @@
+{%- doc -%}
+  A journal story card, as in "From the journal" on board S1: photo, topic, title and reading time.
+  The topic is the article's first tag and the reading time its custom.reading_minutes metafield.
+  The whole card is clickable through the title link. Sections that render it must load
+  component-article-card.css.
+
+  @param {article} article - the article
+  @param {string} [heading_tag] - h2, h3 (default) or h4, to fit the page outline
+  @param {string} [sizes] - the image sizes attribute
+  @param {string} [loading] - lazy (default) or eager for cards above the fold
+
+  @example
+  {% render 'article-card', article: article, heading_tag: 'h2', loading: 'eager' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign card_heading = heading_tag | default: 'h3'
+  assign card_sizes = sizes | default: '(min-width: 990px) 33vw, 100vw'
+  assign reading_minutes = article.metafields.custom.reading_minutes.value
+-%}
+<div class="article-card">
+  <div class="article-card__media media">
+    {% render 'image',
+      image: article.image,
+      sizes: card_sizes,
+      widths: '352, 600, 832, 1200',
+      loading: loading,
+      alt: ''
+    %}
+  </div>
+  {%- if article.tags.size > 0 -%}
+    <p class="article-card__topic">{{ article.tags.first | escape }}</p>
+  {%- endif -%}
+  <{{ card_heading }} class="article-card__title">
+    <a href="{{ article.url }}" class="article-card__link">{{ article.title | escape }}</a>
+  </{{ card_heading }}>
+  {%- if reading_minutes -%}
+    <p class="article-card__meta">{{ 'snippets.article_card.reading_time' | t: count: reading_minutes }}</p>
+  {%- endif -%}
+</div>
