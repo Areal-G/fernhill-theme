@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 // The tests get their own port, so they never reuse a preview server that serves an older build.
-const PORT = 4319;
+// E2E_PORT lets several checkouts run their tests side by side.
+const PORT = Number(process.env.E2E_PORT ?? 4319);
 
 export default defineConfig({
   testDir: 'tests',
