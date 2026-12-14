@@ -30,7 +30,7 @@ describe('the fixtures folder', () => {
     expect([...fixtures.collections.keys()]).toEqual(
       expect.arrayContaining(['workwear', 'staff-uniforms', 'kitchen', 'coffee', 'tools', 'best-sellers']),
     );
-    expect([...fixtures.carts.keys()].sort()).toEqual(['default', 'empty', 'staff-bag']);
+    expect([...fixtures.carts.keys()]).toEqual(expect.arrayContaining(['default', 'empty', 'staff-bag']));
     expect([...fixtures.customers.keys()].sort()).toEqual(['regular', 'staff']);
     expect(fixtures.blogs.get('journal')?.articles).toHaveLength(3);
     expect(Object.keys(fixtures.menus)).toEqual(

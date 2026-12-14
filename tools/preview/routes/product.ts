@@ -20,4 +20,9 @@ export default defineRoutes([
     customer: 'staff',
     cart: 'staff-bag',
   },
+  // Four caps where staff may buy three. Shopify only says so when the quantity changes (a 422 from
+  // /cart/change.js), so the page renders without the error; the e2e and screenshot specs show it.
+  { name: 'cart-over-limit', template: 'cart', path: '/cart', customer: 'staff', cart: 'staff-bag' },
+  { name: 'cart', template: 'cart', path: '/cart', customer: 'staff', cart: 'staff-bag-within-limit' },
+  { name: 'cart-empty', template: 'cart', path: '/cart', cart: 'empty' },
 ]);

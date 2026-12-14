@@ -1,0 +1,175 @@
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-quantity.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'quantity-input.js' | asset_url }}" type="module" defer></script>
+<script src="{{ 'cart-items.js' | asset_url }}" type="module" defer></script>
+
+{%- liquid
+  assign form_id = 'CartForm-' | append: section.id
+  assign free_over = section.settings.free_shipping_over
+  assign shipping_free = false
+  if free_over != blank
+    assign free_over_cents = free_over | times: 100
+    if cart.total_price >= free_over_cents
+      assign shipping_free = true
+    endif
+  endif
+-%}
+
+<div class="main-cart page-width">
+  {%- if cart.item_count == 0 -%}
+    <div class="main-cart__empty">
+      {%- render 'icon', name: 'bag', size: 28 -%}
+      <h1 class="main-cart__title heading">{{ 'sections.main_cart.empty_title' | t }}</h1>
+      <p class="main-cart__empty-text">{{ 'sections.main_cart.empty_text' | t }}</p>
+      {%- assign continue_label = 'sections.main_cart.continue' | t -%}
+      {% render 'button', label: continue_label, url: section.settings.continue_url %}
+    </div>
+  {%- else -%}
+    <cart-items
+      data-section-id="{{ section.id }}"
+      data-cart-add-url="{{ routes.cart_add_url }}"
+      data-cart-change-url="{{ routes.cart_change_url }}"
+      data-label-updated="{{ 'sections.main_cart.updated' | t | escape }}"
+      data-banner-one="{{ 'sections.main_cart.banner_one' | t | escape }}"
+      data-banner-many="{{ 'sections.main_cart.banner_many' | t | escape }}"
+      data-reason-many="{{ 'sections.main_cart.checkout_reason_many' | t | escape }}"
+      data-error-network="{{ 'sections.main_cart.error_network' | t | escape }}"
+      data-error-server="{{ 'sections.main_cart.error_server' | t | escape }}"
+    >
+      {%- form 'cart', cart, id: form_id, class: 'main-cart__layout', novalidate: 'novalidate' -%}
+        <div class="main-cart__items">
+          <h1 class="main-cart__title heading" tabindex="-1">{{ 'sections.main_cart.title' | t }}</h1>
+
+          <div class="main-cart__banner" data-cart-banner hidden>
+            {%- render 'icon', name: 'alert', size: 18 -%}
+            <p>
+              <strong data-cart-banner-title></strong>
+              {{ 'sections.main_cart.banner_text' | t }}
+            </p>
+          </div>
+
+          <ul class="main-cart__lines" role="list">
+            {%- for item in cart.items -%}
+              {%- liquid
+                assign quantity_id = 'Quantity-' | append: section.id | append: '-' | append: item.index
+                assign error_id = 'LineError-' | append: section.id | append: '-' | append: item.index
+                assign option_values = item.options_with_values | map: 'value' | join: ' · '
+              -%}
+              <li
+                class="cart-line"
+                data-line="{{ item.index }}"
+                data-key="{{ item.key }}"
+                data-quantity="{{ item.quantity }}"
+                data-reason="{{ 'sections.main_cart.checkout_reason' | t: item: item.product.title | escape }}"
+              >
+                <a href="{{ item.url }}" class="cart-line__media media" tabindex="-1" aria-hidden="true">
+                  {% render 'image', image: item.image, sizes: '112px', widths: '112, 224, 336', alt: '' %}
+                </a>
+                <div class="cart-line__body">
+                  <div class="cart-line__head">
+                    <h2 class="cart-line__title">
+                      <a href="{{ item.url }}">{{ item.product.title }}</a>
+                    </h2>
+                    <span class="cart-line__price price">{{ item.final_line_price | money }}</span>
+                  </div>
+                  {%- if option_values != blank -%}
+                    <p class="cart-line__options">{{ option_values }}</p>
+                  {%- endif -%}
+                  <div class="cart-line__actions">
+                    {% render 'quantity-input',
+                      id: quantity_id,
+                      name: 'updates[]',
+                      value: item.quantity,
+                      min: 0,
+                      item: item.product.title,
+                      size: 'small'
+                    %}
+                    <a href="{{ item.url_to_remove }}" class="cart-line__remove" data-remove>
+                      {{- 'sections.main_cart.remove' | t -}}
+                      <span class="visually-hidden"> {{ item.product.title }}</span>
+                    </a>
+                  </div>
+                  <p class="cart-line__error" id="{{ error_id }}" data-line-error hidden>
+                    {%- render 'icon', name: 'alert', size: 15 -%}
+                    <span data-line-error-text></span>
+                  </p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        <aside class="main-cart__summary" aria-labelledby="CartSummary-{{ section.id }}">
+          <h2 class="main-cart__summary-title" id="CartSummary-{{ section.id }}">
+            {{- 'sections.main_cart.summary' | t -}}
+          </h2>
+          <p class="main-cart__row">
+            <span>{{ 'sections.main_cart.subtotal' | t }}</span>
+            <span>{{ cart.items_subtotal_price | money }}</span>
+          </p>
+          <p class="main-cart__row">
+            <span>{{ 'sections.main_cart.shipping' | t }}</span>
+            <span>
+              {%- if shipping_free -%}
+                {{- 'sections.main_cart.shipping_free' | t -}}
+              {%- else -%}
+                {{- 'sections.main_cart.shipping_at_checkout' | t -}}
+              {%- endif -%}
+            </span>
+          </p>
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when '@app' -%}
+                {% render block %}
+            {%- endcase -%}
+          {%- endfor -%}
+          <p class="main-cart__row main-cart__row--total">
+            <span>{{ 'sections.main_cart.total' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </p>
+          {%- comment -%}
+            Without JavaScript the quantity fields post here; the script hides this button and saves each change as it happens.
+          {%- endcomment -%}
+          <button type="submit" name="update" class="button button--light button--full main-cart__update">
+            {{- 'sections.main_cart.update' | t -}}
+          </button>
+          <button
+            type="submit"
+            name="checkout"
+            class="button button--dark button--full main-cart__checkout"
+            data-checkout
+          >
+            {{- 'sections.main_cart.checkout' | t -}}
+          </button>
+          <p class="main-cart__reason" id="CheckoutReason-{{ section.id }}" data-checkout-reason hidden></p>
+        </aside>
+      {%- endform -%}
+
+      <p class="visually-hidden" role="status" data-cart-status></p>
+    </cart-items>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "number",
+      "id": "free_shipping_over",
+      "label": "t:sections.main_cart.settings.free_shipping_over.label",
+      "info": "t:sections.main_cart.settings.free_shipping_over.info",
+      "default": 75
+    },
+    {
+      "type": "url",
+      "id": "continue_url",
+      "label": "t:sections.main_cart.settings.continue_url.label",
+      "default": "/collections/all"
+    }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

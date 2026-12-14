@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "allowance": {
+          "type": "shopify://apps/staff-store/blocks/cart-allowance/7f3c2a",
+          "settings": {}
+        }
+      },
+      "block_order": ["allowance"],
+      "settings": {
+        "free_shipping_over": 75,
+        "continue_url": "/collections/all"
+      }
+    }
+  },
+  "order": ["main"]
+}

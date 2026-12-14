@@ -86,6 +86,18 @@
         }
       }
     },
+    "main_cart": {
+      "name": "Bag",
+      "settings": {
+        "continue_url": {
+          "label": "Keep shopping link"
+        },
+        "free_shipping_over": {
+          "info": "Shows shipping as free once the bag reaches this amount. Leave empty to always say it is calculated at checkout.",
+          "label": "Free shipping from"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
     },
