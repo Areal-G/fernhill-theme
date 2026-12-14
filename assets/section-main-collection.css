@@ -427,14 +427,23 @@
   }
 
   .collection__toolbar {
+    flex-wrap: wrap;
+    row-gap: var(--space-3);
     margin-bottom: var(--space-8);
   }
 
   .collection__filter-toggle:not([hidden]) {
     display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .collection__sort {
+    margin-left: auto;
   }
 
   .collection__count {
+    flex-basis: 100%;
+    order: 1;
     font-size: var(--font-size-md);
   }
 
