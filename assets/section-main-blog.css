@@ -74,4 +74,20 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-11);
   }
+
+  /*
+   * As with the collection's type pills, the topics scroll sideways on phones. Wrapped, the number of
+   * rows hung on the font's widths and the stories jumped when the web font arrived.
+   */
+  .main-blog__topic-list {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding-inline: var(--page-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .main-blog__topic-list .pill {
+    white-space: nowrap;
+  }
 }
