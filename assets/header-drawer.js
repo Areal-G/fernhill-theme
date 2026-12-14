@@ -1,4 +1,5 @@
 // @ts-check
+import { focusableIn, trapTab } from './focus-trap.js';
 
 /**
  * Wraps a <details> in the header (the phone menu, the search panel) and adds what <details> lacks:
@@ -47,7 +48,7 @@ class HeaderDrawer extends HTMLElement {
       event.preventDefault();
       this.close();
     } else if (event.key === 'Tab' && this.isDrawer()) {
-      this.trapFocus(event);
+      trapTab(event, this.focusables());
     }
   };
 
@@ -68,28 +69,11 @@ class HeaderDrawer extends HTMLElement {
   }
 
   focusables() {
-    return /** @type {HTMLElement[]} */ ([
-      ...(this.details?.querySelectorAll('summary, a[href], button, input:not([type="hidden"])') ?? []),
-    ]);
+    return this.details ? focusableIn(this.details) : [];
   }
 
   firstFocusable() {
     return this.focusables().find((element) => element !== this.summary);
-  }
-
-  /** @param {KeyboardEvent} event */
-  trapFocus(event) {
-    const elements = this.focusables();
-    const first = elements[0];
-    const last = elements[elements.length - 1];
-    if (!first || !last) return;
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
   }
 }
 

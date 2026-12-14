@@ -1,4 +1,5 @@
 // @ts-check
+import { focusableIn, trapTab } from './focus-trap.js';
 
 /**
  * Turns the filter panel into a full-screen drawer on phones. The toggle that controls it
@@ -51,7 +52,7 @@ class FacetsDrawer extends HTMLElement {
     this.toggle?.setAttribute('aria-expanded', 'true');
     document.body.classList.add('has-open-drawer');
     const closeButton = this.querySelector('[data-drawer-close]');
-    const target = closeButton instanceof HTMLElement ? closeButton : this.focusables()[0];
+    const target = closeButton instanceof HTMLElement ? closeButton : focusableIn(this)[0];
     target?.focus();
   }
 
@@ -87,30 +88,9 @@ class FacetsDrawer extends HTMLElement {
       event.preventDefault();
       this.close();
     } else if (event.key === 'Tab') {
-      this.trapFocus(event);
+      trapTab(event, focusableIn(this));
     }
   };
-
-  /** Fields and links in the panel that can take focus, in page order. */
-  focusables() {
-    const selector = 'summary, a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select';
-    return /** @type {HTMLElement[]} */ ([...this.querySelectorAll(selector)]);
-  }
-
-  /** @param {KeyboardEvent} event */
-  trapFocus(event) {
-    const elements = this.focusables();
-    const first = elements[0];
-    const last = elements[elements.length - 1];
-    if (!first || !last) return;
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
 }
 
 if (!customElements.get('facets-drawer')) customElements.define('facets-drawer', FacetsDrawer);
