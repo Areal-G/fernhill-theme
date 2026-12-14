@@ -18,6 +18,14 @@ export default defineRoutes([
     },
   },
   {
+    // What a shopper gets after ticking Jackets: the e2e tests load it through ?section_id=.
+    name: 'collection-jackets',
+    template: 'collection',
+    path: '/collections/workwear',
+    collection: 'workwear',
+    query: { 'filter.p.product_type': 'Jacket', sort_by: 'best-selling' },
+  },
+  {
     name: 'collection-page-2',
     template: 'collection',
     path: '/collections/workwear',

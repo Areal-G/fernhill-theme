@@ -4,15 +4,13 @@ import { expectNoAxeViolations } from './helpers/axe.ts';
 const COLLECTION = '/collections/workwear';
 
 /**
- * The preview serves one page per URL and ignores section_id, so section requests are answered with
- * the pre-rendered filtered page; the script picks the section out of it, as from Shopify's answer.
+ * Records the Section Rendering API requests (?section_id=) the page sends. The preview server answers
+ * them itself with the section from the page its URL names, as Shopify would.
  */
-async function answerSectionRequests(page: Page, routeName: string): Promise<string[]> {
+function sectionRequests(page: Page): string[] {
   const requested: string[] = [];
-  await page.route(/section_id=/, async (route) => {
-    requested.push(route.request().url());
-    const answer = await route.fetch({ url: new URL(`/_/${routeName}`, route.request().url()).href });
-    await route.fulfill({ response: answer });
+  page.on('request', (request) => {
+    if (request.url().includes('section_id=')) requested.push(request.url());
   });
   return requested;
 }
@@ -26,7 +24,7 @@ test.describe('collection filters on desktop', () => {
 
   test('applying a filter updates the URL and loads the section in place', async ({ page }) => {
     await page.goto(COLLECTION);
-    const requested = await answerSectionRequests(page, 'collection-filtered');
+    const requested = sectionRequests(page);
     const filters = page.getByRole('region', { name: 'Filters' });
     await filters.getByRole('checkbox', { name: /^Jackets/ }).check();
 
@@ -35,18 +33,17 @@ test.describe('collection filters on desktop', () => {
     expect(requested[0]).toContain('section_id=template--collection__main');
     await expect(filters.getByRole('checkbox', { name: /^Jackets/ })).toBeFocused();
     await expect(page.getByRole('status').filter({ hasText: 'products' })).toHaveText('48 products');
+    await expect(page.getByRole('link', { name: 'Remove filter: Jackets' })).toBeVisible();
   });
 
   test('changing the sort puts it in the URL', async ({ page }) => {
     await page.goto(COLLECTION);
-    await answerSectionRequests(page, 'collection');
     await page.getByLabel('Sort:').selectOption('price-ascending');
     await expect(page).toHaveURL(/sort_by=price-ascending/);
   });
 
   test('removing an active filter follows its link and moves focus to the results', async ({ page }) => {
     await page.goto('/_/collection-filtered');
-    await answerSectionRequests(page, 'collection');
     await page.getByRole('link', { name: 'Remove filter: Jackets' }).click();
     await expect(page).toHaveURL(/filter\.v\.option\.size=M/);
     await expect(page).not.toHaveURL(/product_type/);
@@ -55,7 +52,6 @@ test.describe('collection filters on desktop', () => {
 
   test('page links load the next page in place', async ({ page }) => {
     await page.goto(COLLECTION);
-    await answerSectionRequests(page, 'collection-page-2');
     await page.getByRole('link', { name: 'Page 2' }).click();
     await expect(page).toHaveURL(/\?page=2$/);
     await expect(page.getByRole('link', { name: 'Previous page' })).toBeVisible();
@@ -119,14 +115,13 @@ test.describe('collection filters on phones', () => {
 
   test('choosing a size in the drawer and showing results closes it', async ({ page }) => {
     await page.goto(COLLECTION);
-    await answerSectionRequests(page, 'collection-filtered');
     await page.getByRole('button', { name: 'Filters', exact: true }).click();
     const drawer = page.getByRole('dialog', { name: 'Filters' });
-    await drawer.getByText('M', { exact: true }).click();
-    await expect(page).toHaveURL(/filter\.v\.option\.size=M/);
+    await drawer.getByText(/^Jackets/).click();
+    await expect(page).toHaveURL(/filter\.p\.product_type=Jacket/);
     await drawer.getByRole('button', { name: 'Show results' }).click();
     await expect(drawer).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Filters (5)' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeFocused();
   });
 
   test('the open drawer has no accessibility violations', async ({ page }) => {

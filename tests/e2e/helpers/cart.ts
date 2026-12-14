@@ -19,13 +19,11 @@ export async function headerWithCount(page: Page, count: number): Promise<{ id: 
   return { id, html: `<div id="shopify-section-${id}" class="shopify-section section-header">${inner}</div>` };
 }
 
-/** A section of another preview page, as the Section Rendering API would send it. */
+/** A section of another preview page, from the preview's own Section Rendering API answer. */
 export async function sectionFrom(page: Page, routeName: string, sectionId: string): Promise<string> {
-  const html = await (await page.request.get(`/_/${routeName}`)).text();
-  const start = html.indexOf(`<section id="shopify-section-${sectionId}"`);
-  const end = html.indexOf('</section>', start);
-  if (start === -1 || end === -1) throw new Error(`No section ${sectionId} on /_/${routeName}`);
-  return html.slice(start, end + '</section>'.length);
+  const response = await page.request.get(`/_/${routeName}?section_id=${sectionId}`);
+  if (!response.ok()) throw new Error(`No section ${sectionId} on /_/${routeName}`);
+  return response.text();
 }
 
 /** The JSON body the page sent with an Ajax Cart API request. */
