@@ -7,18 +7,32 @@
         "breadcrumb_menu": "main-menu"
       },
       "blocks": {
-        "title": { "type": "title", "settings": {} },
-        "price": { "type": "price", "settings": {} },
-        "description": { "type": "description", "settings": {} },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
         "variant_picker": {
           "type": "variant_picker",
-          "settings": { "size_guide": "size-guide" }
+          "settings": {
+            "size_guide": "size-guide"
+          }
         },
         "allowance": {
           "type": "shopify://apps/staff-store/blocks/product-allowance/7f3c2a",
           "settings": {}
         },
-        "buy_buttons": { "type": "buy_buttons", "settings": {} },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
         "perks": {
           "type": "perks",
           "settings": {
@@ -72,7 +86,16 @@
         "care",
         "shipping"
       ]
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Wear it with",
+        "intent": "complementary",
+        "fallback": "wear-it-with",
+        "products_to_show": 4
+      }
     }
   },
-  "order": ["main"]
+  "order": ["main", "related"]
 }

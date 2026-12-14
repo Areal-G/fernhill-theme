@@ -1,0 +1,81 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-product-recommendations.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-recommendations.js' | asset_url }}" type="module" defer></script>
+
+{%- liquid
+  assign limit = section.settings.products_to_show
+  if recommendations.performed? and recommendations.products_count > 0
+    assign picks = recommendations.products
+  elsif section.settings.fallback != blank
+    assign picks = section.settings.fallback.products | where: 'available'
+  endif
+-%}
+
+{%- comment -%}
+  The page first shows the hand-picked collection, if one is set. The script then asks Shopify's
+  Recommendations API for this section and swaps in its picks when there are any.
+{%- endcomment -%}
+<product-recommendations
+  class="product-recommendations page-width"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent={{ section.settings.intent }}"
+>
+  {%- if picks.size > 0 -%}
+    <h2 class="product-recommendations__heading heading">{{ section.settings.heading }}</h2>
+    <ul class="product-recommendations__grid" role="list">
+      {%- assign shown = 0 -%}
+      {%- for pick in picks -%}
+        {%- if pick.id != product.id and shown < limit -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li data-recommendation>
+            {% render 'product-card', product: pick, sizes: '(min-width: 990px) 25vw, 50vw' %}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</product-recommendations>
+
+{% schema %}
+{
+  "name": "t:sections.product_recommendations.name",
+  "tag": "section",
+  "class": "section-product-recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.product_recommendations.settings.heading.label",
+      "default": "Wear it with"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "t:sections.product_recommendations.settings.intent.label",
+      "info": "t:sections.product_recommendations.settings.intent.info",
+      "options": [
+        {
+          "value": "complementary",
+          "label": "t:sections.product_recommendations.settings.intent.options.complementary"
+        },
+        { "value": "related", "label": "t:sections.product_recommendations.settings.intent.options.related" }
+      ],
+      "default": "complementary"
+    },
+    {
+      "type": "collection",
+      "id": "fallback",
+      "label": "t:sections.product_recommendations.settings.fallback.label",
+      "info": "t:sections.product_recommendations.settings.fallback.info"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:sections.product_recommendations.settings.products_to_show.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

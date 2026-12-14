@@ -167,6 +167,29 @@
           "label": "Show breadcrumbs"
         }
       }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "fallback": {
+          "info": "Shown until Shopify's recommendations load, and when Shopify has none for the product.",
+          "label": "Hand-picked collection"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "intent": {
+          "info": "Complementary products come from the Search & Discovery app; related products are picked by Shopify.",
+          "label": "Recommend",
+          "options": {
+            "complementary": "Products that go with it",
+            "related": "Similar products"
+          }
+        },
+        "products_to_show": {
+          "label": "Products to show"
+        }
+      }
     }
   },
   "settings_schema": {
