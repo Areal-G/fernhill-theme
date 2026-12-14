@@ -105,6 +105,40 @@
         }
       }
     },
+    "main_collection_staff": {
+      "blocks": {
+        "placeholder": {
+          "name": "Blurred photo",
+          "settings": {
+            "image": {
+              "info": "Shown blurred to signed-out visitors. Use a photo that isn't one of the products.",
+              "label": "Image"
+            }
+          }
+        }
+      },
+      "name": "Staff-only collection",
+      "settings": {
+        "heading": {
+          "label": "Sign-in heading"
+        },
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "team_link": {
+          "label": "Team store link"
+        },
+        "team_link_label": {
+          "label": "Team store link text"
+        },
+        "team_note": {
+          "label": "Text before the team store link"
+        },
+        "text": {
+          "label": "Sign-in text"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
     }

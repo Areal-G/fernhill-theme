@@ -62,6 +62,14 @@
       "sort_submit": "Sort",
       "type_all": "All",
       "types": "Product types"
+    },
+    "main_collection_staff": {
+      "badge": "Staff only",
+      "email_label": "Work email",
+      "email_placeholder": "you@restaurant.com",
+      "products": "Products",
+      "signed_in_as": "You're signed in as {{ email }}, which isn't on a Fernhill team.",
+      "submit": "Send me a sign-in code"
     }
   },
   "snippets": {

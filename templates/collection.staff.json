@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection-staff",
+      "blocks": {
+        "allowance": {
+          "type": "shopify://apps/staff-store/blocks/staff-allowance/4f6c1d2e",
+          "settings": {}
+        },
+        "placeholder-1": {
+          "type": "placeholder",
+          "settings": { "image": "shopify://shop_images/team.jpg" }
+        },
+        "placeholder-2": {
+          "type": "placeholder",
+          "settings": { "image": "shopify://shop_images/prep.jpg" }
+        },
+        "placeholder-3": {
+          "type": "placeholder",
+          "settings": { "image": "shopify://shop_images/shelf.jpg" }
+        },
+        "placeholder-4": {
+          "type": "placeholder",
+          "settings": { "image": "shopify://shop_images/hero.jpg" }
+        }
+      },
+      "block_order": ["allowance", "placeholder-1", "placeholder-2", "placeholder-3", "placeholder-4"],
+      "settings": {
+        "team_link": "shopify://pages/for-teams",
+        "products_per_page": 24
+      }
+    }
+  },
+  "order": ["main"]
+}

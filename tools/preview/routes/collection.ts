@@ -24,4 +24,19 @@ export default defineRoutes([
     collection: 'workwear',
     query: { page: '2' },
   },
+  {
+    name: 'collection-staff',
+    template: 'collection.staff',
+    path: '/collections/staff-uniforms',
+    collection: 'staff-uniforms',
+    cart: 'empty',
+  },
+  {
+    name: 'collection-staff-signed-in',
+    template: 'collection.staff',
+    path: '/collections/staff-uniforms',
+    collection: 'staff-uniforms',
+    customer: 'staff',
+    cart: 'staff-bag',
+  },
 ]);

@@ -1,0 +1,176 @@
+{{ 'section-main-collection-staff.css' | asset_url | stylesheet_tag }}
+{{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Staff-only collection (board S4). Customers tagged with the theme's staff tag see the products;
+  everyone else sees blurred placeholder photos and a sign-in card. The placeholders come from this
+  section's blocks, never from the products, so a signed-out page holds no product names, prices or
+  photos. This is a courtesy: the Staff Store app's cart validation blocks checkout for anyone else.
+{%- endcomment -%}
+{%- liquid
+  assign is_staff = false
+  if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
+    assign is_staff = true
+  endif
+  assign heading_id = 'StaffHeading-' | append: section.id
+  assign email_id = 'StaffEmail-' | append: section.id
+-%}
+
+<div class="staff-collection page-width">
+  {% render 'collection-breadcrumbs', title: collection.title %}
+
+  <div class="staff-collection__intro">
+    <h1 class="staff-collection__title heading heading--lg">
+      {{- collection.title }}
+      <span class="badge badge--staff staff-collection__badge">
+        {%- render 'icon', name: 'lock', size: 14 -%}
+        {{- 'sections.main_collection_staff.badge' | t -}}
+      </span>
+    </h1>
+    {%- if is_staff and collection.description != blank -%}
+      <div class="staff-collection__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if is_staff -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          <div class="staff-collection__app">{% render block %}</div>
+      {%- endcase -%}
+    {%- endfor -%}
+
+    <h2 class="visually-hidden">{{ 'sections.main_collection_staff.products' | t }}</h2>
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <ul class="product-grid staff-collection__grid" role="list">
+        {%- for product in collection.products -%}
+          <li>
+            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'eager' %}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="staff-collection__gate">
+      <ul class="staff-collection__ghosts" role="list" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'placeholder' -%}
+            <li class="staff-collection__ghost" {{ block.shopify_attributes }}>
+              <div class="staff-collection__ghost-media media">
+                {%- render 'image', image: block.settings.image, sizes: '25vw', alt: '' -%}
+              </div>
+              <span class="staff-collection__ghost-line"></span>
+              <span class="staff-collection__ghost-line staff-collection__ghost-line--short"></span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      <section class="staff-collection__card" aria-labelledby="{{ heading_id }}">
+        <span class="staff-collection__card-icon">{% render 'icon', name: 'lock', size: 26 %}</span>
+        <h2 id="{{ heading_id }}" class="staff-collection__card-heading heading">{{ section.settings.heading }}</h2>
+        <p class="staff-collection__card-text">{{ section.settings.text }}</p>
+        {%- if customer -%}
+          <p class="staff-collection__card-text">
+            {{ 'sections.main_collection_staff.signed_in_as' | t: email: customer.email }}
+          </p>
+        {%- endif -%}
+        {%- form 'customer_login', class: 'staff-collection__form' -%}
+          <input type="hidden" name="return_to" value="{{ collection.url }}">
+          <label class="staff-collection__label" for="{{ email_id }}">
+            {{- 'sections.main_collection_staff.email_label' | t -}}
+          </label>
+          <input
+            id="{{ email_id }}"
+            class="field__input"
+            type="email"
+            name="customer[email]"
+            placeholder="{{ 'sections.main_collection_staff.email_placeholder' | t }}"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+          >
+          {%- assign submit_label = 'sections.main_collection_staff.submit' | t -%}
+          {% render 'button', label: submit_label, type: 'submit', full_width: true %}
+        {%- endform -%}
+        {%- if section.settings.team_link != blank -%}
+          <p class="staff-collection__note">
+            {{ section.settings.team_note }}
+            <a href="{{ section.settings.team_link }}" class="staff-collection__note-link">
+              {{- section.settings.team_link_label -}}
+            </a>
+          </p>
+        {%- endif -%}
+      </section>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection_staff.name",
+  "tag": "section",
+  "class": "section-main-collection-staff",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main_collection_staff.settings.heading.label",
+      "default": "This collection is for Fernhill teams"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.main_collection_staff.settings.text.label",
+      "default": "Sign in with the email your employer added, and you'll see your uniforms, your allowance and what's left to spend."
+    },
+    {
+      "type": "text",
+      "id": "team_note",
+      "label": "t:sections.main_collection_staff.settings.team_note.label",
+      "default": "Is your team not set up yet?"
+    },
+    {
+      "type": "text",
+      "id": "team_link_label",
+      "label": "t:sections.main_collection_staff.settings.team_link_label.label",
+      "default": "Set up a team store"
+    },
+    {
+      "type": "url",
+      "id": "team_link",
+      "label": "t:sections.main_collection_staff.settings.team_link.label"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection_staff.settings.products_per_page.label",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "placeholder",
+      "name": "t:sections.main_collection_staff.blocks.placeholder.name",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.main_collection_staff.blocks.placeholder.settings.image.label",
+          "info": "t:sections.main_collection_staff.blocks.placeholder.settings.image.info"
+        }
+      ]
+    },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}
