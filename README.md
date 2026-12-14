@@ -16,6 +16,20 @@ app keeps. Version 0.1.0; see [CHANGELOG.md](CHANGELOG.md).
 
 `npm run screenshots` takes these pictures, one per preview route and screen size, into `docs/img`.
 
+## Live demo
+
+**https://fernhill.arealjagema.com**
+
+The demo is the preview below, built as plain files and hosted on Netlify from the `demo` branch. Every visitor sees
+the shop as a signed-in staff member, with the staff uniforms, prices and allowance; a bar at the top says so and
+links to the Staff Store app's admin. The bag works and stays in your browser after a reload; checkout, Sign out and
+the other forms show a short note instead.
+
+`npm run demo:build` writes the site to `dist/`, with a `_redirects` file that gives every page its shop address
+(`/products/...`, `/cart`), serving the staff page wherever there is one; every page also opens at `/_/<route>`. `npm run demo:serve` serves it
+the same way at http://127.0.0.1:4320. The demo's scripts in `tools/demo/browser` are added to the built pages only,
+never to the theme.
+
 ## How the theme and the Staff Store app split the work
 
 The app owns everything about allowances. The theme gives it room, reads one customer tag and shows the errors the
@@ -74,6 +88,7 @@ npm run check           # everything below, in order
 | `npm run typecheck`   | `tsc` over the tools and tests, and `checkJs` over `assets/*.js`                  |
 | `npm test`            | Vitest: Liquid shims, fixtures, renderer, snippets, sections and theme scripts    |
 | `npm run test:e2e`    | Playwright at 1440 and 390 pixels wide (and 768 for the tablet check), with axe   |
+| `npm run test:demo`   | Playwright against the built demo in `dist/`, served with its `_redirects`        |
 | `npm run screenshots` | Full-page pictures of every route into `docs/img`                                 |
 
 At 0.1.0, `npm run check` runs Theme Check with no offenses, 611 Vitest tests in 50 files, 226 Playwright tests
@@ -111,9 +126,11 @@ snippets/          shared pieces: product-card, article-card, price, image, icon
 templates/         JSON templates, including collection.staff and customers/*
 fixtures/          sample shop data for the preview: products, collections, carts, customers, pages and blogs
 tools/preview/     the renderer, Shopify tag and filter stand-ins, routes, app stubs and the preview server
+tools/demo/        the static demo build, its _redirects, the demo server and the bag scripts for the browser
 tools/             also the Theme Check runner
 tests/unit/        Vitest: preview, fixtures, Liquid tags, every section and snippet, and the scripts in happy-dom
 tests/e2e/         Playwright: behaviour, axe, layout shift and the tablet width
+tests/demo/        Playwright against the built demo: bag, staff view, account and every link
 tests/screenshots/ the specs that take docs/img
 docs/              screenshots and CONTRIBUTING.md
 ```
