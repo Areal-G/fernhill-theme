@@ -16,6 +16,38 @@
       },
       "name": "Announcement bar"
     },
+    "category_grid": {
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "info": "Leave empty to use the collection's photo.",
+              "label": "Photo"
+            },
+            "title": {
+              "info": "Leave empty to use the collection's title.",
+              "label": "Title"
+            }
+          }
+        }
+      },
+      "name": "Category grid",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "link": {
+          "label": "Link"
+        },
+        "link_label": {
+          "label": "Link label"
+        }
+      }
+    },
     "footer": {
       "blocks": {
         "link_list": {

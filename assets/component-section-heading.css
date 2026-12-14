@@ -1,0 +1,8 @@
+/* The row above a home section's content: its title, with an optional link or tabs on the right. */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+  align-items: flex-end;
+  justify-content: space-between;
+}

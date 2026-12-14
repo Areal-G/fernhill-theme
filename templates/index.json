@@ -17,11 +17,15 @@
       "blocks": {
         "returns": {
           "type": "tick",
-          "settings": { "text": "Free 30-day returns" }
+          "settings": {
+            "text": "Free 30-day returns"
+          }
         },
         "sizes": {
           "type": "tick",
-          "settings": { "text": "Sizes XS to 4XL" }
+          "settings": {
+            "text": "Sizes XS to 4XL"
+          }
         },
         "team_store": {
           "type": "shopify://apps/staff-store/blocks/team-store-card/7c1e2a90-4b6d-4f1a-9c3e-2d8f5b6a1e01",
@@ -29,7 +33,42 @@
         }
       },
       "block_order": ["returns", "sizes", "team_store"]
+    },
+    "categories": {
+      "type": "category-grid",
+      "settings": {
+        "heading": "Shop by category",
+        "link_label": "All categories",
+        "link": "/collections"
+      },
+      "blocks": {
+        "workwear": {
+          "type": "collection",
+          "settings": {
+            "collection": "workwear"
+          }
+        },
+        "kitchen": {
+          "type": "collection",
+          "settings": {
+            "collection": "kitchen"
+          }
+        },
+        "coffee": {
+          "type": "collection",
+          "settings": {
+            "collection": "coffee"
+          }
+        },
+        "tools": {
+          "type": "collection",
+          "settings": {
+            "collection": "tools"
+          }
+        }
+      },
+      "block_order": ["workwear", "kitchen", "coffee", "tools"]
     }
   },
-  "order": ["hero"]
+  "order": ["hero", "categories"]
 }
