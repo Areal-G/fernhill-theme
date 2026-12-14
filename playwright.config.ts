@@ -23,6 +23,11 @@ export default defineConfig({
       testMatch: 'e2e/**/*.spec.ts',
       use: { browserName: 'chromium', viewport: { width: 390, height: 844 }, hasTouch: true },
     },
+    {
+      name: 'screenshots',
+      testMatch: 'screenshots/**/*.spec.ts',
+      use: { browserName: 'chromium' },
+    },
   ],
   webServer: {
     command: 'npm run preview:build && npm run preview:serve',
