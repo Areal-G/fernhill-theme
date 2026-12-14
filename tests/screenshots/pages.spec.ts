@@ -16,6 +16,14 @@ for (const route of previewRoutes) {
       await page.goto(routeUrl(route));
       // A string, because the test code is typed for Node and has no DOM types.
       await page.evaluate('document.fonts.ready.then(() => true)');
+      // A full-page capture keeps the first screen's viewport, so the phone's sticky Add to bag bar
+      // would print in the middle of the page. A window as tall as the page puts it where a shopper
+      // finds it after scrolling down: at the end.
+      const height: unknown = await page.evaluate('document.documentElement.scrollHeight');
+      if (typeof height === 'number' && height > viewport.height) {
+        await page.setViewportSize({ width: viewport.width, height });
+        await page.waitForFunction('[...document.images].every((image) => image.complete || !image.checkVisibility())');
+      }
       await page.screenshot({
         path: path.join(OUTPUT_DIR, `${route.name}-${viewport.label}.png`),
         fullPage: true,
