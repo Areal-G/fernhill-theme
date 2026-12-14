@@ -47,7 +47,7 @@
 /* Signed out: the card sits over the blurred placeholders, in the same grid cell. */
 .staff-collection__gate {
   display: grid;
-  min-height: 640px;
+  min-height: 650px;
 }
 
 .staff-collection__ghosts,

@@ -28,7 +28,7 @@
   font-family: var(--font-heading-family);
   font-size: 30px;
   font-weight: var(--weight-semibold);
-  line-height: 1.2;
+  line-height: 22px;
 }
 
 .footer__text {
@@ -142,6 +142,11 @@
 
 .footer__social {
   gap: var(--space-6);
+}
+
+/* Flex items drop the markup's white space, so only the separator's own spaces show. */
+.footer__legal li {
+  display: flex;
 }
 
 .footer__legal li + li::before {
