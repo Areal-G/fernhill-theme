@@ -1,0 +1,500 @@
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{{ 'component-quantity.css' | asset_url | stylesheet_tag }}
+{{ 'component-variant-picker.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'media-gallery.js' | asset_url }}" type="module" defer></script>
+<script src="{{ 'variant-picker.js' | asset_url }}" type="module" defer></script>
+<script src="{{ 'quantity-input.js' | asset_url }}" type="module" defer></script>
+<script src="{{ 'product-form.js' | asset_url }}" type="module" defer></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign picker_blocks = section.blocks | where: 'type', 'variant_picker'
+  assign has_picker = false
+  if picker_blocks.size > 0 and product.has_only_default_variant == false
+    assign has_picker = true
+  endif
+
+  # Staff-only products follow the product card's rule: anyone without the staff tag sees
+  # "Staff price" and a sign-in link. The app's cart validation still guards checkout.
+  assign staff_collections = product.collections | where: 'template_suffix', 'staff'
+  assign locked = false
+  if staff_collections.size > 0
+    assign locked = true
+    if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
+      assign locked = false
+    endif
+  endif
+
+  assign crumb = collection
+  if crumb == blank
+    for candidate in product.collections
+      for link in section.settings.breadcrumb_menu.links
+        if crumb == blank and link.url == candidate.url
+          assign crumb = candidate
+        endif
+      endfor
+    endfor
+  endif
+
+  assign media_count = product.media.size
+  assign rating = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+-%}
+
+<div class="main-product page-width" data-product>
+  {%- if section.settings.show_breadcrumbs -%}
+    <nav class="main-product__breadcrumbs" aria-label="{{ 'sections.main_product.breadcrumbs' | t }}">
+      <ol role="list">
+        <li>
+          <a href="{{ routes.root_url }}">{{ 'sections.main_product.home' | t }}</a>
+        </li>
+        {%- if crumb != blank -%}
+          <li>
+            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+          </li>
+        {%- endif -%}
+        <li aria-current="page">{{ product.title }}</li>
+      </ol>
+    </nav>
+  {%- endif -%}
+
+  <div class="main-product__layout">
+    <media-gallery class="main-product__gallery">
+      <div class="main-product__viewport">
+        <div
+          class="main-product__track"
+          data-gallery-track
+          role="region"
+          aria-label="{{ 'sections.main_product.photos' | t }}"
+          tabindex="0"
+        >
+          {%- for media in product.media -%}
+            <div class="main-product__slide media" data-gallery-slide>
+              {%- liquid
+                if forloop.first
+                  assign slide_loading = 'eager'
+                else
+                  assign slide_loading = 'lazy'
+                endif
+              -%}
+              {% render 'image',
+                image: media,
+                sizes: '(min-width: 990px) 50vw, 100vw',
+                widths: '390, 600, 832, 1200, 1600',
+                loading: slide_loading
+              %}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if product.metafields.custom.badge != blank -%}
+          <span class="badge main-product__badge">{{ product.metafields.custom.badge.value }}</span>
+        {%- endif -%}
+        {%- if media_count > 1 -%}
+          <div class="main-product__dots" aria-hidden="true">
+            {%- for media in product.media -%}
+              <span class="main-product__dot" data-gallery-dot></span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if media_count > 1 -%}
+        <ul class="main-product__thumbs" role="list" aria-label="{{ 'sections.main_product.choose_photo' | t }}">
+          {%- for media in product.media -%}
+            <li>
+              <button
+                type="button"
+                class="main-product__thumb media"
+                data-gallery-thumb
+                aria-label="{{ 'sections.main_product.show_photo' | t: number: forloop.index, count: media_count }}"
+              >
+                {% render 'image', image: media, sizes: '160px', widths: '160, 320', alt: '' %}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </media-gallery>
+
+    <div class="main-product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'title' -%}
+            <h1 class="main-product__title heading" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+
+          {%- when 'price' -%}
+            <div class="main-product__price-row" {{ block.shopify_attributes }}>
+              <div class="main-product__price" data-product-price>
+                {%- render 'price', variant: current_variant, locked: locked -%}
+              </div>
+              {%- if rating != blank -%}
+                <p class="main-product__rating">
+                  <span class="main-product__stars" aria-hidden="true">
+                    {%- for star in (1..5) -%}
+                      {%- render 'icon', name: 'star', size: 14 -%}
+                    {%- endfor -%}
+                  </span>
+                  <span class="visually-hidden">{{ 'sections.main_product.rating' | t: rating: rating }}</span>
+                  <span aria-hidden="true">{{ rating }}</span>
+                  {%- if rating_count != blank -%}
+                    <span class="main-product__review-count">
+                      <span aria-hidden="true"> · </span>
+                      {{- 'sections.main_product.reviews' | t: count: rating_count -}}
+                    </span>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="main-product__description rte" {{ block.shopify_attributes }}>
+                {{ product.description }}
+              </div>
+            {%- endif -%}
+
+          {%- when 'variant_picker' -%}
+            {%- if has_picker -%}
+              {% render 'variant-picker',
+                product: product,
+                current_variant: current_variant,
+                form_id: product_form_id,
+                section_id: section.id,
+                size_guide: block.settings.size_guide,
+                locked: locked,
+                block: block
+              %}
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="main-product__buy" {{ block.shopify_attributes }}>
+              {%- if locked -%}
+                {%- assign sign_in = 'sections.main_product.sign_in_to_order' | t -%}
+                {% render 'button', label: sign_in, url: routes.account_login_url, full_width: true %}
+              {%- else -%}
+                <product-form
+                  class="main-product__form"
+                  data-cart-add-url="{{ routes.cart_add_url }}"
+                  data-cart-change-url="{{ routes.cart_change_url }}"
+                  data-label-added="{{ 'sections.main_product.added' | t: title: product.title | escape }}"
+                  data-error-network="{{ 'sections.main_product.error_network' | t | escape }}"
+                  data-error-server="{{ 'sections.main_product.error_server' | t | escape }}"
+                >
+                  {%- form 'product', product, id: product_form_id, novalidate: 'novalidate' -%}
+                    {%- unless has_picker -%}
+                      <input type="hidden" name="id" value="{{ current_variant.id }}">
+                    {%- endunless -%}
+                    <div class="main-product__buy-row">
+                      {%- assign quantity_id = 'Quantity-' | append: section.id -%}
+                      {% render 'quantity-input',
+                        id: quantity_id,
+                        name: 'quantity',
+                        value: 1,
+                        min: 1,
+                        item: product.title,
+                        size: 'large'
+                      %}
+                      <button
+                        type="submit"
+                        class="button button--dark main-product__add"
+                        data-add-button
+                        data-with-price
+                        {% unless current_variant.available %}
+                          disabled
+                        {% endunless %}
+                      >
+                        <span data-add-label>
+                          {%- if current_variant.available -%}
+                            {%- assign variant_price = current_variant.price | money -%}
+                            {{- 'sections.main_product.add_to_bag_price' | t: price: variant_price -}}
+                          {%- else -%}
+                            {{- 'sections.main_product.sold_out' | t -}}
+                          {%- endif -%}
+                        </span>
+                      </button>
+                    </div>
+                    <p class="main-product__error" data-form-error hidden>
+                      {%- render 'icon', name: 'alert', size: 15 -%}
+                      <span data-form-error-text></span>
+                    </p>
+                  {%- endform -%}
+                </product-form>
+              {%- endif -%}
+            </div>
+
+          {%- when 'perks' -%}
+            <ul class="main-product__perks" role="list" {{ block.shopify_attributes }}>
+              {%- for i in (1..4) -%}
+                {%- liquid
+                  assign perk_key = 'perk_' | append: i
+                  assign icon_key = 'icon_' | append: i
+                  assign perk = block.settings[perk_key]
+                -%}
+                {%- if perk != blank -%}
+                  <li class="main-product__perk">
+                    {%- render 'icon', name: block.settings[icon_key], size: 16 -%}
+                    {{- perk -}}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'collapsible_tab' -%}
+            {%- liquid
+              assign tab_content = block.settings.content
+              if block.settings.metafield != blank
+                assign metafield_path = block.settings.metafield | split: '.'
+                assign metafield_value = product.metafields[metafield_path[0]][metafield_path[1]].value
+                if metafield_value != blank
+                  assign tab_content = metafield_value | newline_to_br | prepend: '<p>' | append: '</p>'
+                endif
+              endif
+            -%}
+            {%- if tab_content != blank -%}
+              <details
+                class="main-product__tab"
+                {% if block.settings.open %}
+                  open
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <summary class="main-product__tab-summary">
+                  {{- block.settings.heading -}}
+                  {%- render 'icon',
+                    name: 'plus',
+                    size: 18,
+                    class: 'main-product__tab-icon main-product__tab-icon--open'
+                  -%}
+                  {%- render 'icon',
+                    name: 'minus',
+                    size: 18,
+                    class: 'main-product__tab-icon main-product__tab-icon--close'
+                  -%}
+                </summary>
+                <div class="main-product__tab-content rte">{{ tab_content }}</div>
+              </details>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- unless locked -%}
+    {%- comment -%} Phones keep the add button in reach at the bottom of the screen. {%- endcomment -%}
+    <div class="main-product__sticky">
+      <p class="main-product__error main-product__error--sticky" data-form-error hidden>
+        {%- render 'icon', name: 'alert', size: 15 -%}
+        <span data-form-error-text></span>
+      </p>
+      <div class="main-product__sticky-row">
+        <div class="main-product__sticky-summary">
+          {%- unless product.has_only_default_variant -%}
+            <span class="main-product__sticky-variant" data-variant-label>
+              {{- current_variant.options | join: ' · ' -}}
+            </span>
+          {%- endunless -%}
+          <span class="main-product__sticky-price" data-product-price>
+            {%- render 'price', variant: current_variant -%}
+          </span>
+        </div>
+        <button
+          type="submit"
+          form="{{ product_form_id }}"
+          class="button button--dark main-product__sticky-add"
+          data-add-button
+          {% unless current_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          <span data-add-label>
+            {%- if current_variant.available -%}
+              {{- 'sections.main_product.add_to_bag' | t -}}
+            {%- else -%}
+              {{- 'sections.main_product.sold_out' | t -}}
+            {%- endif -%}
+          </span>
+        </button>
+      </div>
+    </div>
+  {%- endunless -%}
+
+  <p class="visually-hidden" role="status" data-form-status></p>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main_product.settings.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "breadcrumb_menu",
+      "label": "t:sections.main_product.settings.breadcrumb_menu.label",
+      "info": "t:sections.main_product.settings.breadcrumb_menu.info",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "title",
+      "name": "t:sections.main_product.blocks.title.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main_product.blocks.price.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main_product.blocks.description.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main_product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "page",
+          "id": "size_guide",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.size_guide.label"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main_product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "perks",
+      "name": "t:sections.main_product.blocks.perks.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "perk_1",
+          "label": "t:sections.main_product.blocks.perks.settings.perk_1.label",
+          "default": "Ships tomorrow, free over $75"
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "t:sections.main_product.blocks.perks.settings.icon.label",
+          "options": [
+            { "value": "truck", "label": "t:sections.main_product.blocks.perks.settings.icon.options.truck" },
+            { "value": "undo", "label": "t:sections.main_product.blocks.perks.settings.icon.options.undo" },
+            { "value": "shield", "label": "t:sections.main_product.blocks.perks.settings.icon.options.shield" },
+            { "value": "tag", "label": "t:sections.main_product.blocks.perks.settings.icon.options.tag" },
+            { "value": "check", "label": "t:sections.main_product.blocks.perks.settings.icon.options.check" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "perk_2",
+          "label": "t:sections.main_product.blocks.perks.settings.perk_2.label",
+          "default": "Free 30-day returns"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "t:sections.main_product.blocks.perks.settings.icon.label",
+          "options": [
+            { "value": "truck", "label": "t:sections.main_product.blocks.perks.settings.icon.options.truck" },
+            { "value": "undo", "label": "t:sections.main_product.blocks.perks.settings.icon.options.undo" },
+            { "value": "shield", "label": "t:sections.main_product.blocks.perks.settings.icon.options.shield" },
+            { "value": "tag", "label": "t:sections.main_product.blocks.perks.settings.icon.options.tag" },
+            { "value": "check", "label": "t:sections.main_product.blocks.perks.settings.icon.options.check" }
+          ],
+          "default": "undo"
+        },
+        {
+          "type": "text",
+          "id": "perk_3",
+          "label": "t:sections.main_product.blocks.perks.settings.perk_3.label",
+          "default": "Free repairs for a year"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "t:sections.main_product.blocks.perks.settings.icon.label",
+          "options": [
+            { "value": "truck", "label": "t:sections.main_product.blocks.perks.settings.icon.options.truck" },
+            { "value": "undo", "label": "t:sections.main_product.blocks.perks.settings.icon.options.undo" },
+            { "value": "shield", "label": "t:sections.main_product.blocks.perks.settings.icon.options.shield" },
+            { "value": "tag", "label": "t:sections.main_product.blocks.perks.settings.icon.options.tag" },
+            { "value": "check", "label": "t:sections.main_product.blocks.perks.settings.icon.options.check" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "perk_4",
+          "label": "t:sections.main_product.blocks.perks.settings.perk_4.label",
+          "default": "Embroidery from 10 pieces"
+        },
+        {
+          "type": "select",
+          "id": "icon_4",
+          "label": "t:sections.main_product.blocks.perks.settings.icon.label",
+          "options": [
+            { "value": "truck", "label": "t:sections.main_product.blocks.perks.settings.icon.options.truck" },
+            { "value": "undo", "label": "t:sections.main_product.blocks.perks.settings.icon.options.undo" },
+            { "value": "shield", "label": "t:sections.main_product.blocks.perks.settings.icon.options.shield" },
+            { "value": "tag", "label": "t:sections.main_product.blocks.perks.settings.icon.options.tag" },
+            { "value": "check", "label": "t:sections.main_product.blocks.perks.settings.icon.options.check" }
+          ],
+          "default": "tag"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main_product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.heading.label",
+          "default": "Details and fit"
+        },
+        {
+          "type": "text",
+          "id": "metafield",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.metafield.label",
+          "info": "t:sections.main_product.blocks.collapsible_tab.settings.metafield.info"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.content.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.open.label",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

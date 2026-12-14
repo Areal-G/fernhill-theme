@@ -88,6 +88,85 @@
     },
     "main_page": {
       "name": "Page"
+    },
+    "main_product": {
+      "blocks": {
+        "buy_buttons": {
+          "name": "Quantity and add to bag"
+        },
+        "collapsible_tab": {
+          "name": "Collapsible tab",
+          "settings": {
+            "content": {
+              "label": "Text"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "metafield": {
+              "info": "A product metafield as namespace.key, such as custom.details. When the product has a value, it takes the place of the text.",
+              "label": "Metafield"
+            },
+            "open": {
+              "label": "Open by default"
+            }
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "perks": {
+          "name": "Perks",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options": {
+                "check": "Tick",
+                "shield": "Shield",
+                "tag": "Tag",
+                "truck": "Box",
+                "undo": "Return arrow"
+              }
+            },
+            "perk_1": {
+              "label": "First perk"
+            },
+            "perk_2": {
+              "label": "Second perk"
+            },
+            "perk_3": {
+              "label": "Third perk"
+            },
+            "perk_4": {
+              "label": "Fourth perk"
+            }
+          }
+        },
+        "price": {
+          "name": "Price and rating"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "variant_picker": {
+          "name": "Variant picker",
+          "settings": {
+            "size_guide": {
+              "label": "Size guide page"
+            }
+          }
+        }
+      },
+      "name": "Product",
+      "settings": {
+        "breadcrumb_menu": {
+          "info": "The breadcrumb shows the first of the product's collections that this menu links to.",
+          "label": "Breadcrumb menu"
+        },
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
+        }
+      }
     }
   },
   "settings_schema": {

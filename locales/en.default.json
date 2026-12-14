@@ -39,6 +39,29 @@
       "eyebrow": "Error 404",
       "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",
       "title": "Page not found"
+    },
+    "main_product": {
+      "add_to_bag": "Add to bag",
+      "add_to_bag_price": "Add to bag · {{ price }}",
+      "added": "{{ title }} is in your bag.",
+      "breadcrumbs": "Breadcrumbs",
+      "choose_photo": "Product photos",
+      "choose_variant": "Choose an option",
+      "error_network": "We couldn't reach the shop. Check your connection and try again.",
+      "error_server": "Something went wrong on our side. Try again in a moment.",
+      "home": "Home",
+      "photos": "Product photos, swipe for more",
+      "rating": "Rated {{ rating }} out of 5",
+      "reviews": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "show_photo": "Show photo {{ number }} of {{ count }}",
+      "sign_in_to_order": "Sign in to order",
+      "size_guide": "Size guide",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "value_sold_out": ", sold out"
     }
   },
   "snippets": {
@@ -54,6 +77,14 @@
       "badge_staff": "Staff only",
       "colours": "Colours: {{ colours }}",
       "sign_in_to_order": "Sign in to order"
+    },
+    "quantity_input": {
+      "decrease": "Decrease quantity",
+      "decrease_item": "Decrease quantity of {{ item }}",
+      "increase": "Increase quantity",
+      "increase_item": "Increase quantity of {{ item }}",
+      "label": "Quantity",
+      "label_item": "Quantity of {{ item }}"
     }
   }
 }

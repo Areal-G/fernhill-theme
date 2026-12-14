@@ -1,0 +1,73 @@
+/* Quantity stepper (snippets/quantity-input.liquid), as on boards S3 and S5. */
+.quantity {
+  --quantity-height: 40px;
+  --quantity-radius: var(--radius-sm);
+  --quantity-pad: var(--space-4);
+
+  /* 24px is the smallest touch target WCAG 2.2 allows. */
+  --quantity-field: 24px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--quantity-height);
+  border: var(--control-border-width) solid var(--color-line);
+  border-radius: var(--quantity-radius);
+  background: var(--color-paper);
+}
+
+.quantity--large {
+  --quantity-height: 54px;
+  --quantity-radius: var(--radius-md);
+  --quantity-pad: var(--space-5);
+}
+
+.quantity:focus-within {
+  border-color: var(--color-control-border);
+}
+
+.quantity__button {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--quantity-pad);
+  border: 0;
+  border-radius: var(--quantity-radius);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.quantity__button[aria-disabled='true'] {
+  color: var(--color-disabled-text);
+  cursor: default;
+}
+
+/* The buttons need the script; without it the field is typed into instead. */
+quantity-input:not(:defined) .quantity__button {
+  display: none;
+}
+
+.quantity__input {
+  width: var(--quantity-field);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+  text-align: center;
+  appearance: textfield;
+}
+
+.quantity__input:focus-visible {
+  border-radius: var(--space-1);
+}
+
+quantity-input:not(:defined) .quantity__input {
+  width: calc(var(--quantity-field) + 2 * var(--quantity-pad));
+}
+
+.quantity__input::-webkit-inner-spin-button,
+.quantity__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}

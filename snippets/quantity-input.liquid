@@ -1,0 +1,53 @@
+{%- doc -%}
+  A quantity field with minus and plus buttons (assets/quantity-input.js). The field works on its own
+  without JavaScript; the buttons show once the script runs. Sections that render it load
+  component-quantity.css and the script.
+
+  @param {string} id - the field's id
+  @param {string} name - the field's name, e.g. quantity or updates[]
+  @param {number} value - the starting quantity
+  @param {number} [min] - the lowest quantity, 1 by default
+  @param {string} [item] - what the quantity is of, for the labels, e.g. the product title
+  @param {string} [size] - large (the product page) or small (bag lines, the default)
+
+  @example
+  {% render 'quantity-input', id: 'Quantity-1', name: 'updates[]', value: item.quantity, item: item.product.title %}
+{%- enddoc -%}
+
+{%- liquid
+  assign quantity_min = min | default: 1
+  assign quantity_size = size | default: 'small'
+  if item != blank
+    assign quantity_label = 'snippets.quantity_input.label_item' | t: item: item
+    assign decrease_label = 'snippets.quantity_input.decrease_item' | t: item: item
+    assign increase_label = 'snippets.quantity_input.increase_item' | t: item: item
+  else
+    assign quantity_label = 'snippets.quantity_input.label' | t
+    assign decrease_label = 'snippets.quantity_input.decrease' | t
+    assign increase_label = 'snippets.quantity_input.increase' | t
+  endif
+  if quantity_size == 'large'
+    assign icon_size = 16
+  else
+    assign icon_size = 14
+  endif
+-%}
+<quantity-input class="quantity quantity--{{ quantity_size }}">
+  <label class="visually-hidden" for="{{ id }}">{{ quantity_label }}</label>
+  <button type="button" name="minus" class="quantity__button" aria-label="{{ decrease_label }}">
+    {%- render 'icon', name: 'minus', size: icon_size -%}
+  </button>
+  <input
+    id="{{ id }}"
+    class="quantity__input"
+    type="number"
+    name="{{ name }}"
+    value="{{ value }}"
+    min="{{ quantity_min }}"
+    step="1"
+    inputmode="numeric"
+  >
+  <button type="button" name="plus" class="quantity__button" aria-label="{{ increase_label }}">
+    {%- render 'icon', name: 'plus', size: icon_size -%}
+  </button>
+</quantity-input>

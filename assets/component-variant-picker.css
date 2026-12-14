@@ -1,0 +1,155 @@
+/* Colour swatches and size buttons (snippets/variant-picker.liquid), as on boards S3 and S6. */
+.variant-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.variant-picker__option {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.variant-picker__legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: 0;
+  font-weight: var(--weight-bold);
+}
+
+.variant-picker__value {
+  color: var(--color-muted);
+  font-weight: var(--weight-regular);
+}
+
+.variant-picker__guide {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--color-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.variant-picker__values {
+  clear: both;
+}
+
+.variant-picker__values--swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.variant-picker__values--buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.variant-picker__swatch {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--swatch-color, var(--color-image-placeholder));
+  box-shadow: inset 0 0 0 1px var(--color-swatch-edge);
+  cursor: pointer;
+}
+
+.variant-picker__input:checked + .variant-picker__swatch {
+  box-shadow:
+    inset 0 0 0 1px var(--color-swatch-edge),
+    0 0 0 2px var(--color-paper),
+    0 0 0 3.5px var(--color-ink);
+}
+
+.variant-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border: var(--control-border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.variant-picker__button:hover {
+  border-color: var(--color-control-border);
+}
+
+.variant-picker__input:checked + .variant-picker__button {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.variant-picker__input[data-sold-out] + .variant-picker__button {
+  border-style: dashed;
+  border-color: var(--color-line);
+  background: transparent;
+  color: var(--color-disabled-text);
+  text-decoration: line-through;
+}
+
+.variant-picker__input[data-sold-out]:checked + .variant-picker__button {
+  border-style: solid;
+  border-color: var(--color-ink);
+  color: var(--color-muted);
+}
+
+.variant-picker__input[data-sold-out] + .variant-picker__swatch {
+  opacity: 0.4;
+}
+
+.variant-picker__input:disabled + label {
+  cursor: not-allowed;
+}
+
+.variant-picker__input:focus-visible + label {
+  box-shadow: var(--focus-ring);
+}
+
+.variant-picker__sold-out {
+  display: none;
+}
+
+.variant-picker__input[data-sold-out] + label .variant-picker__sold-out {
+  display: inline;
+}
+
+.variant-picker__note {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+}
+
+.variant-picker__fallback {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Without the script the radios cannot pick a variant, so the select takes their place. */
+variant-picker:not(:defined) .variant-picker__option,
+variant-picker:defined .variant-picker__fallback {
+  display: none;
+}
+
+@media (width < 750px) {
+  .variant-picker {
+    gap: var(--space-7);
+  }
+
+  .variant-picker__swatch {
+    width: 28px;
+    height: 28px;
+  }
+}
