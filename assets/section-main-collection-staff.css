@@ -183,3 +183,14 @@
     line-height: 1.25;
   }
 }
+
+/*
+ * On phones the badge never fits beside the title once the heading font is in, but did with the
+ * fallback font, so it jumped down a line when the font arrived. It starts on its own line instead.
+ */
+@media (width < 750px) {
+  .staff-collection__title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
