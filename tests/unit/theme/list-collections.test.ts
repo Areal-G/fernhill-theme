@@ -10,7 +10,7 @@ describe('collections list', () => {
     expect(html).toContain('<h1 class="heading heading--lg">Collections</h1>');
     expect(html.match(/class="list-collections__card"/g)).toHaveLength(4);
     expect(html).toContain(
-      '<h2 class="list-collections__title"><a href="/collections/workwear" class="list-collections__link">Workwear</a></h2><p class="list-collections__count text-muted">48 products</p>',
+      '<h2 class="list-collections__title"><a href="/collections/workwear" class="list-collections__link card-link">Workwear</a></h2><p class="list-collections__count text-muted">48 products</p>',
     );
     expect(html).toContain('apron.jpg');
     expect(html).not.toContain('Staff Uniforms</a>');

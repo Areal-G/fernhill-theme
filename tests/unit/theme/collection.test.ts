@@ -98,7 +98,7 @@ describe('collection page', () => {
     expect(count(html, /class="product-card"/g)).toBe(6);
     expect(count(html, /loading="eager"/g)).toBe(3);
     expect(html).toContain(
-      '<a href="/products/classic-chef-jacket" class="product-card__link">Classic chef jacket</a>',
+      '<a href="/products/classic-chef-jacket" class="product-card__link card-link">Classic chef jacket</a>',
     );
     expect(html).toContain(
       '<h2 id="ProductsHeading-template--collection__main" class="visually-hidden" tabindex="-1" data-facets-focus>Products</h2>',

@@ -382,6 +382,30 @@ a {
   color: var(--color-paper);
 }
 
+/*
+ * A card's title link that covers the whole card, so the photo is clickable too and the focus ring
+ * outlines the card. The card sets position: relative.
+ */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.card-link:focus-visible {
+  box-shadow: none;
+}
+
+.card-link:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
 /* Badges on product photos */
 .badge {
   display: inline-flex;

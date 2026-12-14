@@ -178,7 +178,7 @@ describe('product-card', () => {
     const html = await card('classic-chef-jacket');
     expect(html).toContain('<span class="badge badge--plain product-card__badge">Best seller</span>');
     expect(html).toContain(
-      '<h3 class="product-card__title"><a href="/products/classic-chef-jacket" class="product-card__link">Classic chef jacket</a></h3>',
+      '<h3 class="product-card__title"><a href="/products/classic-chef-jacket" class="product-card__link card-link">Classic chef jacket</a></h3>',
     );
     expect(html).toContain('<span class="price">$45</span>');
     expect(html).toContain('<span class="product-card__subtitle">Cotton twill · XS to 4XL</span>');

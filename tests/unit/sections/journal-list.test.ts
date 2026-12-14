@@ -16,7 +16,7 @@ describe('article card', () => {
     expect(html).toContain('sizes="(min-width: 990px) 33vw, 100vw"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain(
-      '<p class="article-card__topic">Care guide</p><h3 class="article-card__title"><a href="/blogs/journal/keep-a-carbon-steel-knife-sharp" class="article-card__link">How to keep a carbon steel knife sharp for years</a></h3><p class="article-card__meta">6 min read</p></div>',
+      '<p class="article-card__topic">Care guide</p><h3 class="article-card__title"><a href="/blogs/journal/keep-a-carbon-steel-knife-sharp" class="article-card__link card-link">How to keep a carbon steel knife sharp for years</a></h3><p class="article-card__meta">6 min read</p></div>',
     );
   });
 
@@ -39,7 +39,7 @@ describe('article card', () => {
     );
     expect(html).not.toContain('article-card__meta');
     expect(html).not.toContain('article-card__topic');
-    expect(html).toContain('<a href="/blogs/journal/notes" class="article-card__link">Notes</a>');
+    expect(html).toContain('<a href="/blogs/journal/notes" class="article-card__link card-link">Notes</a>');
   });
 });
 
@@ -54,7 +54,7 @@ describe('journal list on the home page', () => {
 
   it('shows the three latest stories in order', async () => {
     const html = await homeSection('journal');
-    const titles = [...html.matchAll(/class="article-card__link">([^<]+)</g)].map((match) => match[1]);
+    const titles = [...html.matchAll(/class="article-card__link card-link">([^<]+)</g)].map((match) => match[1]);
     expect(titles).toEqual([
       'How to keep a carbon steel knife sharp for years',
       'Choosing a chef jacket you can work a double in',

@@ -54,7 +54,7 @@ describe('featured collection on the home page', () => {
     const html = await homeSection('best_sellers');
     const panels = html.split('class="featured-collection__panel"').slice(1);
     const titles = panels.map((panel) =>
-      [...panel.matchAll(/class="product-card__link">([^<]+)</g)].map((match) => match[1]),
+      [...panel.matchAll(/class="product-card__link card-link">([^<]+)</g)].map((match) => match[1]),
     );
     expect(titles[0]).toEqual(['Classic chef jacket', 'Waxed bib apron', 'Cast iron pan 26 cm', 'Gyuto knife 21 cm']);
     expect(titles[1]).toHaveLength(4);

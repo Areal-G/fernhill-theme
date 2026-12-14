@@ -21,7 +21,7 @@ describe('product-recommendations', () => {
     const html = await templateSection(jacket, 'related');
     expect(html).toContain('<h2 class="product-recommendations__heading heading">Wear it with</h2>');
     expect(html.match(/<li data-recommendation>/g)).toHaveLength(4);
-    const titles = [...html.matchAll(/class="product-card__link">([^<]+)</g)].map((match) => match[1]);
+    const titles = [...html.matchAll(/class="product-card__link card-link">([^<]+)</g)].map((match) => match[1]);
     expect(titles).toEqual(['Waxed bib apron', 'Line cook cap', 'Denim bib apron', 'Kitchen towel, 3 pack']);
   });
 

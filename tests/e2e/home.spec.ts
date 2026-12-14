@@ -133,7 +133,7 @@ test.describe('best seller tabs', () => {
     await expect(tab('All')).not.toBeFocused();
     await tab('Kitchen').focus();
     await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toHaveClass('product-card__link');
+    await expect(page.locator(':focus')).toHaveClass('product-card__link card-link');
   });
 });
 
