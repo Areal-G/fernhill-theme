@@ -16,7 +16,7 @@
     "lint:css": "stylelint \"**/*.css\" --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.assets.json && tsc -p tests/unit/assets",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.assets.json && tsc -p tests/unit/assets && tsc -p tests/unit/demo",
     "test": "vitest run",
     "test:e2e": "playwright test --project=desktop --project=phone",
     "screenshots": "playwright test --project=screenshots",
