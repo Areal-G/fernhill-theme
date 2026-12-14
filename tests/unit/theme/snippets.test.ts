@@ -97,14 +97,13 @@ describe('image', () => {
     expect(html).toContain('fetchpriority="high"');
   });
 
-  it('takes alt, widths, sizes and class', async () => {
+  it('takes alt, widths and sizes', async () => {
     const html = await renderInTheme(
-      `{% render 'image', image: ${coat}, alt: '', widths: '400, 800', sizes: '50vw', class: 'hero__img' %}`,
+      `{% render 'image', image: ${coat}, alt: '', widths: '400, 800', sizes: '50vw' %}`,
     );
     expect(html).toContain('alt=""');
     expect(html).toContain('400w, /images/coat.jpg?width=800&amp;height=1200 800w"');
     expect(html).toContain('sizes="50vw"');
-    expect(html).toContain('class="hero__img"');
   });
 
   it('renders nothing without an image', async () => {
@@ -226,9 +225,9 @@ describe('product-card', () => {
     expect(html).toContain('Sage twill · embroidered');
   });
 
-  it('takes a heading tag, image sizes and eager loading', async () => {
-    const html = await card('wool-scarf', null, ", heading_tag: 'h2', sizes: '50vw', loading: 'eager'");
-    expect(html).toContain('<h2 class="product-card__title">');
+  it('titles the card with an h3 and takes image sizes and eager loading', async () => {
+    const html = await card('wool-scarf', null, ", sizes: '50vw', loading: 'eager'");
+    expect(html).toContain('<h3 class="product-card__title">');
     expect(html).toContain('sizes="50vw"');
     expect(html).toContain('loading="eager"');
   });

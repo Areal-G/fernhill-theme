@@ -7,7 +7,6 @@
   @param {string} [widths] - srcset widths, "352, 600, 832, 1200, 1600" by default
   @param {string} [loading] - lazy (default) or eager for images above the fold
   @param {string} [alt] - overrides the image's alt text; pass "" for decorative images
-  @param {string} [class] - extra classes for the <img>
 
   @example
   <div class="media" style="aspect-ratio: 4 / 5">{% render 'image', image: product.featured_image %}</div>
@@ -38,7 +37,6 @@
       loading: image_loading,
       fetchpriority: image_priority,
       alt: image_alt,
-      class: class,
       style: focal_point
   }}
 {%- endif -%}
