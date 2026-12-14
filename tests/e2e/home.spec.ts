@@ -2,6 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 
 const isPhone = (width: number | undefined) => (width ?? 0) < 750;
 
+/** The ink token (#1f2a22) as the browser reports a computed colour. */
+const INK = 'rgb(31, 42, 34)';
+
 function bestSellers(page: Page) {
   const tabs = page.getByRole('tablist', { name: 'Best sellers this month' });
   return {
@@ -96,6 +99,9 @@ test.describe('best seller tabs', () => {
     await tab('Coffee').click();
     await expect(tab('Coffee')).toHaveAttribute('aria-selected', 'true');
     await expect(tab('All')).toHaveAttribute('aria-selected', 'false');
+    // The selected look comes from base.css's .pill[aria-selected='true'], shared with every pill.
+    await expect(tab('Coffee')).toHaveCSS('background-color', INK);
+    await expect(tab('All')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(panel).toHaveCount(1);
     await expect(panel).toHaveAccessibleName('Coffee');
     await expect(panel.getByRole('heading', { level: 3 }).first()).toHaveText('House espresso beans');

@@ -375,7 +375,8 @@ a {
 }
 
 .pill[aria-current='page'],
-.pill[aria-pressed='true'] {
+.pill[aria-pressed='true'],
+.pill[aria-selected='true'] {
   background: var(--color-ink);
   border-color: var(--color-ink);
   color: var(--color-paper);

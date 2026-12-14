@@ -27,12 +27,6 @@ collection-tabs:not(:defined) .featured-collection__tabs {
   border-color: var(--color-ink);
 }
 
-.featured-collection__tab[aria-selected='true'] {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-paper);
-}
-
 .featured-collection__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
