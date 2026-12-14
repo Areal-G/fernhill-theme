@@ -28,7 +28,7 @@
 
 .team-band__heading {
   color: var(--color-on-dark);
-  max-width: 12em;
+  max-width: 11em;
   font-size: var(--team-band-heading-size);
   line-height: 1.125;
   letter-spacing: -0.02em;
