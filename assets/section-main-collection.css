@@ -330,8 +330,16 @@
   font-size: var(--font-size-base);
 }
 
-.collection[data-enhanced] .collection__sort-submit {
-  display: none;
+/*
+ * The scripts apply filters and sort as they change, so the panel's Show results button, the Sort
+ * button and the inline panel on phones only serve pages without JavaScript. These rules follow the
+ * scripting media feature rather than the scripts' data-enhanced mark, so the page is laid out for
+ * the scripts from its first paint and nothing jumps when they start.
+ */
+@media (scripting: enabled) {
+  .collection__sort-submit {
+    display: none;
+  }
 }
 
 /* Active filters */
@@ -432,11 +440,6 @@
     margin-bottom: var(--space-8);
   }
 
-  .collection__filter-toggle:not([hidden]) {
-    display: inline-flex;
-    white-space: nowrap;
-  }
-
   .collection__sort {
     margin-left: auto;
   }
@@ -446,9 +449,16 @@
     order: 1;
     font-size: var(--font-size-md);
   }
+}
 
-  /* With the drawer script running, the panel leaves the page and opens over it. */
-  .facets[data-enhanced] {
+/* With scripts, the filter panel leaves the page on phones and opens over it as a drawer. */
+@media (width < 990px) and (scripting: enabled) {
+  .collection__filter-toggle {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .facets {
     position: fixed;
     inset: 0;
     z-index: 50;
@@ -468,7 +478,7 @@
     transition: transform var(--duration-base) ease;
   }
 
-  .facets[data-enhanced] .facets__close {
+  .facets .facets__close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -480,18 +490,18 @@
     background: transparent;
   }
 
-  .facets[data-enhanced] .facets__header {
+  .facets .facets__header {
     padding-bottom: var(--space-3);
   }
 
-  .facets[data-enhanced] .facets__heading {
+  .facets .facets__heading {
     flex: 1;
     font-family: var(--font-heading-family);
     font-size: var(--display-sm);
     font-weight: var(--font-heading-weight);
   }
 
-  .facets[data-enhanced] .facets__footer {
+  .facets .facets__footer {
     position: sticky;
     bottom: 0;
     display: block;
@@ -501,8 +511,9 @@
   }
 }
 
-/* Without the form script, filters apply with this button. */
-.collection:not([data-enhanced]) .facets__footer {
-  display: block;
-  padding-top: var(--space-7);
+@media (scripting: none) {
+  .facets__footer {
+    display: block;
+    padding-top: var(--space-7);
+  }
 }

@@ -3,8 +3,8 @@ import { focusableIn, trapTab } from './focus-trap.js';
 
 /**
  * Turns the filter panel into a full-screen drawer on phones. The toggle that controls it
- * (aria-controls) appears only once this script runs, so without JavaScript the filters stay on the
- * page as a plain form. While open, the panel is a modal dialog: focus moves into it, Tab stays
+ * (aria-controls) shows only where scripts run (the scripting media feature in
+ * section-main-collection.css), so without JavaScript the filters stay on the page as a plain form. While open, the panel is a modal dialog: focus moves into it, Tab stays
  * inside, and Escape, the close button or applying the form closes it and returns focus to the toggle.
  * On wide screens the panel is a sidebar and the toggle is hidden, so none of this applies.
  */
@@ -25,7 +25,6 @@ class FacetsDrawer extends HTMLElement {
     this.form = this.closest('form');
     this.restingRole = this.getAttribute('role') ?? '';
     this.setAttribute('data-enhanced', '');
-    toggle.hidden = false;
     toggle.addEventListener('click', this.onToggleClick);
     this.addEventListener('keydown', this.onKeyDown);
     this.addEventListener('click', this.onClick);

@@ -83,10 +83,10 @@ describe('collection page', () => {
     expect(html).toContain('<script src="/assets/collection-facets.js" type="module" defer></script>');
   });
 
-  it('keeps the phone filter toggle hidden until the drawer script shows it', async () => {
+  it('gives the phone filter toggle to the drawer, which CSS shows only where scripts run', async () => {
     const html = await main();
     expect(html).toContain(
-      '<button id="FacetsToggle-template--collection__main" type="button" class="collection__filter-toggle pill" aria-controls="FacetsDrawer-template--collection__main" aria-expanded="false" data-facets-region="toggle" hidden>Filters</button>',
+      '<button id="FacetsToggle-template--collection__main" type="button" class="collection__filter-toggle pill" aria-controls="FacetsDrawer-template--collection__main" aria-expanded="false" data-facets-region="toggle">Filters</button>',
     );
     expect(html).toContain(
       '<facets-drawer id="FacetsDrawer-template--collection__main" class="facets" role="region" aria-labelledby="FacetsHeading-template--collection__main">',
@@ -211,7 +211,7 @@ describe('collection with active filters', () => {
 
   it('counts the active filters on the phone toggle', async () => {
     const html = await main(filtered);
-    expect(html).toContain('data-facets-region="toggle" hidden>Filters (5)</button>');
+    expect(html).toContain('data-facets-region="toggle">Filters (5)</button>');
   });
 
   it('names a price range open at either end', async () => {

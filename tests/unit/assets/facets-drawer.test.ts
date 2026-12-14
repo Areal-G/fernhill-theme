@@ -15,7 +15,7 @@ function mount() {
         <input id="Hidden" type="hidden" name="q" value="x">
         <button id="Apply" type="submit">Show results</button>
       </facets-drawer>
-      <button id="Toggle" type="button" aria-controls="Drawer" aria-expanded="false" hidden>Filters</button>
+      <button id="Toggle" type="button" aria-controls="Drawer" aria-expanded="false">Filters</button>
     </form>`;
   document.body.replaceChildren(template.content.cloneNode(true));
   const byId = <T extends HTMLElement>(id: string, type: new () => T): T => {
@@ -44,9 +44,8 @@ describe('facets-drawer', () => {
     document.body.className = '';
   });
 
-  it('shows its toggle only once the script runs', () => {
-    const { toggle, drawer } = mount();
-    expect(toggle.hidden).toBe(false);
+  it('marks the panel once the script runs', () => {
+    const { drawer } = mount();
     expect(drawer.hasAttribute('data-enhanced')).toBe(true);
   });
 
