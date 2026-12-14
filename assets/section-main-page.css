@@ -1,0 +1,23 @@
+.main-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  max-width: calc(720px + 2 * var(--page-gutter));
+  padding-block: var(--space-15) var(--section-gap);
+}
+
+.main-page__content {
+  font-size: var(--font-size-xl);
+  line-height: 26px;
+}
+
+.main-page__content h2 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: var(--display-sm);
+  line-height: 1.25;
+}
+
+.main-page__content ul {
+  padding-left: var(--space-8);
+}

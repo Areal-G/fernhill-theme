@@ -1,0 +1,91 @@
+{%- doc -%}
+  The product card from boards S1 and S2: photo with a badge, title and price, then the subtitle and
+  colour swatches. The whole card is clickable through the title link. Sections that render it must
+  load component-product-card.css.
+
+  Badges, in order of priority: "Staff only" for products in a collection that uses the staff template,
+  "Sale" when the compare-at price is higher, "New" for the tag "new", else the custom.badge metafield.
+  Staff-only products show "Staff price" and "Sign in to order" to anyone without the staff tag.
+
+  @param {product} product - the product
+  @param {string} [heading_tag] - h2, h3 (default) or h4, to fit the page outline
+  @param {string} [sizes] - the image sizes attribute
+  @param {string} [loading] - lazy (default) or eager for cards above the fold
+
+  @example
+  {% render 'product-card', product: product, heading_tag: 'h2', loading: 'eager' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign card_heading = heading_tag | default: 'h3'
+  assign card_sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
+
+  assign staff_collections = product.collections | where: 'template_suffix', 'staff'
+  assign staff_only = false
+  if staff_collections.size > 0
+    assign staff_only = true
+  endif
+  assign is_staff = false
+  if customer and settings.staff_tag != blank and customer.tags contains settings.staff_tag
+    assign is_staff = true
+  endif
+  assign locked = false
+  if staff_only and is_staff == false
+    assign locked = true
+  endif
+
+  assign badge_kind = ''
+  if staff_only
+    assign badge_kind = 'staff'
+    assign badge_text = 'snippets.product_card.badge_staff' | t
+  elsif product.compare_at_price > product.price
+    assign badge_kind = 'sale'
+    assign badge_text = 'snippets.product_card.badge_sale' | t
+  elsif product.tags contains 'new'
+    assign badge_kind = 'new'
+    assign badge_text = 'snippets.product_card.badge_new' | t
+  elsif product.metafields.custom.badge != blank
+    assign badge_kind = 'plain'
+    assign badge_text = product.metafields.custom.badge.value
+  endif
+
+  if locked
+    assign subtitle = 'snippets.product_card.sign_in_to_order' | t
+  else
+    assign subtitle = product.metafields.custom.subtitle.value
+  endif
+
+  assign colour_option = product.options_by_name.colour | default: product.options_by_name.color
+-%}
+<div class="product-card">
+  <div class="product-card__media media">
+    {% render 'image', image: product.featured_image, sizes: card_sizes, loading: loading %}
+    {%- if badge_kind != '' -%}
+      <span class="badge badge--{{ badge_kind }} product-card__badge">
+        {%- if badge_kind == 'staff' %}{% render 'icon', name: 'lock', size: 12 %}{% endif -%}
+        {{- badge_text -}}
+      </span>
+    {%- endif -%}
+  </div>
+  <div class="product-card__row">
+    <{{ card_heading }} class="product-card__title">
+      <a href="{{ product.url }}" class="product-card__link">{{ product.title }}</a>
+    </{{ card_heading }}>
+    {% render 'price', product: product, format: 'card', locked: locked %}
+  </div>
+  <div class="product-card__row product-card__row--meta">
+    <span class="product-card__subtitle">{{ subtitle }}</span>
+    {%- if colour_option and colour_option.values.size > 1 or colour_option.values.first.swatch -%}
+      {%- assign colour_names = colour_option.values | map: 'name' | join: ', ' -%}
+      <span class="visually-hidden">{{ 'snippets.product_card.colours' | t: colours: colour_names }}</span>
+      <ul class="swatches product-card__swatches" role="list" aria-hidden="true">
+        {%- for value in colour_option.values -%}
+          <li
+            class="swatch{% if value.selected %} swatch--selected{% endif %}"
+            style="--swatch-color: {{ value.swatch.color }}"
+          ></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>

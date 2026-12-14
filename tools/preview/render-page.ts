@@ -325,7 +325,7 @@ function fillSlot(html: string, slot: string, content: string): string {
   return html.replace(pattern, (_match, open: string, _tag: string, close: string) => `${open}${content}${close}`);
 }
 
-export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme): Promise<string> {
+function pageRenderer(route: Route, fixtures: Fixtures, theme: Theme): PageRenderer {
   const query = routeQuery(route);
   const store = buildStore(fixtures, { path: route.path, query });
   const resources = resourcesFor(store);
@@ -381,7 +381,7 @@ export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme
     ...Object.fromEntries(Object.entries(objects).filter(([, value]) => value !== undefined)),
   };
 
-  const renderer = new PageRenderer(
+  return new PageRenderer(
     theme,
     resources,
     { allowance: store.allowance(route.customer ?? null) },
@@ -392,7 +392,24 @@ export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme
       globals,
     },
   );
+}
 
+/**
+ * Renders a piece of Liquid with everything a page on this route would see (shop, settings, cart,
+ * customer, the route's product or collection). Used by render tests for snippets.
+ */
+export async function renderLiquid(
+  source: string,
+  scope: Record<string, unknown>,
+  route: Route,
+  fixtures: Fixtures,
+  theme: Theme,
+): Promise<string> {
+  return (await pageRenderer(route, fixtures, theme).engine.liquid.parseAndRender(source, scope)) as string;
+}
+
+export async function renderRoute(route: Route, fixtures: Fixtures, theme: Theme): Promise<string> {
+  const renderer = pageRenderer(route, fixtures, theme);
   const { html: content, layout } = await renderer.renderTemplate(route.template);
   let html =
     layout === false

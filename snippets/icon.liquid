@@ -1,0 +1,83 @@
+{%- doc -%}
+  Renders one of the theme's line icons. Icons are decorative: label the control that holds them.
+
+  @param {string} name - search, account, bag, menu, close, wallet, lock, check, chevron-down, plus, minus, alert, shield, sync, people, truck, undo, tag, star, instagram, facebook or tiktok
+  @param {number} [size] - width and height in pixels, 20 by default
+  @param {number} [stroke] - stroke width, 2 by default
+  @param {string} [class] - extra classes
+
+  @example
+  {% render 'icon', name: 'bag', size: 20 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign icon_size = size | default: 20
+  assign icon_stroke = stroke | default: 2
+  if name == 'star'
+    assign icon_fill = 'currentColor'
+    assign icon_stroke = 0
+  else
+    assign icon_fill = 'none'
+  endif
+-%}
+<svg
+  class="icon icon--{{ name }}{% if class != blank %} {{ class }}{% endif %}"
+  width="{{ icon_size }}"
+  height="{{ icon_size }}"
+  viewBox="0 0 24 24"
+  fill="{{ icon_fill }}"
+  stroke="currentColor"
+  stroke-width="{{ icon_stroke }}"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case name -%}
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    {%- when 'account' -%}
+      <circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
+    {%- when 'bag' -%}
+      <path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9a4 4 0 0 1 8 0"/>
+    {%- when 'menu' -%}
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+    {%- when 'close' -%}
+      <path d="M6 6l12 12M18 6 6 18"/>
+    {%- when 'wallet' -%}
+      <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>
+    {%- when 'lock' -%}
+      <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    {%- when 'check' -%}
+      <path d="m5 12 5 5 9-10"/>
+    {%- when 'chevron-down' -%}
+      <path d="m6 9 6 6 6-6"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}
+      <path d="M5 12h14"/>
+    {%- when 'alert' -%}
+      <path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>
+    {%- when 'shield' -%}
+      <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>
+    {%- when 'sync' -%}
+      <path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>
+    {%- when 'people' -%}
+      <circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5 6.5-5s5.7 1.5 6.5 5"/>
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/>
+    {%- when 'truck' -%}
+      <path d="M6 3h12l2 5H4z"/><path d="M4 8v12h16V8"/>
+    {%- when 'undo' -%}
+      <path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>
+    {%- when 'tag' -%}
+      <path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>
+    {%- when 'star' -%}
+      <path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/>
+    {%- when 'instagram' -%}
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>
+    {%- when 'facebook' -%}
+      <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>
+    {%- when 'tiktok' -%}
+      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.5 4.5 5 5"/>
+  {%- endcase -%}
+</svg>

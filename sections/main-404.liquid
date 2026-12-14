@@ -1,0 +1,63 @@
+{{ 'section-main-404.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+
+<div class="main-404 page-width">
+  <p class="eyebrow eyebrow--accent">{{ 'sections.main_404.eyebrow' | t }}</p>
+  <h1 class="heading heading--lg">{{ 'sections.main_404.title' | t }}</h1>
+  <p class="main-404__text text-muted">{{ 'sections.main_404.text' | t }}</p>
+  <div class="main-404__actions">
+    {% render 'button', label: section.settings.button_label, url: section.settings.button_link %}
+    {% render 'button', label: section.settings.search_label, url: routes.search_url, style: 'light' %}
+  </div>
+
+  {%- assign suggestions = section.settings.collection.products | slice: 0, 4 -%}
+  {%- if suggestions.size > 0 -%}
+    <section class="main-404__suggestions" aria-labelledby="Main404Suggestions">
+      <h2 id="Main404Suggestions" class="heading heading--md">{{ section.settings.suggestions_heading }}</h2>
+      <ul class="main-404__grid" role="list">
+        {%- for product in suggestions -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "tag": "section",
+  "class": "section-main-404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.main_404.settings.button_label.label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.main_404.settings.button_link.label",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "search_label",
+      "label": "t:sections.main_404.settings.search_label.label",
+      "default": "Search the shop"
+    },
+    {
+      "type": "text",
+      "id": "suggestions_heading",
+      "label": "t:sections.main_404.settings.suggestions_heading.label",
+      "default": "Best sellers this month"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.main_404.settings.collection.label"
+    }
+  ]
+}
+{% endschema %}

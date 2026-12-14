@@ -1,4 +1,29 @@
 {
+  "sections": {
+    "main_404": {
+      "name": "Page not found",
+      "settings": {
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "collection": {
+          "label": "Products to suggest"
+        },
+        "search_label": {
+          "label": "Search button label"
+        },
+        "suggestions_heading": {
+          "label": "Suggestions heading"
+        }
+      }
+    },
+    "main_page": {
+      "name": "Page"
+    }
+  },
   "settings_schema": {
     "colors": {
       "name": "Colors",

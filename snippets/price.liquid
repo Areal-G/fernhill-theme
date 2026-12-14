@@ -1,0 +1,51 @@
+{%- doc -%}
+  A product or variant price, with the compare-at price when it is on sale.
+
+  @param {product} [product] - the product; shows its lowest price, with "From" when prices vary
+  @param {variant} [variant] - a variant; takes the place of the product price
+  @param {string} [format] - card ($45) or full ($45.00, the default)
+  @param {boolean} [locked] - show "Staff price" instead of an amount, for staff-only products
+
+  @example
+  {% render 'price', product: product, format: 'card' %}
+{%- enddoc -%}
+
+{%- liquid
+  if variant
+    assign price_amount = variant.price
+    assign compare_amount = variant.compare_at_price
+    assign varies = false
+  else
+    assign price_amount = product.price
+    assign compare_amount = product.compare_at_price
+    assign varies = product.price_varies
+  endif
+  assign on_sale = false
+  if compare_amount > price_amount
+    assign on_sale = true
+  endif
+  if format == 'card'
+    assign price_text = price_amount | money_without_trailing_zeros
+  else
+    assign price_text = price_amount | money
+  endif
+  if on_sale and format == 'card'
+    assign compare_text = compare_amount | money_without_trailing_zeros
+  elsif on_sale
+    assign compare_text = compare_amount | money
+  endif
+-%}
+<span class="price{% if on_sale and locked != true %} price--sale{% endif %}">
+  {%- if locked -%}
+    {{ 'snippets.price.staff_price' | t }}
+  {%- elsif on_sale -%}
+    <span class="visually-hidden">{{ 'snippets.price.sale_price' | t }}</span>
+    <span class="price__sale">{{ price_text }}</span>
+    <span class="visually-hidden">{{ 'snippets.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_text }}</s>
+  {%- elsif varies -%}
+    {{ 'snippets.price.from' | t: price: price_text }}
+  {%- else -%}
+    {{ price_text }}
+  {%- endif -%}
+</span>

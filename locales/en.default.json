@@ -1,5 +1,27 @@
 {
   "accessibility": {
     "skip_to_content": "Skip to content"
+  },
+  "sections": {
+    "main_404": {
+      "eyebrow": "Error 404",
+      "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",
+      "title": "Page not found"
+    }
+  },
+  "snippets": {
+    "price": {
+      "from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "staff_price": "Staff price"
+    },
+    "product_card": {
+      "badge_new": "New",
+      "badge_sale": "Sale",
+      "badge_staff": "Staff only",
+      "colours": "Colours: {{ colours }}",
+      "sign_in_to_order": "Sign in to order"
+    }
   }
 }

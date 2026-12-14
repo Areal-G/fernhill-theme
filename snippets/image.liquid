@@ -1,0 +1,44 @@
+{%- doc -%}
+  A responsive <img> for a store image, filling a fixed-ratio .media frame from base.css.
+  The frame sets the aspect ratio, so the image never shifts the layout while it loads.
+
+  @param {image} image - the image object
+  @param {string} [sizes] - the sizes attribute, 100vw by default
+  @param {string} [widths] - srcset widths, "352, 600, 832, 1200, 1600" by default
+  @param {string} [loading] - lazy (default) or eager for images above the fold
+  @param {string} [alt] - overrides the image's alt text; pass "" for decorative images
+  @param {string} [class] - extra classes for the <img>
+
+  @example
+  <div class="media" style="aspect-ratio: 4 / 5">{% render 'image', image: product.featured_image %}</div>
+{%- enddoc -%}
+
+{%- liquid
+  assign image_loading = loading | default: 'lazy'
+  assign image_widths = widths | default: '352, 600, 832, 1200, 1600'
+  assign image_sizes = sizes | default: '100vw'
+  assign image_alt = image.alt
+  if alt != null
+    assign image_alt = alt
+  endif
+  assign focal_point = '--focal-point: ' | append: image.presentation.focal_point
+  if image_loading == 'eager'
+    assign image_priority = 'high'
+  else
+    assign image_priority = 'auto'
+  endif
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      widths: image_widths,
+      sizes: image_sizes,
+      loading: image_loading,
+      fetchpriority: image_priority,
+      alt: image_alt,
+      class: class,
+      style: focal_point
+  }}
+{%- endif -%}

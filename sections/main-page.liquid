@@ -1,0 +1,15 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+<article class="main-page page-width">
+  <h1 class="heading heading--lg">{{ page.title }}</h1>
+  <div class="main-page__content rte">{{ page.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

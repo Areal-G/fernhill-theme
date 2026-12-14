@@ -1,0 +1,29 @@
+{%- doc -%}
+  A button or a link styled as one. With a url it renders a link; without one, a <button>.
+
+  @param {string} label - the visible text, already translated
+  @param {string} [url] - makes it a link
+  @param {string} [style] - dark (default), light, cream or on-dark
+  @param {string} [type] - button (default) or submit, for buttons only
+  @param {boolean} [full_width] - stretch to the container
+  @param {string} [class] - extra classes
+
+  @example
+  {% render 'button', label: section.settings.button_label, url: section.settings.button_link, style: 'light' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign button_style = style | default: 'dark'
+  assign button_classes = 'button button--' | append: button_style
+  if full_width
+    assign button_classes = button_classes | append: ' button--full'
+  endif
+  if class != blank
+    assign button_classes = button_classes | append: ' ' | append: class
+  endif
+-%}
+{%- if url != blank -%}
+  <a href="{{ url }}" class="{{ button_classes }}">{{ label }}</a>
+{%- else -%}
+  <button type="{{ type | default: 'button' }}" class="{{ button_classes }}">{{ label }}</button>
+{%- endif -%}
