@@ -10,7 +10,9 @@ const PREFIX = 'template--index__best_sellers';
 
 describe('featured collection on the home page', () => {
   it('loads its script without blocking the page', async () => {
-    expect(await homeSection('best_sellers')).toContain('<script src="/assets/collection-tabs.js" defer></script>');
+    expect(await homeSection('best_sellers')).toContain(
+      '<script src="/assets/collection-tabs.js" type="module" defer></script>',
+    );
   });
 
   it('names the tab list after the heading', async () => {

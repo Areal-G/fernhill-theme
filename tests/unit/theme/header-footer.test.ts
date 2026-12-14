@@ -90,7 +90,7 @@ describe('header', () => {
   });
 
   it('loads its script with defer', async () => {
-    expect(await part('header')).toContain('<script src="/assets/header-drawer.js" defer></script>');
+    expect(await part('header')).toContain('<script src="/assets/header-drawer.js" type="module" defer></script>');
   });
 });
 

@@ -80,7 +80,7 @@ describe('collection page', () => {
     expect(html).toContain(
       '<button type="submit" class="button button--dark button--full facets__apply">Show results</button>',
     );
-    expect(html).toContain('<script src="/assets/collection-facets.js" defer></script>');
+    expect(html).toContain('<script src="/assets/collection-facets.js" type="module" defer></script>');
   });
 
   it('keeps the phone filter toggle hidden until the drawer script shows it', async () => {

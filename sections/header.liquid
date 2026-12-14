@@ -1,5 +1,5 @@
 {{ 'section-header.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'header-drawer.js' | asset_url }}" defer></script>
+<script src="{{ 'header-drawer.js' | asset_url }}" type="module" defer></script>
 
 {%- liquid
   assign menu = section.settings.menu
