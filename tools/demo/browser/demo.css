@@ -1,6 +1,6 @@
 /*
-  Styles for the parts only the public demo has. They use the theme's tokens from base.css, so they
-  follow the theme settings.
+  Styles for the parts only the public demo has, such as the note that replaces checkout. They use the
+  theme's tokens from base.css, so they follow the theme settings.
 */
 
 /* Until the stored bag is drawn, the page's sample bag stays out of sight. */
@@ -8,5 +8,35 @@
   html[data-demo-pending] .section-main-cart,
   html[data-demo-pending] [data-cart-count] {
     visibility: hidden;
+  }
+}
+
+.demo-note {
+  position: fixed;
+  inset-inline: var(--space-7);
+  bottom: var(--space-10);
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.demo-note__text:not(:empty) {
+  max-width: 440px;
+  padding: var(--space-5) var(--space-9);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  color: var(--color-paper);
+  font-size: var(--font-size-base);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  pointer-events: auto;
+}
+
+/* On phones the product page's sticky add bar sits at the bottom; the note goes above it. */
+@media (width < 750px) {
+  .demo-note {
+    bottom: calc(var(--space-10) + 72px);
   }
 }

@@ -38,6 +38,8 @@ function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+const NOTE_REGION = '<div class="demo-note"><p class="demo-note__text" role="status" data-demo-note></p></div>';
+
 function insertAfter(html: string, marker: RegExp, content: string, label: string): string {
   const match = marker.exec(html);
   if (!match) throw new Error(`Cannot place the ${label}: the page has no ${String(marker)}`);
@@ -51,7 +53,7 @@ function insertBefore(html: string, closing: string, content: string): string {
   return `${html.slice(0, at)}${content}${html.slice(at)}`;
 }
 
-/** Adds the demo's stylesheet, settings and script to a rendered page. */
+/** Adds the demo's stylesheet, settings and script to a rendered page, with the region for its notes. */
 export function demoPageHtml(html: string, settings: PageSettings, isBag: boolean): string {
   const json = JSON.stringify(settings).replace(/</g, '\\u003c');
   const head = [
@@ -66,7 +68,7 @@ export function demoPageHtml(html: string, settings: PageSettings, isBag: boolea
     ` data-demo-view="${escapeHtml(settings.view)}" data-demo-pending`,
     'view',
   );
-  return insertBefore(page, '</head>', head);
+  return insertBefore(insertBefore(page, '</head>', head), '</body>', NOTE_REGION);
 }
 
 function listFiles(folder: string): string[] {

@@ -1,5 +1,6 @@
 // @ts-check
 import { readConfig, startCartShim } from './cart-shim.js';
+import { handleForms } from './notes.js';
 
 /**
  * The demo build loads this module in every page's <head>, before the theme's scripts, so the bag is in
@@ -8,3 +9,4 @@ import { readConfig, startCartShim } from './cart-shim.js';
 
 const config = readConfig(document);
 startCartShim(window, config);
+handleForms(document);

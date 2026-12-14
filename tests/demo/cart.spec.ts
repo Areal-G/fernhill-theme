@@ -55,6 +55,15 @@ test('emptying the bag shows the empty bag, also after a reload', async ({ page 
   await expect(bagLink(page)).toHaveAccessibleName('Bag, empty');
 });
 
+test('checkout shows a note instead of leaving the bag', async ({ page }) => {
+  await page.goto('/cart');
+  await checkout(page).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Checkout' })).toHaveText(
+    'Checkout is turned off on this site.',
+  );
+  await expect(page).toHaveURL(/\/cart$/);
+});
+
 test('staff: the Staff Store limit refuses a fourth cap and holds checkout until it is fixed', async ({
   page,
   context,
