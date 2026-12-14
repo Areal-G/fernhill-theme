@@ -1,0 +1,7 @@
+{
+  "extends": "../../../tsconfig.assets.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  "include": ["./**/*.ts", "../../../assets/**/*.js"]
+}
