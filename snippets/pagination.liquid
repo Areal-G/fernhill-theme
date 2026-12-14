@@ -1,0 +1,70 @@
+{%- doc -%}
+  Numbered page links for a {% paginate %} block, with previous and next arrows when there is a page
+  to go to. Prints nothing when everything fits on one page. Sections that render it load
+  component-pagination.css.
+
+  @param {object} paginate - the paginate object
+  @param {boolean} [enhanced] - marks the links for collection-facets.js, which loads them in place
+
+  @example
+  {% render 'pagination', paginate: paginate, enhanced: true %}
+{%- enddoc -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'snippets.pagination.label' | t }}">
+    <ul class="pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a
+            href="{{ paginate.previous.url }}"
+            class="pagination__link pagination__link--previous"
+            aria-label="{{ 'snippets.pagination.previous' | t }}"
+            {% if enhanced %}
+              data-facets-link
+            {% endif %}
+          >
+            {%- render 'icon', name: 'chevron-down', size: 16 -%}
+          </a>
+        </li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        {%- assign part_number = part.title | plus: 0 -%}
+        <li>
+          {%- if part.is_link -%}
+            <a
+              href="{{ part.url }}"
+              class="pagination__link"
+              aria-label="{{ 'snippets.pagination.page' | t: number: part.title }}"
+              {% if enhanced %}
+                data-facets-link
+              {% endif %}
+            >
+              {{- part.title -}}
+            </a>
+          {%- elsif part_number == paginate.current_page -%}
+            <span class="pagination__link pagination__link--current" aria-current="page">
+              <span class="visually-hidden">{{ 'snippets.pagination.page' | t: number: part.title }}</span>
+              <span aria-hidden="true">{{ part.title }}</span>
+            </span>
+          {%- else -%}
+            <span class="pagination__link pagination__link--gap" aria-hidden="true">…</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li>
+          <a
+            href="{{ paginate.next.url }}"
+            class="pagination__link pagination__link--next"
+            aria-label="{{ 'snippets.pagination.next' | t }}"
+            {% if enhanced %}
+              data-facets-link
+            {% endif %}
+          >
+            {%- render 'icon', name: 'chevron-down', size: 16 -%}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

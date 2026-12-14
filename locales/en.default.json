@@ -39,9 +39,50 @@
       "eyebrow": "Error 404",
       "text": "The page you were looking for has moved or doesn't exist. Try the search, or start from our best sellers.",
       "title": "Page not found"
+    },
+    "main_collection": {
+      "active_filters": "Active filters",
+      "clear_all": "Clear all",
+      "close_filters": "Close filters",
+      "empty": "No products match these filters.",
+      "empty_collection": "There's nothing in this collection yet.",
+      "filters": "Filters",
+      "filters_with_count": "Filters ({{ count }})",
+      "price_from": "From {{ price }}",
+      "price_range": "{{ min }} to {{ max }}",
+      "price_up_to": "Up to {{ price }}",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "products": "Products",
+      "remove_filter": "Remove filter:",
+      "show_results": "Show results",
+      "sort": "Sort:",
+      "sort_submit": "Sort",
+      "type_all": "All",
+      "types": "Product types"
     }
   },
   "snippets": {
+    "collection_breadcrumbs": {
+      "home": "Home",
+      "label": "Breadcrumbs"
+    },
+    "facets": {
+      "price_max": "Highest price",
+      "price_min": "Lowest price",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
+    "pagination": {
+      "label": "Pages",
+      "next": "Next page",
+      "page": "Page {{ number }}",
+      "previous": "Previous page"
+    },
     "price": {
       "from": "From {{ price }}",
       "regular_price": "Regular price",

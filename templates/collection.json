@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 6,
+        "chip_filters": "Size",
+        "show_type_pills": true,
+        "type_pills_limit": 4
+      }
+    }
+  },
+  "order": ["main"]
+}

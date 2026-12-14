@@ -1,0 +1,15 @@
+{
+  "id": 308,
+  "handle": "gift-sets",
+  "title": "Gift sets",
+  "description": "Boxed sets for the cooks in your life, back in the autumn.",
+  "products": [],
+  "filters": [
+    {
+      "type": "price_range",
+      "label": "Price",
+      "param_name": "filter.v.price",
+      "range_max": 10000
+    }
+  ]
+}

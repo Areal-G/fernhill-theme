@@ -86,6 +86,25 @@
         }
       }
     },
+    "main_collection": {
+      "name": "Collection",
+      "settings": {
+        "chip_filters": {
+          "info": "Filter names, separated by commas, to show as buttons instead of a list.",
+          "label": "Filters shown as buttons"
+        },
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "show_type_pills": {
+          "info": "Uses the Product type filter from Search & Discovery.",
+          "label": "Show product type shortcuts"
+        },
+        "type_pills_limit": {
+          "label": "Most product type shortcuts"
+        }
+      }
+    },
     "main_page": {
       "name": "Page"
     }
