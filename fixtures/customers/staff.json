@@ -1,0 +1,49 @@
+{
+  "id": 401,
+  "first_name": "Maya",
+  "last_name": "Okafor",
+  "email": "maya@harbourkitchen.example",
+  "tags": ["staff-store"],
+  "orders": [
+    {
+      "id": 1042,
+      "name": "#1042",
+      "created_at": "2026-11-18T14:20:00Z",
+      "financial_status": "paid",
+      "fulfillment_status": "fulfilled",
+      "items": [
+        {
+          "product": "fernhill-staff-jacket",
+          "options": ["Sage", "M"],
+          "quantity": 2
+        },
+        {
+          "product": "staff-bib-apron",
+          "options": ["Navy", "One size"],
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 1057,
+      "name": "#1057",
+      "created_at": "2026-12-03T09:05:00Z",
+      "financial_status": "paid",
+      "fulfillment_status": "unfulfilled",
+      "items": [
+        {
+          "product": "staff-line-cap",
+          "options": ["Washed grey", "One size"],
+          "quantity": 3
+        }
+      ]
+    }
+  ],
+  "app_allowance": {
+    "remaining_cents": 17700,
+    "total_cents": 65000,
+    "resets_on": "2027-01-01",
+    "per_item_limit": 3,
+    "collection": "staff-uniforms"
+  }
+}

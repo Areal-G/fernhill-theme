@@ -1,0 +1,10 @@
+{
+  "name": "Fernhill Supply Co.",
+  "description": "Kitchen workwear and tools that last through long shifts. Repaired free for a year.",
+  "url": "https://fernhill-supply.example",
+  "email": "hello@fernhill-supply.example",
+  "currency": "USD",
+  "money_format": "${{amount}}",
+  "money_with_currency_format": "${{amount}} USD",
+  "locale": "en"
+}

@@ -1,0 +1,23 @@
+{
+  "id": 111,
+  "handle": "pour-over-filters",
+  "title": "Pour-over filters, 100 pack",
+  "vendor": "Fernhill",
+  "type": "Coffee",
+  "tags": ["coffee"],
+  "description": "<p>Unbleached paper filters for one-cup pour-overs.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 900,
+  "images": [
+    {
+      "file": "pour.jpg",
+      "alt": "Coffee dripping through a paper filter",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Unbleached paper"
+    }
+  }
+}

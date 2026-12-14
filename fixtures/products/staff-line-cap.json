@@ -1,0 +1,42 @@
+{
+  "id": 204,
+  "handle": "staff-line-cap",
+  "title": "Staff line cap",
+  "vendor": "Fernhill",
+  "type": "Headwear",
+  "tags": ["staff"],
+  "description": "<p>The line cook cap with the team badge.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 1800,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Washed grey",
+          "swatch": "#6b6d70"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "cap.jpg",
+      "alt": "Grey staff cap",
+      "focal_point": "45% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Breathable mesh · team badge"
+    }
+  }
+}

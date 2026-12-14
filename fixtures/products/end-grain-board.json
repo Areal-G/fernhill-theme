@@ -1,0 +1,23 @@
+{
+  "id": 109,
+  "handle": "end-grain-board",
+  "title": "End-grain board",
+  "vendor": "Fernhill",
+  "type": "Board",
+  "tags": ["tools", "kitchen"],
+  "description": "<p>An oiled end-grain board that is kind to knife edges.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 6800,
+  "images": [
+    {
+      "file": "board.jpg",
+      "alt": "Wooden chopping board with two knives on a dark table",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Oiled oak · 40 × 30 cm"
+    }
+  }
+}

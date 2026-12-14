@@ -1,0 +1,115 @@
+{
+  "main-menu": {
+    "title": "Main menu",
+    "links": [
+      {
+        "title": "Kitchen",
+        "url": "/collections/kitchen"
+      },
+      {
+        "title": "Workwear",
+        "url": "/collections/workwear"
+      },
+      {
+        "title": "Coffee",
+        "url": "/collections/coffee"
+      },
+      {
+        "title": "Tools",
+        "url": "/collections/tools"
+      },
+      {
+        "title": "For teams",
+        "url": "/pages/for-teams"
+      }
+    ]
+  },
+  "footer-shop": {
+    "title": "Shop",
+    "links": [
+      {
+        "title": "Kitchen",
+        "url": "/collections/kitchen"
+      },
+      {
+        "title": "Workwear",
+        "url": "/collections/workwear"
+      },
+      {
+        "title": "Coffee",
+        "url": "/collections/coffee"
+      },
+      {
+        "title": "Tools",
+        "url": "/collections/tools"
+      },
+      {
+        "title": "Gift cards",
+        "url": "/products/gift-card"
+      }
+    ]
+  },
+  "footer-teams": {
+    "title": "Teams",
+    "links": [
+      {
+        "title": "Staff stores",
+        "url": "/pages/for-teams"
+      },
+      {
+        "title": "Trade accounts",
+        "url": "/pages/trade-accounts"
+      },
+      {
+        "title": "Bulk orders",
+        "url": "/pages/bulk-orders"
+      },
+      {
+        "title": "Embroidery",
+        "url": "/pages/embroidery"
+      }
+    ]
+  },
+  "footer-help": {
+    "title": "Help",
+    "links": [
+      {
+        "title": "Shipping",
+        "url": "/pages/shipping"
+      },
+      {
+        "title": "Returns",
+        "url": "/policies/refund-policy"
+      },
+      {
+        "title": "Repairs",
+        "url": "/pages/repairs"
+      },
+      {
+        "title": "Size guide",
+        "url": "/pages/size-guide"
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact"
+      }
+    ]
+  },
+  "footer-legal": {
+    "title": "Legal",
+    "links": [
+      {
+        "title": "Privacy",
+        "url": "/policies/privacy-policy"
+      },
+      {
+        "title": "Terms",
+        "url": "/policies/terms-of-service"
+      },
+      {
+        "title": "Accessibility",
+        "url": "/pages/accessibility"
+      }
+    ]
+  }
+}

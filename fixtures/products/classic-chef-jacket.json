@@ -1,0 +1,99 @@
+{
+  "id": 101,
+  "handle": "classic-chef-jacket",
+  "title": "Classic chef jacket",
+  "vendor": "Fernhill",
+  "type": "Jacket",
+  "tags": ["best-seller", "workwear"],
+  "description": "<p>Double-breasted, so you can swap the front when it gets splashed. Heavy cotton twill that softens after a few washes, with a sleeve pen pocket.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 4500,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "White",
+          "swatch": "#f7f5f0"
+        },
+        {
+          "name": "Black",
+          "swatch": "#232323"
+        },
+        {
+          "name": "Sage",
+          "swatch": "#9fb39c"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "XS"
+        },
+        {
+          "name": "S"
+        },
+        {
+          "name": "M"
+        },
+        {
+          "name": "L"
+        },
+        {
+          "name": "XL"
+        },
+        {
+          "name": "2XL"
+        },
+        {
+          "name": "3XL"
+        },
+        {
+          "name": "4XL"
+        }
+      ]
+    }
+  ],
+  "sold_out": [
+    {
+      "Size": "3XL"
+    }
+  ],
+  "images": [
+    {
+      "file": "coat.jpg",
+      "alt": "White double-breasted chef jacket on a cook",
+      "focal_point": "50% 42%"
+    },
+    {
+      "file": "coat2.jpg",
+      "alt": "Close-up of the jacket buttons and collar",
+      "focal_point": "50% 40%"
+    },
+    {
+      "file": "jacket.jpg",
+      "alt": "A cook wearing the jacket in a kitchen",
+      "focal_point": "50% 30%"
+    },
+    {
+      "file": "prep.jpg",
+      "alt": "A chef in the jacket plating at the pass",
+      "focal_point": "70% 40%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Cotton twill · XS to 4XL",
+      "badge": "Best seller",
+      "details": "100% cotton twill, 240 g/m². Knot buttons you can take out before washing. Sleeve pen pocket. Model is 183 cm and wears M.",
+      "care": "Wash at up to 60°C. Take the knot buttons out first. Tumble dry low.",
+      "fit_note": "True to size. Between two? Take the larger one for layering."
+    },
+    "reviews": {
+      "rating": 4.8,
+      "rating_count": 312
+    }
+  }
+}

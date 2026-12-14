@@ -1,0 +1,67 @@
+{
+  "id": 501,
+  "handle": "journal",
+  "title": "Journal",
+  "articles": [
+    {
+      "id": 511,
+      "handle": "keep-a-carbon-steel-knife-sharp",
+      "title": "How to keep a carbon steel knife sharp for years",
+      "author": "Ines Duarte",
+      "published_at": "2026-11-28T08:00:00Z",
+      "image": {
+        "file": "board.jpg",
+        "alt": "A chopping board with two carbon steel knives",
+        "focal_point": "50% 50%"
+      },
+      "excerpt": "Carbon steel takes a finer edge than stainless and keeps it longer, if you look after it. Here is the routine our cooks use.",
+      "content": "<p>Carbon steel takes a finer edge than stainless and keeps it longer, if you look after it.</p><h2>After every shift</h2><p>Wash by hand, dry at once and wipe on a drop of oil. Never leave it wet on the board.</p><h2>Once a week</h2><p>Hone on a ceramic rod, then strop on newspaper. Use a whetstone only when honing stops working.</p>",
+      "tags": ["Care guide"],
+      "metafields": {
+        "custom": {
+          "reading_minutes": 6
+        }
+      }
+    },
+    {
+      "id": 512,
+      "handle": "choosing-a-chef-jacket",
+      "title": "Choosing a chef jacket you can work a double in",
+      "author": "Tom Achebe",
+      "published_at": "2026-11-14T08:00:00Z",
+      "image": {
+        "file": "jacket.jpg",
+        "alt": "A cook in a chef jacket holding a pan",
+        "focal_point": "50% 30%"
+      },
+      "excerpt": "Fabric weight, cut and buttons matter more than you think after ten hours on the line.",
+      "content": "<p>Fabric weight, cut and buttons matter more than you think after ten hours on the line.</p><h2>Weight</h2><p>240 g twill is light enough for the pass and survives hot washes.</p><h2>Fit</h2><p>Take the larger size if you layer underneath.</p>",
+      "tags": ["Fit guide"],
+      "metafields": {
+        "custom": {
+          "reading_minutes": 4
+        }
+      }
+    },
+    {
+      "id": 513,
+      "handle": "brewing-for-a-full-service",
+      "title": "Brewing for a full service without losing the flavour",
+      "author": "Lena Park",
+      "published_at": "2026-10-30T08:00:00Z",
+      "image": {
+        "file": "beans.jpg",
+        "alt": "Roasted coffee beans in an open bag",
+        "focal_point": "50% 60%"
+      },
+      "excerpt": "Batch brew that still tastes good at the end of lunch: grind, ratio and holding time.",
+      "content": "<p>Batch brew that still tastes good at the end of lunch.</p><h2>Ratio</h2><p>Start at 60 g per litre and adjust by taste.</p><h2>Holding</h2><p>Keep it in an airpot, never on a hot plate, and brew fresh every 45 minutes.</p>",
+      "tags": ["Coffee"],
+      "metafields": {
+        "custom": {
+          "reading_minutes": 5
+        }
+      }
+    }
+  ]
+}

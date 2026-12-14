@@ -1,0 +1,50 @@
+{
+  "id": 102,
+  "handle": "waxed-bib-apron",
+  "title": "Waxed bib apron",
+  "vendor": "Fernhill",
+  "type": "Apron",
+  "tags": ["workwear"],
+  "description": "<p>Waxed canvas that shrugs off spills and softens with age, with three pockets and cross-back leather straps.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 3800,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Clay",
+          "swatch": "#b8664a"
+        },
+        {
+          "name": "Navy",
+          "swatch": "#2f3c52"
+        },
+        {
+          "name": "Black",
+          "swatch": "#232323"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "apron2.jpg",
+      "alt": "Navy bib apron with leather straps",
+      "focal_point": "50% 40%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Leather straps · 3 pockets"
+    }
+  }
+}

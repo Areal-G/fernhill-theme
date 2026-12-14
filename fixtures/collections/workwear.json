@@ -1,0 +1,151 @@
+{
+  "id": 301,
+  "handle": "workwear",
+  "title": "Workwear",
+  "description": "Jackets, aprons and shoes for the pass and the line. Every piece is repaired free for a year.",
+  "image": {
+    "file": "apron.jpg",
+    "alt": "Denim apron hanging on a tiled kitchen wall",
+    "focal_point": "62% 50%"
+  },
+  "products": [
+    "classic-chef-jacket",
+    "waxed-bib-apron",
+    "line-cook-cap",
+    "denim-bib-apron",
+    "fernhill-staff-jacket",
+    "wool-scarf"
+  ],
+  "fill_to": 48,
+  "filters": [
+    {
+      "type": "list",
+      "label": "Product type",
+      "param_name": "filter.p.product_type",
+      "values": [
+        {
+          "label": "Jackets",
+          "value": "Jacket",
+          "count": 14
+        },
+        {
+          "label": "Aprons",
+          "value": "Apron",
+          "count": 11
+        },
+        {
+          "label": "Shoes",
+          "value": "Shoes",
+          "count": 8
+        },
+        {
+          "label": "Headwear",
+          "value": "Headwear",
+          "count": 9
+        },
+        {
+          "label": "Scarves",
+          "value": "Scarf",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "label": "Size",
+      "param_name": "filter.v.option.size",
+      "values": [
+        {
+          "label": "XS",
+          "value": "XS",
+          "count": 12
+        },
+        {
+          "label": "S",
+          "value": "S",
+          "count": 20
+        },
+        {
+          "label": "M",
+          "value": "M",
+          "count": 24
+        },
+        {
+          "label": "L",
+          "value": "L",
+          "count": 24
+        },
+        {
+          "label": "XL",
+          "value": "XL",
+          "count": 20
+        },
+        {
+          "label": "2XL",
+          "value": "2XL",
+          "count": 14
+        },
+        {
+          "label": "3XL",
+          "value": "3XL",
+          "count": 6
+        },
+        {
+          "label": "4XL",
+          "value": "4XL",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "label": "Colour",
+      "param_name": "filter.v.option.colour",
+      "presentation": "swatch",
+      "values": [
+        {
+          "label": "White",
+          "value": "White",
+          "count": 9,
+          "swatch": "#f7f5f0"
+        },
+        {
+          "label": "Black",
+          "value": "Black",
+          "count": 15,
+          "swatch": "#232323"
+        },
+        {
+          "label": "Sage",
+          "value": "Sage",
+          "count": 7,
+          "swatch": "#9fb39c"
+        },
+        {
+          "label": "Navy",
+          "value": "Navy",
+          "count": 10,
+          "swatch": "#2f3c52"
+        },
+        {
+          "label": "Clay",
+          "value": "Clay",
+          "count": 4,
+          "swatch": "#b8664a"
+        },
+        {
+          "label": "Denim",
+          "value": "Denim",
+          "count": 3,
+          "swatch": "#5b7391"
+        }
+      ]
+    },
+    {
+      "type": "price_range",
+      "label": "Price",
+      "param_name": "filter.v.price",
+      "range_max": 12000
+    }
+  ]
+}

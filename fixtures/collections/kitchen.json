@@ -1,0 +1,13 @@
+{
+  "id": 302,
+  "handle": "kitchen",
+  "title": "Kitchen",
+  "description": "Pans, towels and boards that earn their place on a busy line.",
+  "image": {
+    "file": "shelf.jpg",
+    "alt": "Open kitchen shelves with pans and bowls",
+    "focal_point": "50% 40%"
+  },
+  "products": ["cast-iron-pan-26-cm", "kitchen-towel-3-pack", "gyuto-knife-21-cm", "end-grain-board"],
+  "fill_to": 64
+}

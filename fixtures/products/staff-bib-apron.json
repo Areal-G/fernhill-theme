@@ -1,0 +1,42 @@
+{
+  "id": 203,
+  "handle": "staff-bib-apron",
+  "title": "Staff bib apron",
+  "vendor": "Fernhill",
+  "type": "Apron",
+  "tags": ["staff"],
+  "description": "<p>The waxed bib apron in the team colour.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 3800,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Navy",
+          "swatch": "#2f3c52"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "apron2.jpg",
+      "alt": "Navy staff apron",
+      "focal_point": "50% 40%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Waxed canvas · team colour"
+    }
+  }
+}

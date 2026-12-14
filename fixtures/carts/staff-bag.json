@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "product": "line-cook-cap",
+      "options": ["Washed grey", "One size"],
+      "quantity": 4
+    },
+    {
+      "product": "wool-scarf",
+      "options": ["Oatmeal", "One size"],
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": 104,
+  "handle": "denim-bib-apron",
+  "title": "Denim bib apron",
+  "vendor": "Fernhill",
+  "type": "Apron",
+  "tags": ["workwear"],
+  "description": "<p>Heavy denim with brass rings and an adjustable neck strap.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 3400,
+  "compare_at_price": 4200,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Denim",
+          "swatch": "#5b7391"
+        },
+        {
+          "name": "Black",
+          "swatch": "#232323"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "apron.jpg",
+      "alt": "Denim apron hanging on a tiled kitchen wall",
+      "focal_point": "62% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Heavy denim · brass rings"
+    }
+  }
+}

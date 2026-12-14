@@ -1,0 +1,46 @@
+{
+  "id": 103,
+  "handle": "line-cook-cap",
+  "title": "Line cook cap",
+  "vendor": "Fernhill",
+  "type": "Headwear",
+  "tags": ["new", "workwear"],
+  "description": "<p>A light cap with a mesh back that keeps hair in and heat out through a full service.</p>",
+  "created_at": "2026-12-01T09:00:00Z",
+  "price": 1800,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Washed grey",
+          "swatch": "#6b6d70"
+        },
+        {
+          "name": "Navy",
+          "swatch": "#2f3c52"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "cap.jpg",
+      "alt": "Washed grey cotton cap",
+      "focal_point": "45% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Breathable mesh"
+    }
+  }
+}

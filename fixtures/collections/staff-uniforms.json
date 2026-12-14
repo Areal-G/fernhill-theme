@@ -1,0 +1,8 @@
+{
+  "id": 306,
+  "handle": "staff-uniforms",
+  "title": "Staff Uniforms",
+  "description": "Uniforms for Fernhill teams, paid from your staff allowance.",
+  "template_suffix": "staff",
+  "products": ["fernhill-staff-jacket", "staff-chef-jacket", "staff-bib-apron", "staff-line-cap"]
+}

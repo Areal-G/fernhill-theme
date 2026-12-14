@@ -1,0 +1,7 @@
+{
+  "id": 305,
+  "handle": "best-sellers",
+  "title": "Best sellers",
+  "description": "What cooks reorder most this month.",
+  "products": ["classic-chef-jacket", "waxed-bib-apron", "cast-iron-pan-26-cm", "gyuto-knife-21-cm"]
+}

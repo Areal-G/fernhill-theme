@@ -1,0 +1,23 @@
+{
+  "id": 107,
+  "handle": "gyuto-knife-21-cm",
+  "title": "Gyuto knife 21 cm",
+  "vendor": "Fernhill",
+  "type": "Knife",
+  "tags": ["kitchen", "tools"],
+  "description": "<p>A carbon steel gyuto with an oak handle that holds an edge through prep.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 8900,
+  "images": [
+    {
+      "file": "knife.jpg",
+      "alt": "Gyuto knife on a dark background",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Carbon steel · oak handle"
+    }
+  }
+}

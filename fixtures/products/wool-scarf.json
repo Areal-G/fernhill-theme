@@ -1,0 +1,46 @@
+{
+  "id": 105,
+  "handle": "wool-scarf",
+  "title": "Wool scarf",
+  "vendor": "Fernhill",
+  "type": "Scarf",
+  "tags": ["workwear"],
+  "description": "<p>A soft merino scarf for the walk home after a late close.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 3000,
+  "options": [
+    {
+      "name": "Colour",
+      "values": [
+        {
+          "name": "Oatmeal",
+          "swatch": "#d9cdb8"
+        },
+        {
+          "name": "Sage",
+          "swatch": "#9fb39c"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "values": [
+        {
+          "name": "One size"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "scarf2.jpg",
+      "alt": "Oatmeal merino scarf folded on a table",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Merino wool"
+    }
+  }
+}

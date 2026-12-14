@@ -1,0 +1,36 @@
+{
+  "id": 110,
+  "handle": "house-espresso-beans",
+  "title": "House espresso beans",
+  "vendor": "Fernhill",
+  "type": "Coffee",
+  "tags": ["coffee"],
+  "description": "<p>A chocolatey espresso blend that holds up in milk, roasted every Monday.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 1900,
+  "options": [
+    {
+      "name": "Grind",
+      "values": [
+        {
+          "name": "Whole bean"
+        },
+        {
+          "name": "Espresso"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "beans.jpg",
+      "alt": "Roasted coffee beans in an open bag",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Chocolate · hazelnut · 1 kg"
+    }
+  }
+}

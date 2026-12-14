@@ -1,0 +1,13 @@
+{
+  "id": 303,
+  "handle": "coffee",
+  "title": "Coffee",
+  "description": "Beans and brewing kit for service, roasted every Monday.",
+  "image": {
+    "file": "pour.jpg",
+    "alt": "Coffee dripping through a paper filter",
+    "focal_point": "50% 50%"
+  },
+  "products": ["house-espresso-beans", "pour-over-filters"],
+  "fill_to": 18
+}

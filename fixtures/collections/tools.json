@@ -1,0 +1,13 @@
+{
+  "id": 304,
+  "handle": "tools",
+  "title": "Tools",
+  "description": "Knives and boards that hold an edge.",
+  "image": {
+    "file": "board.jpg",
+    "alt": "Wooden chopping board with two knives",
+    "focal_point": "50% 50%"
+  },
+  "products": ["gyuto-knife-21-cm", "end-grain-board"],
+  "fill_to": 37
+}

@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "product": "classic-chef-jacket",
+      "options": ["White", "M"],
+      "quantity": 1
+    },
+    {
+      "product": "waxed-bib-apron",
+      "options": ["Navy", "One size"],
+      "quantity": 1
+    }
+  ]
+}

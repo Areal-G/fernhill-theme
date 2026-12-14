@@ -1,0 +1,23 @@
+{
+  "id": 108,
+  "handle": "kitchen-towel-3-pack",
+  "title": "Kitchen towel, 3 pack",
+  "vendor": "Fernhill",
+  "type": "Towel",
+  "tags": ["kitchen"],
+  "description": "<p>Three heavy cotton towels that dry hands and hot pans.</p>",
+  "created_at": "2026-09-01T09:00:00Z",
+  "price": 1600,
+  "images": [
+    {
+      "file": "towel.jpg",
+      "alt": "Folded cotton kitchen towels with a red stripe",
+      "focal_point": "50% 50%"
+    }
+  ],
+  "metafields": {
+    "custom": {
+      "subtitle": "Heavy cotton"
+    }
+  }
+}
