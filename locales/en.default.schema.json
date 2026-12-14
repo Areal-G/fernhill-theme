@@ -256,6 +256,12 @@
         }
       }
     },
+    "main_account": {
+      "name": "Account"
+    },
+    "main_addresses": {
+      "name": "Addresses"
+    },
     "main_article": {
       "name": "Story",
       "settings": {
@@ -281,6 +287,18 @@
         },
         "text": {
           "label": "Introduction"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Bag",
+      "settings": {
+        "continue_url": {
+          "label": "Keep shopping link"
+        },
+        "free_shipping_over": {
+          "info": "Shows shipping as free once the bag reaches this amount. Leave empty to always say it is calculated at checkout.",
+          "label": "Free shipping from"
         }
       }
     },
@@ -348,14 +366,125 @@
         }
       }
     },
+    "main_login": {
+      "name": "Sign in"
+    },
+    "main_order": {
+      "name": "Order"
+    },
     "main_page": {
       "name": "Page"
+    },
+    "main_product": {
+      "blocks": {
+        "buy_buttons": {
+          "name": "Quantity and add to bag"
+        },
+        "collapsible_tab": {
+          "name": "Collapsible tab",
+          "settings": {
+            "content": {
+              "label": "Text"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "metafield": {
+              "info": "A product metafield as namespace.key, such as custom.details. When the product has a value, it takes the place of the text.",
+              "label": "Metafield"
+            },
+            "open": {
+              "label": "Open by default"
+            }
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "perks": {
+          "name": "Perks",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options": {
+                "check": "Tick",
+                "shield": "Shield",
+                "tag": "Tag",
+                "truck": "Box",
+                "undo": "Return arrow"
+              }
+            },
+            "perk_1": {
+              "label": "First perk"
+            },
+            "perk_2": {
+              "label": "Second perk"
+            },
+            "perk_3": {
+              "label": "Third perk"
+            },
+            "perk_4": {
+              "label": "Fourth perk"
+            }
+          }
+        },
+        "price": {
+          "name": "Price and rating"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "variant_picker": {
+          "name": "Variant picker",
+          "settings": {
+            "size_guide": {
+              "label": "Size guide page"
+            }
+          }
+        }
+      },
+      "name": "Product",
+      "settings": {
+        "breadcrumb_menu": {
+          "info": "The breadcrumb shows the first of the product's collections that this menu links to.",
+          "label": "Breadcrumb menu"
+        },
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs"
+        }
+      }
+    },
+    "main_register": {
+      "name": "Create account"
     },
     "main_search": {
       "name": "Search results",
       "settings": {
         "products_per_page": {
           "label": "Products per page"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "fallback": {
+          "info": "Shown until Shopify's recommendations load, and when Shopify has none for the product.",
+          "label": "Hand-picked collection"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "intent": {
+          "info": "Complementary products come from the Search & Discovery app; related products are picked by Shopify.",
+          "label": "Recommend",
+          "options": {
+            "complementary": "Products that go with it",
+            "related": "Similar products"
+          }
+        },
+        "products_to_show": {
+          "label": "Products to show"
         }
       }
     },

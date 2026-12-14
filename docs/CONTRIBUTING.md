@@ -65,7 +65,7 @@ export default defineRoutes([
 The fields are documented in `tools/preview/routes/types.ts`: `template`, `path` and an optional `query`; the
 `customer` (`staff`, `regular`, or none for signed out) and `cart` (`default`, `empty`, `staff-bag`) fixtures; the
 template's object (`product` with an optional `variant`, `collection`, `page`, `blog`, `article` as
-`"blog/handle"`, `search`); and preset `forms` states such as `{ customer: { postedSuccessfully: true } }`.
+`"blog/handle"`, `search`, or `order` as one of the customer's order names such as `"#1042"`); and preset `forms` states such as `{ customer: { postedSuccessfully: true } }`.
 
 Each route is written to `preview/<name>.html`, served at its `path` and at `/_/<name>`, checked with axe at both
 sizes by `tests/e2e/a11y.spec.ts`, and photographed by `npm run screenshots`. When two routes share a path, the

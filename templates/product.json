@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumbs": true,
+        "breadcrumb_menu": "main-menu"
+      },
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "size_guide": "size-guide"
+          }
+        },
+        "allowance": {
+          "type": "shopify://apps/staff-store/blocks/product-allowance/7f3c2a",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "perks": {
+          "type": "perks",
+          "settings": {
+            "perk_1": "Ships tomorrow, free over $75",
+            "icon_1": "truck",
+            "perk_2": "Free 30-day returns",
+            "icon_2": "undo",
+            "perk_3": "Free repairs for a year",
+            "icon_3": "shield",
+            "perk_4": "Embroidery from 10 pieces",
+            "icon_4": "tag"
+          }
+        },
+        "details": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Details and fit",
+            "metafield": "custom.details",
+            "content": "",
+            "open": true
+          }
+        },
+        "care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Washing and care",
+            "metafield": "custom.care",
+            "content": "",
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping and returns",
+            "metafield": "",
+            "content": "<p>Orders placed before 2 pm ship the same day, and orders over $75 ship free. Send anything back within 30 days for a full refund.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "description",
+        "variant_picker",
+        "allowance",
+        "buy_buttons",
+        "perks",
+        "details",
+        "care",
+        "shipping"
+      ]
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Wear it with",
+        "intent": "complementary",
+        "fallback": "wear-it-with",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main", "related"]
+}

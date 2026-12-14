@@ -1,0 +1,153 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="customer page-width">
+  <a href="{{ routes.account_url }}" class="customer__back link">{{ 'customer.addresses.back' | t }}</a>
+  <h1 class="customer__title heading">{{ 'customer.addresses.title' | t }}</h1>
+
+  <div class="customer__layout">
+    <div class="customer__main">
+      {%- if customer.addresses.size > 0 -%}
+        <ul class="customer__addresses" role="list">
+          {%- for address in customer.addresses -%}
+            <li class="customer__card">
+              {%- if address == customer.default_address -%}
+                <span class="badge badge--staff">{{ 'customer.addresses.default' | t }}</span>
+              {%- endif -%}
+              <p>
+                {{ address.name -}}
+                <br>
+                {{ address.address1 -}}
+                <br>
+                {%- if address.address2 != blank -%}
+                  {{ address.address2 -}}
+                  <br>
+                {%- endif -%}
+                {{ address.zip }}
+                {{ address.city -}}
+                <br>
+                {{ address.country }}
+              </p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="customer__empty">{{ 'customer.addresses.none' | t }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="customer__card">
+      <h2 class="customer__subtitle" id="NewAddress">{{ 'customer.addresses.add' | t }}</h2>
+      {%- form 'customer_address', customer.new_address, class: 'customer__form', aria-labelledby: 'NewAddress' -%}
+        {% render 'form-errors', form: form %}
+        <div class="customer__row">
+          <div class="customer__field">
+            <label for="AddressFirstName">{{ 'customer.fields.first_name' | t }}</label>
+            <input
+              id="AddressFirstName"
+              class="field__input"
+              type="text"
+              name="address[first_name]"
+              autocomplete="given-name"
+            >
+          </div>
+          <div class="customer__field">
+            <label for="AddressLastName">{{ 'customer.fields.last_name' | t }}</label>
+            <input
+              id="AddressLastName"
+              class="field__input"
+              type="text"
+              name="address[last_name]"
+              autocomplete="family-name"
+            >
+          </div>
+        </div>
+        <div class="customer__field">
+          <label for="AddressCompany">{{ 'customer.fields.company' | t }}</label>
+          <input
+            id="AddressCompany"
+            class="field__input"
+            type="text"
+            name="address[company]"
+            autocomplete="organization"
+          >
+        </div>
+        <div class="customer__field">
+          <label for="AddressLine1">{{ 'customer.fields.address1' | t }}</label>
+          <input
+            id="AddressLine1"
+            class="field__input"
+            type="text"
+            name="address[address1]"
+            autocomplete="address-line1"
+          >
+        </div>
+        <div class="customer__field">
+          <label for="AddressLine2">{{ 'customer.fields.address2' | t }}</label>
+          <input
+            id="AddressLine2"
+            class="field__input"
+            type="text"
+            name="address[address2]"
+            autocomplete="address-line2"
+          >
+        </div>
+        <div class="customer__row">
+          <div class="customer__field">
+            <label for="AddressCity">{{ 'customer.fields.city' | t }}</label>
+            <input
+              id="AddressCity"
+              class="field__input"
+              type="text"
+              name="address[city]"
+              autocomplete="address-level2"
+            >
+          </div>
+          <div class="customer__field">
+            <label for="AddressZip">{{ 'customer.fields.zip' | t }}</label>
+            <input
+              id="AddressZip"
+              class="field__input"
+              type="text"
+              name="address[zip]"
+              autocomplete="postal-code"
+            >
+          </div>
+        </div>
+        <div class="customer__field">
+          <label for="AddressCountry">{{ 'customer.fields.country' | t }}</label>
+          <input
+            id="AddressCountry"
+            class="field__input"
+            type="text"
+            name="address[country]"
+            autocomplete="country-name"
+          >
+        </div>
+        <div class="customer__field">
+          <label for="AddressPhone">{{ 'customer.fields.phone' | t }}</label>
+          <input
+            id="AddressPhone"
+            class="field__input"
+            type="tel"
+            name="address[phone]"
+            autocomplete="tel"
+          >
+        </div>
+        <label class="customer__check">
+          <input type="checkbox" name="address[default]" value="1">
+          {{ 'customer.addresses.make_default' | t }}
+        </label>
+        <button type="submit" class="button button--dark button--full">{{ 'customer.addresses.save' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_addresses.name",
+  "tag": "section",
+  "class": "section-main-addresses",
+  "settings": []
+}
+{% endschema %}

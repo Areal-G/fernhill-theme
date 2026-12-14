@@ -1,0 +1,61 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="customer page-width">
+  <a href="{{ routes.account_url }}" class="customer__back link">{{ 'customer.order.back' | t }}</a>
+  <div class="customer__head">
+    <h1 class="customer__title heading">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p class="customer__meta">
+      {%- assign placed_on = order.created_at | date: '%B %-d, %Y' -%}
+      {{ 'customer.order.placed' | t: date: placed_on }}
+      · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}
+    </p>
+  </div>
+
+  <div class="customer-table__wrap" role="region" aria-label="{{ 'customer.order.items' | t }}" tabindex="0">
+    <table class="customer-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'customer.order.product' | t }}</th>
+          <th scope="col" class="customer-table__number">{{ 'customer.order.price' | t }}</th>
+          <th scope="col" class="customer-table__number">{{ 'customer.order.quantity' | t }}</th>
+          <th scope="col" class="customer-table__number">{{ 'customer.order.total' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for item in order.line_items -%}
+          <tr>
+            <th scope="row" class="customer-table__item">
+              <a href="{{ item.url }}" class="link">{{ item.product.title }}</a>
+              {%- assign option_values = item.options_with_values | map: 'value' | join: ' · ' -%}
+              {%- if option_values != blank -%}
+                <span class="customer-table__options">{{ option_values }}</span>
+              {%- endif -%}
+            </th>
+            <td class="customer-table__number price">{{ item.final_price | money }}</td>
+            <td class="customer-table__number">{{ item.quantity }}</td>
+            <td class="customer-table__number price">{{ item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">{{ 'customer.order.subtotal' | t }}</th>
+          <td class="customer-table__number price">{{ order.subtotal_price | money }}</td>
+        </tr>
+        <tr class="customer-table__total">
+          <th scope="row" colspan="3">{{ 'customer.order.total' | t }}</th>
+          <td class="customer-table__number price">{{ order.total_price | money }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_order.name",
+  "tag": "section",
+  "class": "section-main-order",
+  "settings": []
+}
+{% endschema %}

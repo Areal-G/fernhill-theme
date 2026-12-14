@@ -2,6 +2,81 @@
   "accessibility": {
     "skip_to_content": "Skip to content"
   },
+  "customer": {
+    "account": {
+      "addresses": "Addresses ({{ count }})",
+      "details": "Account details",
+      "no_orders": "You haven't placed any orders yet.",
+      "orders": "Order history",
+      "sign_out": "Sign out",
+      "title": "Hi, {{ name }}"
+    },
+    "addresses": {
+      "add": "Add an address",
+      "back": "Back to your account",
+      "default": "Default",
+      "make_default": "Use as my default address",
+      "none": "No saved addresses yet. Add one to check out faster.",
+      "save": "Save address",
+      "title": "Addresses"
+    },
+    "fields": {
+      "address1": "Address",
+      "address2": "Apartment, suite or unit (optional)",
+      "city": "City",
+      "company": "Company (optional)",
+      "country": "Country",
+      "email": "Email",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "password": "Password",
+      "phone": "Phone (optional)",
+      "zip": "Postcode"
+    },
+    "login": {
+      "intro": "Staff see their allowance and staff prices once signed in.",
+      "new": "New here?",
+      "register": "Create an account",
+      "submit": "Sign in",
+      "title": "Sign in"
+    },
+    "order": {
+      "back": "Back to your account",
+      "items": "Items in this order",
+      "placed": "Placed on {{ date }}",
+      "price": "Price",
+      "product": "Product",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "title": "Order {{ name }}",
+      "total": "Total"
+    },
+    "orders": {
+      "date": "Date",
+      "delivery": "Delivery",
+      "newer": "Newer orders",
+      "older": "Older orders",
+      "order": "Order",
+      "pages": "Order pages",
+      "payment": "Payment",
+      "total": "Total",
+      "view": "details"
+    },
+    "recover": {
+      "intro": "We'll email you a link to set a new password.",
+      "submit": "Send the link",
+      "success": "Check your inbox: we've sent you a link to reset your password.",
+      "title": "Forgot your password?"
+    },
+    "register": {
+      "have_account": "Already have an account?",
+      "intro": "Track orders and save addresses. Staff accounts are set up by your employer.",
+      "password_hint": "At least 5 characters.",
+      "sign_in": "Sign in",
+      "submit": "Create account",
+      "title": "Create an account"
+    }
+  },
   "sections": {
     "announcement_bar": {
       "label": "Announcements"
@@ -62,6 +137,29 @@
       },
       "topics": "Topics"
     },
+    "main_cart": {
+      "banner_many": "A few things to change before checkout.",
+      "banner_one": "One thing to change before checkout.",
+      "banner_text": "The note under each item says what to do.",
+      "checkout": "Check out",
+      "checkout_reason": "Change {{ item }} to check out.",
+      "checkout_reason_many": "Change the marked items to check out.",
+      "continue": "Keep shopping",
+      "empty_text": "Nothing in here yet. Workwear, knives and coffee are a click away.",
+      "empty_title": "Your bag is empty",
+      "error_network": "We couldn't reach the shop. Check your connection and try again.",
+      "error_server": "Something went wrong on our side. Try again in a moment.",
+      "remove": "Remove",
+      "shipping": "Shipping",
+      "shipping_at_checkout": "Calculated at checkout",
+      "shipping_free": "Free",
+      "subtotal": "Subtotal",
+      "summary": "Order summary",
+      "title": "Your bag",
+      "total": "You pay",
+      "update": "Update bag",
+      "updated": "Bag updated."
+    },
     "main_collection": {
       "active_filters": "Active filters",
       "clear_all": "Clear all",
@@ -99,6 +197,29 @@
         "other": "{{ count }} products"
       }
     },
+    "main_product": {
+      "add_to_bag": "Add to bag",
+      "add_to_bag_price": "Add to bag · {{ price }}",
+      "added": "{{ title }} is in your bag.",
+      "breadcrumbs": "Breadcrumbs",
+      "choose_photo": "Product photos",
+      "choose_variant": "Choose an option",
+      "error_network": "We couldn't reach the shop. Check your connection and try again.",
+      "error_server": "Something went wrong on our side. Try again in a moment.",
+      "home": "Home",
+      "photos": "Product photos, swipe for more",
+      "rating": "Rated {{ rating }} out of 5",
+      "reviews": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "show_photo": "Show photo {{ number }} of {{ count }}",
+      "sign_in_to_order": "Sign in to order",
+      "size_guide": "Size guide",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "value_sold_out": ", sold out"
+    },
     "main_search": {
       "empty": "Check the spelling, or try a broader word like apron or knife.",
       "empty_heading": "No results for “{{ terms }}”",
@@ -133,6 +254,9 @@
         "other": "{{ count }} products"
       }
     },
+    "form_errors": {
+      "title": "Please check the following:"
+    },
     "pagination": {
       "label": "Pages",
       "next": "Next page",
@@ -151,6 +275,14 @@
       "badge_staff": "Staff only",
       "colours": "Colours: {{ colours }}",
       "sign_in_to_order": "Sign in to order"
+    },
+    "quantity_input": {
+      "decrease": "Decrease quantity",
+      "decrease_item": "Decrease quantity of {{ item }}",
+      "increase": "Increase quantity",
+      "increase_item": "Increase quantity of {{ item }}",
+      "label": "Quantity",
+      "label_item": "Quantity of {{ item }}"
     }
   }
 }

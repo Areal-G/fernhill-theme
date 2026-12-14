@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-account",
+      "blocks": {
+        "allowance": {
+          "type": "shopify://apps/staff-store/blocks/staff-allowance/7f3c2a",
+          "settings": {}
+        }
+      },
+      "block_order": ["allowance"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

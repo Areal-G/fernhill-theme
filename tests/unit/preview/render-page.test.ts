@@ -93,6 +93,21 @@ describe('renderRoute', () => {
     expect(html).toContain('Hi {{ x }}');
   });
 
+  it("shows one of the customer's orders by name", async () => {
+    const order: Route = {
+      name: 'order',
+      template: 'customers/account',
+      path: '/account/orders/1042',
+      customer: 'staff',
+      order: '#1042',
+    };
+    await expect(renderRoute(order, fixtures, theme)).resolves.toContain('Hi {{ x }}');
+    await expect(renderRoute({ ...order, order: '#9999' }, fixtures, theme)).rejects.toThrow(
+      'the customer has no order "#9999"',
+    );
+    await expect(renderRoute({ ...order, customer: null }, fixtures, theme)).rejects.toThrow('no order "#1042"');
+  });
+
   it('names what is missing', async () => {
     await expect(renderRoute({ ...product, template: 'nope' }, fixtures, theme)).rejects.toThrow(
       'templates/nope.json does not exist',

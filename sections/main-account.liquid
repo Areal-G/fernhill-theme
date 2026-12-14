@@ -1,0 +1,90 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="customer page-width">
+  <div class="customer__head">
+    <h1 class="customer__title heading">{{ 'customer.account.title' | t: name: customer.first_name }}</h1>
+    <a href="{{ routes.account_logout_url }}" class="link">{{ 'customer.account.sign_out' | t }}</a>
+  </div>
+
+  <div class="customer__layout">
+    <div class="customer__main">
+      {%- comment -%} The Staff Store app puts the allowance card here. {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+
+      <h2 class="customer__subtitle">{{ 'customer.account.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="customer-table__wrap" role="region" aria-label="{{ 'customer.account.orders' | t }}" tabindex="0">
+            <table class="customer-table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.orders.order' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.payment' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.delivery' | t }}</th>
+                  <th scope="col" class="customer-table__number">{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <th scope="row">
+                      <a href="{{ order.customer_url }}" class="link">
+                        {{- order.name -}}
+                        <span class="visually-hidden"> {{ 'customer.orders.view' | t }}</span>
+                      </a>
+                    </th>
+                    <td>{{ order.created_at | date: '%b %-d, %Y' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td class="customer-table__number price">{{ order.total_price | money }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          {%- if paginate.pages > 1 -%}
+            <nav class="customer__pages" aria-label="{{ 'customer.orders.pages' | t }}">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="link">{{ 'customer.orders.newer' | t }}</a>
+              {%- endif -%}
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="link">{{ 'customer.orders.older' | t }}</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- else -%}
+          <p class="customer__empty">{{ 'customer.account.no_orders' | t }}</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+
+    <aside class="customer__card" aria-labelledby="AccountDetails">
+      <h2 class="customer__subtitle" id="AccountDetails">{{ 'customer.account.details' | t }}</h2>
+      <p>
+        {{ customer.first_name }}
+        {{ customer.last_name -}}
+        <br>
+        {{ customer.email }}
+      </p>
+      <a href="{{ routes.account_addresses_url }}" class="link">
+        {{- 'customer.account.addresses' | t: count: customer.addresses_count -}}
+      </a>
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "tag": "section",
+  "class": "section-main-account",
+  "settings": [],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

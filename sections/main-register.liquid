@@ -1,0 +1,73 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<div class="customer customer--narrow page-width">
+  <h1 class="customer__title heading">{{ 'customer.register.title' | t }}</h1>
+  <p class="customer__intro">{{ 'customer.register.intro' | t }}</p>
+
+  {%- form 'create_customer', class: 'customer__form', novalidate: 'novalidate' -%}
+    {% render 'form-errors', form: form %}
+    <div class="customer__row">
+      <div class="customer__field">
+        <label for="RegisterFirstName">{{ 'customer.fields.first_name' | t }}</label>
+        <input
+          id="RegisterFirstName"
+          class="field__input"
+          type="text"
+          name="customer[first_name]"
+          autocomplete="given-name"
+        >
+      </div>
+      <div class="customer__field">
+        <label for="RegisterLastName">{{ 'customer.fields.last_name' | t }}</label>
+        <input
+          id="RegisterLastName"
+          class="field__input"
+          type="text"
+          name="customer[last_name]"
+          autocomplete="family-name"
+        >
+      </div>
+    </div>
+    <div class="customer__field">
+      <label for="RegisterEmail">{{ 'customer.fields.email' | t }}</label>
+      <input
+        id="RegisterEmail"
+        class="field__input"
+        type="email"
+        name="customer[email]"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+      >
+    </div>
+    <div class="customer__field">
+      <label for="RegisterPassword">{{ 'customer.fields.password' | t }}</label>
+      <input
+        id="RegisterPassword"
+        class="field__input"
+        type="password"
+        name="customer[password]"
+        autocomplete="new-password"
+        aria-describedby="RegisterPasswordHint"
+        required
+      >
+      <p class="customer__hint" id="RegisterPasswordHint">{{ 'customer.register.password_hint' | t }}</p>
+    </div>
+    <button type="submit" class="button button--dark button--full">{{ 'customer.register.submit' | t }}</button>
+  {%- endform -%}
+
+  <p class="customer__aside">
+    {{ 'customer.register.have_account' | t }}
+    <a href="{{ routes.account_login_url }}" class="link">{{ 'customer.register.sign_in' | t }}</a>
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_register.name",
+  "tag": "section",
+  "class": "section-main-register",
+  "settings": []
+}
+{% endschema %}

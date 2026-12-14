@@ -26,6 +26,8 @@ export interface Route {
   blog?: string;
   /** "blog-handle/article-handle". */
   article?: string;
+  /** One of the route's customer's orders by name, e.g. "#1042", for the customers/order template. */
+  order?: string;
   /** Search terms for the search template. */
   search?: string;
   /** Preset state for {% form %} by form type, e.g. { customer: { postedSuccessfully: true } }. */

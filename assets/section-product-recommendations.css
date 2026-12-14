@@ -1,0 +1,44 @@
+/* "Wear it with" (sections/product-recommendations.liquid), as on board S3. */
+.product-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-bottom: var(--section-gap);
+}
+
+.product-recommendations:empty {
+  display: none;
+}
+
+.product-recommendations__heading {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.8px;
+}
+
+.product-recommendations__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-9);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width < 990px) {
+  .product-recommendations__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-9) var(--space-6);
+  }
+}
+
+@media (width < 750px) {
+  .product-recommendations {
+    gap: var(--space-6);
+  }
+
+  .product-recommendations__heading {
+    font-size: var(--display-md);
+    line-height: 1.2;
+  }
+}
