@@ -1,0 +1,145 @@
+{%- doc -%}
+  The groups of the collection filter form, built from Shopify's storefront filters: a checkbox list,
+  buttons (chips) for the filters named in chip_filters, colour swatches for swatch filters and a
+  price range. Each group is a <details> that opens and closes without JavaScript, and every value is
+  a real checkbox or number field, so the form works as a plain GET form.
+
+  @param {object[]} filters - collection.filters
+  @param {string} section_id - keeps the field ids unique and stable across re-renders
+  @param {string} [chip_filters] - filter labels to show as chips, separated by commas, e.g. "Size"
+
+  @example
+  {% render 'facets', filters: collection.filters, section_id: section.id, chip_filters: 'Size' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign chip_labels = chip_filters | default: '' | split: ','
+  assign currency_symbol = localization.country.currency.symbol
+-%}
+
+{%- for filter in filters -%}
+  {%- liquid
+    assign group_id = 'Facet-' | append: section_id | append: '-' | append: forloop.index
+    assign layout = 'list'
+    if filter.type == 'price_range'
+      assign layout = 'price'
+    elsif filter.presentation == 'swatch'
+      assign layout = 'swatch'
+    else
+      for chip_label in chip_labels
+        assign chip_name = chip_label | strip
+        if chip_name == filter.label
+          assign layout = 'chips'
+        endif
+      endfor
+    endif
+  -%}
+  <details id="{{ group_id }}" class="facets__group" open>
+    <summary class="facets__summary">
+      {{- filter.label -}}
+      {%- render 'icon', name: 'chevron-down', size: 16, class: 'facets__chevron' -%}
+    </summary>
+    <fieldset class="facets__fieldset facets__fieldset--{{ layout }}">
+      <legend class="visually-hidden">{{ filter.label }}</legend>
+      {%- case layout -%}
+        {%- when 'price' -%}
+          {%- liquid
+            assign range_max = filter.range_max | money_without_currency | remove: ',' | remove: '.00'
+            if filter.min_value.value != null
+              assign min_value = filter.min_value.value | money_without_currency | remove: ',' | remove: '.00'
+            else
+              assign min_value = ''
+            endif
+            if filter.max_value.value != null
+              assign max_value = filter.max_value.value | money_without_currency | remove: ',' | remove: '.00'
+            else
+              assign max_value = ''
+            endif
+          -%}
+          <div class="facets__price">
+            <label class="facets__price-field" for="{{ group_id }}-min">
+              <span class="visually-hidden">{{ 'snippets.facets.price_min' | t }}</span>
+              <span class="facets__currency" aria-hidden="true">{{ currency_symbol }}</span>
+              <input
+                id="{{ group_id }}-min"
+                class="facets__price-input"
+                type="number"
+                name="{{ filter.min_value.param_name }}"
+                value="{{ min_value }}"
+                placeholder="0"
+                min="0"
+                max="{{ range_max }}"
+                step="any"
+                inputmode="decimal"
+              >
+            </label>
+            <label class="facets__price-field" for="{{ group_id }}-max">
+              <span class="visually-hidden">{{ 'snippets.facets.price_max' | t }}</span>
+              <span class="facets__currency" aria-hidden="true">{{ currency_symbol }}</span>
+              <input
+                id="{{ group_id }}-max"
+                class="facets__price-input"
+                type="number"
+                name="{{ filter.max_value.param_name }}"
+                value="{{ max_value }}"
+                placeholder="{{ range_max }}"
+                min="0"
+                max="{{ range_max }}"
+                step="any"
+                inputmode="decimal"
+              >
+            </label>
+          </div>
+        {%- else -%}
+          <ul class="facets__values facets__values--{{ layout }}" role="list">
+            {%- for value in filter.values -%}
+              {%- liquid
+                assign value_id = group_id | append: '-' | append: forloop.index
+                assign unavailable = false
+                if value.count == 0 and value.active == false
+                  assign unavailable = true
+                endif
+              -%}
+              <li>
+                <label
+                  class="facets__option facets__option--{{ layout }}"
+                  for="{{ value_id }}"
+                  {% if layout == 'swatch' %}
+                    style="--swatch-color: {{ value.swatch.color }}"
+                  {% endif %}
+                >
+                  <input
+                    id="{{ value_id }}"
+                    class="facets__input{% if layout != 'list' %} visually-hidden{% endif %}"
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value | escape }}"
+                    {% if value.active %}
+                      checked
+                    {% endif %}
+                    {% if unavailable %}
+                      disabled
+                    {% endif %}
+                  >
+                  {%- case layout -%}
+                    {%- when 'swatch' -%}
+                      <span class="swatch facets__swatch" aria-hidden="true"></span>
+                      <span class="visually-hidden">{{ value.label }}</span>
+                    {%- when 'chips' -%}
+                      <span class="facets__chip">{{ value.label }}</span>
+                    {%- else -%}
+                      <span class="facets__box" aria-hidden="true">
+                        {%- render 'icon', name: 'check', size: 12, stroke: 3.4 -%}
+                      </span>
+                      <span class="facets__label">{{ value.label }}</span>
+                      <span class="facets__count" aria-hidden="true">{{ value.count }}</span>
+                  {%- endcase -%}
+                  <span class="visually-hidden">({{ 'snippets.facets.product_count' | t: count: value.count }})</span>
+                </label>
+              </li>
+            {%- endfor -%}
+          </ul>
+      {%- endcase -%}
+    </fieldset>
+  </details>
+{%- endfor -%}

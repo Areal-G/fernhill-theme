@@ -1,0 +1,18 @@
+{%- doc -%}
+  The "Home / Collection" trail above a collection's title. Sections that render it load
+  component-breadcrumbs.css.
+
+  @param {string} title - the current page's title, shown last and marked as the current page
+
+  @example
+  {% render 'collection-breadcrumbs', title: collection.title %}
+{%- enddoc -%}
+
+<nav class="breadcrumbs" aria-label="{{ 'snippets.collection_breadcrumbs.label' | t }}">
+  <ol class="breadcrumbs__list" role="list">
+    <li class="breadcrumbs__item">
+      <a href="{{ routes.root_url }}" class="breadcrumbs__link">{{ 'snippets.collection_breadcrumbs.home' | t }}</a>
+    </li>
+    <li class="breadcrumbs__item" aria-current="page">{{ title }}</li>
+  </ol>
+</nav>

@@ -61,6 +61,57 @@
         "previous": "Previous"
       },
       "topics": "Topics"
+    },
+    "main_collection": {
+      "active_filters": "Active filters",
+      "clear_all": "Clear all",
+      "close_filters": "Close filters",
+      "empty": "No products match these filters.",
+      "empty_collection": "There's nothing in this collection yet.",
+      "filters": "Filters",
+      "filters_with_count": "Filters ({{ count }})",
+      "price_from": "From {{ price }}",
+      "price_range": "{{ min }} to {{ max }}",
+      "price_up_to": "Up to {{ price }}",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "products": "Products",
+      "remove_filter": "Remove filter:",
+      "show_results": "Show results",
+      "sort": "Sort:",
+      "sort_submit": "Sort",
+      "type_all": "All",
+      "types": "Product types"
+    },
+    "main_collection_staff": {
+      "badge": "Staff only",
+      "email_label": "Work email",
+      "email_placeholder": "you@restaurant.com",
+      "products": "Products",
+      "signed_in_as": "You're signed in as {{ email }}, which isn't on a Fernhill team.",
+      "submit": "Send me a sign-in code"
+    },
+    "main_list_collections": {
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
+    "main_search": {
+      "empty": "Check the spelling, or try a broader word like apron or knife.",
+      "empty_heading": "No results for “{{ terms }}”",
+      "label": "Search the shop",
+      "placeholder": "Search jackets, aprons, knives…",
+      "products": "Products",
+      "results": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      },
+      "start": "Type what you're looking for, like apron or knife.",
+      "submit": "Search",
+      "title": "Search"
     }
   },
   "snippets": {
@@ -69,6 +120,24 @@
         "one": "{{ count }} min read",
         "other": "{{ count }} min read"
       }
+    },
+    "collection_breadcrumbs": {
+      "home": "Home",
+      "label": "Breadcrumbs"
+    },
+    "facets": {
+      "price_max": "Highest price",
+      "price_min": "Lowest price",
+      "product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
+    "pagination": {
+      "label": "Pages",
+      "next": "Next page",
+      "page": "Page {{ number }}",
+      "previous": "Previous page"
     },
     "price": {
       "from": "From {{ price }}",

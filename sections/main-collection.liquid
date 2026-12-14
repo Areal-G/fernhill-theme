@@ -1,0 +1,299 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-facets.js' | asset_url }}" defer></script>
+<script src="{{ 'facets-drawer.js' | asset_url }}" defer></script>
+
+{%- comment -%} Shopify leaves collection.sort_by empty when the URL has no sort_by parameter. {%- endcomment -%}
+{%- liquid
+  assign form_id = 'FacetsForm-' | append: section.id
+  assign drawer_id = 'FacetsDrawer-' | append: section.id
+  assign heading_id = 'FacetsHeading-' | append: section.id
+  assign results_heading_id = 'ProductsHeading-' | append: section.id
+  assign sort_id = 'SortBy-' | append: section.id
+
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  assign sorted_url = collection.url
+  assign sort_suffix = ''
+  if current_sort != collection.default_sort_by
+    assign sort_suffix = 'sort_by=' | append: current_sort
+    assign sorted_url = collection.url | append: '?' | append: sort_suffix
+  endif
+
+  assign type_filter = collection.filters | where: 'param_name', 'filter.p.product_type' | first
+-%}
+
+<collection-facets class="collection page-width" data-section-id="{{ section.id }}">
+  {% render 'collection-breadcrumbs', title: collection.title %}
+
+  <div class="collection__hero">
+    <div class="collection__intro">
+      <h1 class="heading heading--lg">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_type_pills and type_filter -%}
+      <nav class="collection__types" aria-label="{{ 'sections.main_collection.types' | t }}">
+        <ul class="collection__types-list" role="list" data-facets-region="types">
+          <li>
+            <a
+              href="{{ sorted_url }}"
+              class="pill"
+              data-facets-link
+              {% if type_filter.active_values.size == 0 %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- 'sections.main_collection.type_all' | t -}}
+            </a>
+          </li>
+          {%- for value in type_filter.values limit: section.settings.type_pills_limit -%}
+            {%- liquid
+              assign type_value = value.value | url_encode
+              assign type_url = collection.url | append: '?' | append: value.param_name | append: '=' | append: type_value
+              if sort_suffix != ''
+                assign type_url = type_url | append: '&' | append: sort_suffix
+              endif
+            -%}
+            <li>
+              <a
+                href="{{ type_url }}"
+                class="pill"
+                data-facets-link
+                {% if value.active and type_filter.active_values.size == 1 %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- value.label -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+
+  <div class="collection__body">
+    <form id="{{ form_id }}" class="collection__form" action="{{ collection.url }}" method="get">
+      <facets-drawer id="{{ drawer_id }}" class="facets" role="region" aria-labelledby="{{ heading_id }}">
+        <div class="facets__header">
+          <h2 id="{{ heading_id }}" class="facets__heading">{{ 'sections.main_collection.filters' | t }}</h2>
+          <a href="{{ sorted_url }}" class="facets__clear" data-facets-link>
+            {{- 'sections.main_collection.clear_all' | t -}}
+          </a>
+          <button
+            type="button"
+            class="facets__close"
+            aria-label="{{ 'sections.main_collection.close_filters' | t }}"
+            data-drawer-close
+          >
+            {%- render 'icon', name: 'close', size: 22 -%}
+          </button>
+        </div>
+        <div class="facets__groups" data-facets-region="filters">
+          {%- render 'facets',
+            filters: collection.filters,
+            section_id: section.id,
+            chip_filters: section.settings.chip_filters
+          -%}
+        </div>
+        <div class="facets__footer">
+          {%- assign show_results = 'sections.main_collection.show_results' | t -%}
+          {% render 'button', label: show_results, type: 'submit', full_width: true, class: 'facets__apply' %}
+        </div>
+      </facets-drawer>
+
+      <div class="collection__toolbar">
+        <button
+          id="FacetsToggle-{{ section.id }}"
+          type="button"
+          class="collection__filter-toggle pill"
+          aria-controls="{{ drawer_id }}"
+          aria-expanded="false"
+          data-facets-region="toggle"
+          hidden
+        >
+          {%- if active_count > 0 -%}
+            {{- 'sections.main_collection.filters_with_count' | t: count: active_count -}}
+          {%- else -%}
+            {{- 'sections.main_collection.filters' | t -}}
+          {%- endif -%}
+        </button>
+        <p class="collection__count" role="status" data-facets-region="count">
+          {{- 'sections.main_collection.product_count' | t: count: collection.products_count -}}
+        </p>
+        <div class="collection__sort">
+          <label class="collection__sort-label" for="{{ sort_id }}">{{ 'sections.main_collection.sort' | t }}</label>
+          <div class="collection__sort-field" data-facets-region="sort">
+            <select id="{{ sort_id }}" class="collection__sort-select" name="sort_by">
+              {%- for option in collection.sort_options -%}
+                <option
+                  value="{{ option.value }}"
+                  {% if option.value == current_sort %}
+                    selected
+                  {% endif %}
+                >
+                  {{- option.name -}}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+          {%- render 'icon', name: 'chevron-down', size: 16, class: 'collection__sort-icon' -%}
+        </div>
+        {%- assign sort_submit = 'sections.main_collection.sort_submit' | t -%}
+        {% render 'button', label: sort_submit, type: 'submit', style: 'light', class: 'collection__sort-submit' %}
+      </div>
+    </form>
+
+    <div class="collection__active" data-facets-region="active">
+      {%- if active_count > 0 -%}
+        <ul
+          class="collection__active-list"
+          role="list"
+          aria-label="{{ 'sections.main_collection.active_filters' | t }}"
+        >
+          {%- for filter in collection.filters -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                {%- liquid
+                  if filter.min_value.value == null
+                    assign max_price = filter.max_value.value | money_without_trailing_zeros
+                    assign price_label = 'sections.main_collection.price_up_to' | t: price: max_price
+                  elsif filter.max_value.value == null
+                    assign min_price = filter.min_value.value | money_without_trailing_zeros
+                    assign price_label = 'sections.main_collection.price_from' | t: price: min_price
+                  else
+                    assign min_price = filter.min_value.value | money_without_trailing_zeros
+                    assign max_price = filter.max_value.value | money_without_trailing_zeros
+                    assign price_label = 'sections.main_collection.price_range' | t: min: min_price, max: max_price
+                  endif
+                -%}
+                <li>
+                  <a href="{{ filter.url_to_remove }}" class="pill collection__active-pill" data-facets-link>
+                    <span class="visually-hidden">{{ 'sections.main_collection.remove_filter' | t }}</span>
+                    {{ price_label }}
+                    {%- render 'icon', name: 'close', size: 14 -%}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- else -%}
+              {%- for value in filter.active_values -%}
+                <li>
+                  <a href="{{ value.url_to_remove }}" class="pill collection__active-pill" data-facets-link>
+                    <span class="visually-hidden">{{ 'sections.main_collection.remove_filter' | t }}</span>
+                    {{ value.label }}
+                    {%- render 'icon', name: 'close', size: 14 -%}
+                  </a>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <li>
+            <a href="{{ sorted_url }}" class="collection__active-clear" data-facets-link>
+              {{- 'sections.main_collection.clear_all' | t -}}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="collection__results" data-facets-region="results">
+      <h2 id="{{ results_heading_id }}" class="visually-hidden" tabindex="-1" data-facets-focus>
+        {{- 'sections.main_collection.products' | t -}}
+      </h2>
+      {%- paginate collection.products by section.settings.products_per_page -%}
+        {%- if collection.products.size > 0 -%}
+          <ul class="product-grid" role="list">
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign card_loading = 'lazy'
+                if forloop.index <= 3 and paginate.current_page == 1
+                  assign card_loading = 'eager'
+                endif
+              -%}
+              <li>
+                {% render 'product-card',
+                  product: product,
+                  sizes: '(min-width: 990px) calc((100vw - 400px) / 3), 50vw',
+                  loading: card_loading
+                %}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate, enhanced: true %}
+        {%- elsif active_count > 0 -%}
+          <div class="collection__empty">
+            <p>{{ 'sections.main_collection.empty' | t }}</p>
+            <a href="{{ sorted_url }}" class="link" data-facets-link>{{ 'sections.main_collection.clear_all' | t }}</a>
+          </div>
+        {%- else -%}
+          <p class="collection__empty">{{ 'sections.main_collection.empty_collection' | t }}</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="collection__app">{% render block %}</div>
+    {%- endcase -%}
+  {%- endfor -%}
+</collection-facets>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection.settings.products_per_page.label",
+      "min": 6,
+      "max": 48,
+      "step": 3,
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "chip_filters",
+      "label": "t:sections.main_collection.settings.chip_filters.label",
+      "info": "t:sections.main_collection.settings.chip_filters.info",
+      "default": "Size"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type_pills",
+      "label": "t:sections.main_collection.settings.show_type_pills.label",
+      "info": "t:sections.main_collection.settings.show_type_pills.info",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "type_pills_limit",
+      "label": "t:sections.main_collection.settings.type_pills_limit.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

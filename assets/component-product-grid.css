@@ -1,0 +1,17 @@
+/* The product grid shared by the collection, staff collection and search pages (board S2). */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns, 3), minmax(0, 1fr));
+  gap: var(--space-12) var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width < 990px) {
+  .product-grid {
+    --grid-columns: 2;
+
+    gap: var(--space-10) var(--space-5);
+  }
+}

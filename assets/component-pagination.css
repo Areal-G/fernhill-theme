@@ -1,0 +1,47 @@
+/* Page links under a product grid (snippets/pagination.liquid), as on board S2. */
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-13);
+  height: var(--space-13);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+a.pagination__link:hover {
+  border-color: var(--color-ink);
+}
+
+.pagination__link--current {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.pagination__link--gap {
+  color: var(--color-muted);
+}
+
+/* The arrows reuse the down chevron, turned to point left and right. */
+.pagination__link--previous .icon {
+  transform: rotate(90deg);
+}
+
+.pagination__link--next .icon {
+  transform: rotate(-90deg);
+}

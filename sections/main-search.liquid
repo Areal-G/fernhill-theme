@@ -1,0 +1,71 @@
+{{ 'section-main-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- assign search_id = 'SearchTerms-' | append: section.id -%}
+
+<div class="main-search page-width">
+  <h1 class="heading heading--lg">{{ 'sections.main_search.title' | t }}</h1>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
+    <label class="visually-hidden" for="{{ search_id }}">{{ 'sections.main_search.label' | t }}</label>
+    <input
+      id="{{ search_id }}"
+      class="field__input main-search__input"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'sections.main_search.placeholder' | t }}"
+      autocomplete="off"
+    >
+    <input type="hidden" name="type" value="product">
+    {%- assign submit_label = 'sections.main_search.submit' | t -%}
+    {% render 'button', label: submit_label, type: 'submit' %}
+  </form>
+
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      <p class="main-search__count text-muted" role="status">
+        {{- 'sections.main_search.results' | t: count: search.results_count, terms: search.terms -}}
+      </p>
+      <h2 class="visually-hidden">{{ 'sections.main_search.products' | t }}</h2>
+      {%- paginate search.results by section.settings.products_per_page -%}
+        <ul class="product-grid main-search__grid" role="list">
+          {%- for item in search.results -%}
+            <li>
+              {% render 'product-card', product: item, sizes: '(min-width: 990px) 25vw, 50vw', loading: 'eager' %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="main-search__empty" role="status">
+        <h2 class="heading heading--sm">{{ 'sections.main_search.empty_heading' | t: terms: search.terms }}</h2>
+        <p class="text-muted">{{ 'sections.main_search.empty' | t }}</p>
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <p class="main-search__count text-muted">{{ 'sections.main_search.start' | t }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_search.settings.products_per_page.label",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

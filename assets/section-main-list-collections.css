@@ -1,0 +1,72 @@
+/* The collections list: one photo card per collection, linked through its title. */
+.list-collections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-block: var(--space-15) var(--section-gap);
+}
+
+.list-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-collections__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.list-collections__media {
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-2);
+}
+
+.list-collections__title {
+  font-family: var(--font-heading-family);
+  font-size: var(--display-sm);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.25;
+}
+
+.list-collections__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the card, so the photo is clickable too. */
+.list-collections__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.list-collections__link:focus-visible {
+  box-shadow: none;
+}
+
+.list-collections__link:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
+.list-collections__card:hover .list-collections__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (width < 990px) {
+  .list-collections {
+    padding-block: var(--space-12) var(--section-gap);
+  }
+
+  .list-collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-5);
+  }
+}

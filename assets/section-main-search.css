@@ -1,0 +1,44 @@
+/* Search results: the search form, the result count and the product grid. */
+.main-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-block: var(--space-15) var(--section-gap);
+}
+
+.main-search__form {
+  display: flex;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.main-search__input {
+  flex: 1;
+}
+
+.main-search__count {
+  font-size: var(--font-size-lg);
+}
+
+.main-search__grid {
+  --grid-columns: 4;
+
+  margin-bottom: var(--space-13);
+}
+
+.main-search__empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-10) var(--space-17);
+}
+
+@media (width < 990px) {
+  .main-search {
+    padding-block: var(--space-12) var(--section-gap);
+  }
+
+  .main-search__grid {
+    --grid-columns: 2;
+  }
+}
