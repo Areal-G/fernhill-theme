@@ -47,6 +47,7 @@
 
 .header__nav-link {
   color: var(--color-ink);
+  white-space: nowrap;
   font-size: var(--font-size-lg);
   font-weight: var(--weight-medium);
   text-decoration: none;
@@ -194,6 +195,17 @@
   color: var(--color-ink);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+}
+
+/* Small laptops: tighter spacing, so the staff allowance fits beside the menu without wrapping it. */
+@media (990px <= width < 1200px) {
+  .header {
+    gap: var(--space-10);
+  }
+
+  .header__nav-list {
+    gap: var(--space-9);
+  }
 }
 
 /* Phones and small tablets: menu drawer on the left, logo in the middle (board S8). */
