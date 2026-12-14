@@ -3,6 +3,7 @@
 {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
 {{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-facets.js' | asset_url }}" defer></script>
 
 {%- comment -%} Shopify leaves collection.sort_by empty when the URL has no sort_by parameter. {%- endcomment -%}
 {%- liquid
