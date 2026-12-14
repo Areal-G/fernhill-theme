@@ -6,7 +6,8 @@ import type { Theme } from './render-page.ts';
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
 export const PREVIEW_DIR = path.join(REPO_ROOT, 'preview');
-export const MANIFEST_FILE = path.join(PREVIEW_DIR, 'routes.json');
+export const MANIFEST_NAME = 'routes.json';
+export const MANIFEST_FILE = path.join(PREVIEW_DIR, MANIFEST_NAME);
 
 export function loadTheme(root = REPO_ROOT): Theme {
   const translations = JSON.parse(readFileSync(path.join(root, 'locales/en.default.json'), 'utf8')) as Translations;

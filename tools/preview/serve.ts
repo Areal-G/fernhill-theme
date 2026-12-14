@@ -12,7 +12,7 @@ import { MANIFEST_FILE, PREVIEW_DIR, REPO_ROOT } from './theme.ts';
 
 export const DEFAULT_PORT = 4318;
 
-const CONTENT_TYPES: Record<string, string> = {
+export const CONTENT_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -24,7 +24,7 @@ const CONTENT_TYPES: Record<string, string> = {
 };
 
 /** URL prefix → folder it serves from. */
-const STATIC_FOLDERS: [string, string][] = [
+export const STATIC_FOLDERS: [string, string][] = [
   ['/assets/', path.join(REPO_ROOT, 'assets')],
   ['/images/', path.join(FIXTURES_DIR, 'images')],
   ['/fonts/fraunces/', path.join(REPO_ROOT, 'node_modules/@fontsource-variable/fraunces/files')],
