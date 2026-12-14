@@ -335,6 +335,10 @@ function pageRenderer(route: Route, fixtures: Fixtures, theme: Theme): PageRende
   }
   const queryString = query.toString();
   const customer = store.customer(route.customer ?? null);
+  const order = route.order === undefined ? undefined : customer?.orders.find((item) => item.name === route.order);
+  if (route.order !== undefined && !order) {
+    throw new Error(`Route ${route.name}: the customer has no order "${route.order}"`);
+  }
   const settings = themeSettings(theme, resources);
   const title =
     route.title ??
@@ -378,7 +382,7 @@ function pageRenderer(route: Route, fixtures: Fixtures, theme: Theme): PageRende
       available_languages: [],
     },
     powered_by_link: '<a target="_blank" rel="nofollow" href="https://www.shopify.com">Powered by Shopify</a>',
-    ...Object.fromEntries(Object.entries(objects).filter(([, value]) => value !== undefined)),
+    ...Object.fromEntries(Object.entries({ ...objects, order }).filter(([, value]) => value !== undefined)),
   };
 
   return new PageRenderer(
