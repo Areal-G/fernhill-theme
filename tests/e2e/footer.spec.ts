@@ -20,8 +20,10 @@ test('lists three link columns under their headings', async ({ page }) => {
   ]);
 });
 
-test('says it is a demo store', async ({ page }) => {
-  await expect(page.getByRole('contentinfo')).toContainText('Fernhill Supply Co. · a demo store');
+test('ends with the shop name and year, with no demo wording', async ({ page }) => {
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText(`© ${String(new Date().getFullYear())} Fernhill Supply Co.`);
+  await expect(footer).not.toContainText(/demo/i);
 });
 
 test('asks for an email before joining the newsletter', async ({ page }) => {

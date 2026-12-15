@@ -88,7 +88,7 @@
       }
     },
     "footer": {
-      "copyright": "© {{ year }} {{ shop }} · a demo store",
+      "copyright": "© {{ year }} {{ shop }}",
       "email_error": "Enter an email address like name@example.com.",
       "email_label": "Email",
       "email_placeholder": "Email for new drops",

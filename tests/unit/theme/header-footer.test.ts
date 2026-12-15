@@ -132,9 +132,10 @@ describe('footer', () => {
     expect(html).toContain(`role="status">Thanks. You're on the list for new drops.</p>`);
   });
 
-  it('ends with the demo store line and the legal menu', async () => {
+  it('ends with the copyright line and the legal menu', async () => {
     const html = await part('footer');
-    expect(html).toContain(`© ${String(new Date().getFullYear())} Fernhill Supply Co. · a demo store`);
+    expect(html).toContain(`© ${String(new Date().getFullYear())} Fernhill Supply Co.<`);
+    expect(html).not.toMatch(/demo store/i);
     expect(html).toContain('<nav aria-label="Legal"><ul class="footer__legal" role="list">');
     expect(html).toContain('>Accessibility</a>');
   });
