@@ -10,7 +10,7 @@ import { loadRoutes } from '../preview/routes/index.ts';
 import { STATIC_FOLDERS } from '../preview/serve.ts';
 import { REPO_ROOT, loadTheme } from '../preview/theme.ts';
 import { bagLabels, buildCartData, seedLines } from './cart-data.ts';
-import { demoRedirects, formatRedirects, PAGES_PREFIX, STAFF_COOKIE, type DemoPage } from './redirects.ts';
+import { demoRedirects, formatRedirects, PAGES_PREFIX, type DemoPage } from './redirects.ts';
 import { demoSite, viewOf, type View } from './routes.ts';
 
 export const DEMO_DIR = path.join(REPO_ROOT, 'dist');
@@ -26,7 +26,6 @@ export interface DemoPageEntry extends DemoPage {
 
 export interface PageSettings {
   view: View;
-  cookie: string;
   cartSectionId: string;
   cartDataUrl: string;
   pagesUrl: string;
@@ -36,6 +35,20 @@ export interface PageSettings {
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/** The Staff Store app's public demo: the admin where this shop's staff allowances and limits are set. */
+export const ADMIN_DEMO_URL = 'https://fernhill-store.arealjagema.com';
+
+export function demoBar(): string {
+  return [
+    '<aside class="demo-bar" aria-label="Staff view">',
+    '<div class="demo-bar__inner page-width">',
+    '<p class="demo-bar__text">',
+    'You’re signed in as a staff member, so you see staff uniforms, prices and your allowance. ',
+    `<a class="demo-bar__admin" href="${ADMIN_DEMO_URL}" target="_blank" rel="noreferrer">Admin side</a></p>`,
+    '</div></aside>',
+  ].join('');
 }
 
 const NOTE_REGION = '<div class="demo-note"><p class="demo-note__text" role="status" data-demo-note></p></div>';
@@ -53,7 +66,7 @@ function insertBefore(html: string, closing: string, content: string): string {
   return `${html.slice(0, at)}${content}${html.slice(at)}`;
 }
 
-/** Adds the demo's stylesheet, settings and script to a rendered page, with the region for its notes. */
+/** Adds the demo's stylesheet, settings and script to a rendered page, with the staff bar and the note region. */
 export function demoPageHtml(html: string, settings: PageSettings, isBag: boolean): string {
   const json = JSON.stringify(settings).replace(/</g, '\\u003c');
   const head = [
@@ -62,13 +75,15 @@ export function demoPageHtml(html: string, settings: PageSettings, isBag: boolea
     `<script type="application/json" id="DemoConfig">${json}</script>`,
     `<script src="${DEMO_FILES}demo.js" type="module"></script>`,
   ].join('');
-  const page = insertAfter(
+  let page = insertAfter(
     html,
     /<html\b[^>]*?(?=>)/,
     ` data-demo-view="${escapeHtml(settings.view)}" data-demo-pending`,
     'view',
   );
-  return insertBefore(insertBefore(page, '</head>', head), '</body>', NOTE_REGION);
+  page = insertBefore(page, '</head>', head);
+  page = insertAfter(page, /<a class="skip-link[^>]*>[\s\S]*?<\/a>/, demoBar(), 'staff bar');
+  return insertBefore(page, '</body>', NOTE_REGION);
 }
 
 function listFiles(folder: string): string[] {
@@ -136,7 +151,6 @@ export async function buildDemo(outDir = DEMO_DIR): Promise<DemoBuild> {
     const file = path.join(outDir, page.file);
     const settings: PageSettings = {
       view: page.view,
-      cookie: STAFF_COOKIE,
       cartSectionId: cartData.view.sectionId,
       cartDataUrl: `${DEMO_FILES}cart.json`,
       pagesUrl: `${DEMO_FILES}pages.json`,

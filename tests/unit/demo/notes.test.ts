@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { handleForms, NOTES, showNote } from '../../../tools/demo/browser/notes.js';
+import { handleForms, handleSignOut, NOTES, showNote } from '../../../tools/demo/browser/notes.js';
 import { mount } from '../assets/support/mount.ts';
 
 const region = () => document.querySelector('[data-demo-note]');
@@ -76,12 +76,14 @@ describe('demo notes', () => {
     }
   });
 
-  it('hands sign-in forms to the sign-in handler', () => {
-    mount(form('customer_login'));
-    const signIn = vi.fn();
-    stop = handleForms(document, { signIn });
-    submit();
-    expect(signIn).toHaveBeenCalledWith(document.querySelector('form'));
+  it('keeps Sign out on the page with a note', () => {
+    mount('<a href="/account/logout">Sign out</a><p data-demo-note></p>');
+    stop = handleSignOut(document);
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    document.querySelector('a')?.dispatchEvent(event);
+    vi.advanceTimersByTime(50);
+    expect(event.defaultPrevented).toBe(true);
+    expect(region()?.textContent).toBe(NOTES.signOut);
   });
 
   it('lets forms that only read, such as search, go ahead', () => {

@@ -3,9 +3,6 @@
 // Only the parts of the format the demo uses are read; anything else is refused rather than half-supported.
 import type { View } from './routes.ts';
 
-/** Present only while a visitor views the shop as a staff member. Netlify matches cookies by name. */
-export const STAFF_COOKIE = 'fernhill_demo_staff';
-
 /** Folder the rendered pages are written to; /_/<route name> opens any of them, as in the preview server. */
 export const PAGES_PREFIX = '/_/';
 
@@ -19,12 +16,9 @@ export const ALIASES: { from: string; to: string }[] = [
   { from: '/collections/all', to: '/collections' },
 ];
 
-/** Where a signed-out visitor goes for a page only a signed-in customer has. */
-export const SIGN_IN_PATH = '/account/login';
-
-/** Pages Shopify skips for a customer who is already signed in. */
+/** Pages Shopify skips for a customer who is already signed in, as every visitor to the demo is. */
 export const SIGNED_IN_ALIASES: { from: string; to: string }[] = [
-  { from: SIGN_IN_PATH, to: '/account' },
+  { from: '/account/login', to: '/account' },
   { from: '/account/register', to: '/account' },
 ];
 
@@ -35,8 +29,6 @@ export interface RedirectRule {
   to: string;
   status: RedirectStatus;
   force: boolean;
-  /** Cookie names; the rule applies when the request has any of them. */
-  cookies: string[];
 }
 
 export interface DemoPage {
@@ -54,49 +46,32 @@ function pick(pages: DemoPage[], view: View): DemoPage | undefined {
 }
 
 /**
- * Shopify's redirects first, then one rule per route name, then for each storefront path the staff page (for
- * visitors with the staff cookie) and the shopper page. A path that only signed-in staff have sends shoppers to sign in. Every rule is forced,
- * so a file of the same name never shadows it.
+ * Shopify's redirects first, then one rule per route name, then for each storefront path the page a signed-in
+ * staff member sees, or the shopper page where staff have no version of their own. Every visitor sees the
+ * staff shop. Every rule is forced, so a file of the same name never shadows it.
  */
 export function demoRedirects(pages: DemoPage[], notFoundFile: string): RedirectRule[] {
-  const rules: RedirectRule[] = [
-    ...ALIASES.map(({ from, to }) => ({ from, to, status: 302 as const, force: true, cookies: [] })),
-    ...SIGNED_IN_ALIASES.map(({ from, to }) => ({
-      from,
-      to,
-      status: 302 as const,
-      force: true,
-      cookies: [STAFF_COOKIE],
-    })),
-  ];
+  const rules: RedirectRule[] = [...ALIASES, ...SIGNED_IN_ALIASES].map(({ from, to }) => ({
+    from,
+    to,
+    status: 302 as const,
+    force: true,
+  }));
   for (const page of pages) {
-    rules.push({ from: `${PAGES_PREFIX}${page.name}`, to: page.file, status: 200, force: true, cookies: [] });
+    rules.push({ from: `${PAGES_PREFIX}${page.name}`, to: page.file, status: 200, force: true });
   }
   const byPath = new Map<string, DemoPage[]>();
   for (const page of pages) byPath.set(page.path, [...(byPath.get(page.path) ?? []), page]);
   for (const [path, group] of byPath) {
-    const shopper = pick(group, 'shopper');
-    const staff = pick(group, 'staff');
-    if (staff && staff.file !== shopper?.file) {
-      rules.push({ from: path, to: staff.file, status: 200, force: true, cookies: [STAFF_COOKIE] });
-    }
-    rules.push(
-      shopper
-        ? { from: path, to: shopper.file, status: 200, force: true, cookies: [] }
-        : { from: path, to: SIGN_IN_PATH, status: 302, force: true, cookies: [] },
-    );
+    const page = pick(group, 'staff') ?? pick(group, 'shopper');
+    if (page) rules.push({ from: path, to: page.file, status: 200, force: true });
   }
-  rules.push({ from: '/*', to: notFoundFile, status: 404, force: false, cookies: [] });
+  rules.push({ from: '/*', to: notFoundFile, status: 404, force: false });
   return rules;
 }
 
 export function formatRedirects(rules: RedirectRule[]): string {
-  const rows = rules.map((rule) => [
-    rule.from,
-    rule.to,
-    `${String(rule.status)}${rule.force ? '!' : ''}`,
-    ...(rule.cookies.length > 0 ? [`Cookie=${rule.cookies.join(',')}`] : []),
-  ]);
+  const rows = rules.map((rule) => [rule.from, rule.to, `${String(rule.status)}${rule.force ? '!' : ''}`]);
   const widths = [0, 1].map((column) => Math.max(...rows.map((row) => row[column]?.length ?? 0)));
   const lines = rows.map((row) =>
     row
@@ -116,17 +91,12 @@ export function parseRedirects(text: string): RedirectRule[] {
     if (line === '' || line.startsWith('#')) continue;
     const fail = (detail: string) => new Error(`_redirects line ${String(index + 1)}: ${detail}`);
     const [from, to, statusText = '301', ...conditions] = line.split(/\s+/);
+    if (conditions.length > 0) throw fail(`unsupported condition "${conditions.join(' ')}"`);
     if (!from?.startsWith('/') || !to || to.includes('=')) throw fail('the demo only uses "from to status" rules');
     const match = /^(\d{3})(!?)$/.exec(statusText);
     const status = Number(match?.[1]);
     if (!match || !STATUSES.has(status)) throw fail(`unsupported status "${statusText}"`);
-    const cookies: string[] = [];
-    for (const condition of conditions) {
-      const [key, value] = condition.split('=', 2);
-      if (key !== 'Cookie' || !value) throw fail(`unsupported condition "${condition}"`);
-      cookies.push(...value.split(','));
-    }
-    rules.push({ from, to, status: status as RedirectStatus, force: match[2] === '!', cookies });
+    rules.push({ from, to, status: status as RedirectStatus, force: match[2] === '!' });
   }
   return rules;
 }
@@ -159,21 +129,14 @@ export type Resolution =
   | { kind: 'missing' };
 
 /**
- * What Netlify sends for a path: the first rule whose path and conditions match wins, unless it is not forced
- * and a file already exists at the path. Without a matching rule, the file at the path or nothing.
+ * What Netlify sends for a path: the first rule whose path matches wins, unless it is not forced and a file
+ * already exists at the path. Without a matching rule, the file at the path or nothing.
  */
-export function resolve(
-  rules: RedirectRule[],
-  path: string,
-  cookieNames: Iterable<string>,
-  fileExists: (file: string) => boolean,
-): Resolution {
-  const cookies = new Set([...cookieNames].map((name) => name.toLowerCase()));
+export function resolve(rules: RedirectRule[], path: string, fileExists: (file: string) => boolean): Resolution {
   const ownFile: Resolution = fileExists(path) ? { kind: 'file', file: path, status: 200 } : { kind: 'missing' };
   for (const rule of rules) {
     const values = matchPath(rule.from, path);
     if (!values) continue;
-    if (rule.cookies.length > 0 && !rule.cookies.some((name) => cookies.has(name.toLowerCase()))) continue;
     if (!rule.force && ownFile.kind === 'file') return ownFile;
     const target = rule.to.replace(/:(\w+)/g, (match, name: string) => values.get(name) ?? match);
     if (rule.status === 301 || rule.status === 302) return { kind: 'redirect', location: target, status: rule.status };

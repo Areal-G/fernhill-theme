@@ -1,8 +1,8 @@
 // @ts-check
 
 /**
- * The demo store has no checkout and keeps no accounts, so forms that would leave the page get a short note
- * instead. The theme's own scripts run first: a form they already handled (the product form, a bag that is
+ * The demo has no checkout and keeps no accounts, so forms that would leave the page, and Sign out, get a
+ * short note instead. The theme's own scripts run first: a form they already handled (the product form, a bag that is
  * waiting for a fix) is left alone.
  */
 
@@ -10,6 +10,7 @@ export const NOTES = {
   checkout: 'Checkout is turned off on this site.',
   newsletter: 'Sign-ups are turned off on this site.',
   register: 'New accounts are turned off on this site.',
+  signOut: 'Signing out is turned off on this site.',
   recover: 'Password emails are turned off on this site.',
   address: 'Addresses are not saved on this site.',
   other: 'This form is turned off on this site.',
@@ -60,16 +61,10 @@ export function formType(form) {
 }
 
 /**
- * @typedef {object} FormHandlers
- * @property {(form: HTMLFormElement) => void} [signIn] - a customer_login form was sent
- */
-
-/**
  * @param {Document} doc
- * @param {FormHandlers} [handlers]
  * @returns {() => void} stops handling forms
  */
-export function handleForms(doc, handlers = {}) {
+export function handleForms(doc) {
   /** @param {SubmitEvent} event */
   const onSubmit = (event) => {
     const form = event.target;
@@ -78,9 +73,7 @@ export function handleForms(doc, handlers = {}) {
     event.preventDefault();
     const type = formType(form);
     const submitter = event.submitter;
-    if (type === 'customer_login' && handlers.signIn) {
-      handlers.signIn(form);
-    } else if (type === 'cart' && submitter instanceof HTMLButtonElement && submitter.name === 'checkout') {
+    if (type === 'cart' && submitter instanceof HTMLButtonElement && submitter.name === 'checkout') {
       showNote(doc, NOTES.checkout);
     } else {
       showNote(doc, FORM_NOTES[type] ?? NOTES.other);
@@ -89,5 +82,24 @@ export function handleForms(doc, handlers = {}) {
   doc.addEventListener('submit', onSubmit);
   return () => {
     doc.removeEventListener('submit', onSubmit);
+  };
+}
+
+/**
+ * Every visitor is the signed-in staff member, so the account's Sign out link shows a note and stays on the page.
+ * @param {Document} doc
+ * @returns {() => void} stops handling the link
+ */
+export function handleSignOut(doc) {
+  /** @param {MouseEvent} event */
+  const onClick = (event) => {
+    if (event.defaultPrevented || !(event.target instanceof Element)) return;
+    if (!event.target.closest('a[href="/account/logout"]')) return;
+    event.preventDefault();
+    showNote(doc, NOTES.signOut);
+  };
+  doc.addEventListener('click', onClick);
+  return () => {
+    doc.removeEventListener('click', onClick);
   };
 }

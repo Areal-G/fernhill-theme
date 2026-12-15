@@ -15,7 +15,6 @@ const SECTION = data.view.sectionId;
 const HEADER = 'sections--header-group__header';
 const config: DemoConfig = {
   view: 'staff',
-  cookie: 'fernhill_demo_staff',
   cartSectionId: SECTION,
   cartDataUrl: '/_demo/cart.json',
   pagesUrl: '/_demo/pages.json',

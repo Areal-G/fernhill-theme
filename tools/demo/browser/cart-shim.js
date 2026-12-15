@@ -15,7 +15,6 @@ import { SECTION_PARAM, findPage, pageFile } from './section-api.js';
  * The settings the demo build writes into each page (script#DemoConfig).
  * @typedef {object} DemoConfig
  * @property {string} view - "shopper" or "staff": who the page was rendered for
- * @property {string} cookie - the cookie that marks the staff view
  * @property {string} cartSectionId
  * @property {string} cartDataUrl
  * @property {string} pagesUrl

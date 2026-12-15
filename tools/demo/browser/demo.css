@@ -1,6 +1,6 @@
 /*
-  Styles for the parts only the public demo has, such as the note that replaces checkout. They use the
-  theme's tokens from base.css, so they follow the theme settings.
+  Styles for the parts only the public demo has: the staff bar above the shop and the note that
+  replaces checkout. They use the theme's tokens from base.css, so they follow the theme settings.
 */
 
 /* Until the stored bag is drawn, the page's sample bag stays out of sight. */
@@ -9,6 +9,35 @@
   html[data-demo-pending] [data-cart-count] {
     visibility: hidden;
   }
+}
+
+.demo-bar {
+  background: var(--color-paper);
+  border-bottom: var(--border-width) solid var(--color-line);
+  color: var(--color-ink);
+  font-size: var(--font-size-md);
+  line-height: 20px;
+}
+
+.demo-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-7);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.demo-bar__text {
+  color: var(--color-muted);
+}
+
+.demo-bar__admin {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .demo-note {

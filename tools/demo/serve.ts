@@ -1,5 +1,5 @@
 // Serves the built demo (dist/) the way Netlify does: files as they are, and the paths in _redirects through
-// the same rules, staff cookie included. Used by the demo's end-to-end tests and to try the demo locally.
+// the same rules. Used by the demo's end-to-end tests and to try the demo locally.
 // Usage: npm run demo:serve (port 4320, or DEMO_PORT).
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
@@ -9,13 +9,6 @@ import { DEMO_DIR } from './build.ts';
 import { parseRedirects, resolve } from './redirects.ts';
 
 export const DEFAULT_DEMO_PORT = 4320;
-
-export function cookieNames(header: string | undefined): string[] {
-  return (header ?? '')
-    .split(';')
-    .map((part) => part.split('=')[0]?.trim() ?? '')
-    .filter(Boolean);
-}
 
 export function demoHandler(root: string) {
   const rules = parseRedirects(readFileSync(path.join(root, '_redirects'), 'utf8'));
@@ -39,7 +32,7 @@ export function demoHandler(root: string) {
       response.writeHead(400).end('Bad path');
       return;
     }
-    const result = resolve(rules, pathname, cookieNames(request.headers.cookie), (file) => fileFor(file) !== undefined);
+    const result = resolve(rules, pathname, (file) => fileFor(file) !== undefined);
     switch (result.kind) {
       case 'redirect':
         response.writeHead(result.status, { Location: `${result.location}${url.search}` }).end();
