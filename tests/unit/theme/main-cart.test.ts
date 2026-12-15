@@ -54,8 +54,8 @@ describe('main-cart', () => {
     expect(html).toContain('<span>Subtotal</span><span>$102.00</span>');
     expect(html).toContain('<span>Shipping</span><span>Free</span>');
     expect(html).toContain('Paid from your allowance');
-    expect(html).toContain('<span>You pay</span><span>$102.00</span>');
-    expect(html.indexOf('Paid from your allowance')).toBeLessThan(html.indexOf('You pay'));
+    expect(html).toContain('<span>Total</span><span>$102.00</span>');
+    expect(html.indexOf('Paid from your allowance')).toBeLessThan(html.indexOf('<span>Total</span>'));
   });
 
   it('says shipping is worked out at checkout under $75, and leaves the app block empty for guests', async () => {
