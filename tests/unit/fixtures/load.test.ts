@@ -39,7 +39,7 @@ describe('the fixtures folder', () => {
   });
 
   it('reads the size of every photo', () => {
-    expect(fixtures.imageSizes.size).toBe(17);
+    expect(fixtures.imageSizes.size).toBe(18);
     for (const size of fixtures.imageSizes.values()) expect(size.width).toBeGreaterThan(0);
   });
 

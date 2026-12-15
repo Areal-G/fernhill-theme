@@ -50,9 +50,9 @@
   ],
   "images": [
     {
-      "file": "coat.jpg",
-      "alt": "White chef jacket with black piping",
-      "focal_point": "50% 42%"
+      "file": "jacket.jpg",
+      "alt": "A cook in the staff chef jacket holding a pan",
+      "focal_point": "50% 30%"
     }
   ],
   "metafields": {

@@ -68,11 +68,6 @@
       "focal_point": "50% 42%"
     },
     {
-      "file": "coat2.jpg",
-      "alt": "Close-up of the jacket buttons and collar",
-      "focal_point": "50% 40%"
-    },
-    {
       "file": "jacket.jpg",
       "alt": "A cook wearing the jacket in a kitchen",
       "focal_point": "50% 30%"
@@ -81,6 +76,11 @@
       "file": "prep.jpg",
       "alt": "A chef in the jacket plating at the pass",
       "focal_point": "70% 40%"
+    },
+    {
+      "file": "team.jpg",
+      "alt": "Cooks in the jacket working the line",
+      "focal_point": "50% 40%"
     }
   ],
   "metafields": {

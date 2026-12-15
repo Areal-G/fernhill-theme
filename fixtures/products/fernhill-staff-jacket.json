@@ -5,7 +5,7 @@
   "vendor": "Fernhill",
   "type": "Jacket",
   "tags": ["staff"],
-  "description": "<p>The team jacket in sage twill, embroidered with your restaurant's name.</p>",
+  "description": "<p>The team jacket in olive twill, embroidered with your restaurant's name.</p>",
   "created_at": "2026-09-01T09:00:00Z",
   "price": 5200,
   "options": [
@@ -13,8 +13,8 @@
       "name": "Colour",
       "values": [
         {
-          "name": "Sage",
-          "swatch": "#9fb39c"
+          "name": "Olive",
+          "swatch": "#6b6a45"
         }
       ]
     },
@@ -50,14 +50,14 @@
   ],
   "images": [
     {
-      "file": "jacket.jpg",
-      "alt": "A cook in the staff jacket holding a pan",
-      "focal_point": "50% 30%"
+      "file": "jacket-olive.jpg",
+      "alt": "The olive staff jacket, worn open over a white top",
+      "focal_point": "55% 40%"
     }
   ],
   "metafields": {
     "custom": {
-      "subtitle": "Sage twill · embroidered"
+      "subtitle": "Olive twill · embroidered"
     }
   }
 }

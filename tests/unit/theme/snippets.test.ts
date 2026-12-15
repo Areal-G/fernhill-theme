@@ -222,7 +222,7 @@ describe('product-card', () => {
     const html = await card('fernhill-staff-jacket', 'staff');
     expect(html).toContain('Staff only</span>');
     expect(html).toContain('<span class="price">$52</span>');
-    expect(html).toContain('Sage twill · embroidered');
+    expect(html).toContain('Olive twill · embroidered');
   });
 
   it('sizes its photo for a grid four across, two below 990px', async () => {

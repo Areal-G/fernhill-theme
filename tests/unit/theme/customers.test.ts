@@ -98,7 +98,7 @@ describe('customers/order', () => {
     expect(html).toContain('<a href="/account" class="customer__back link">Back to your account</a>');
     expect(html).toContain('<h1 class="customer__title heading">Order #1042</h1>');
     expect(html).toContain('Placed on November 18, 2026 · Paid · Fulfilled');
-    expect(html).toContain('Fernhill staff jacket</a><span class="customer-table__options">Sage · M</span>');
+    expect(html).toContain('Fernhill staff jacket</a><span class="customer-table__options">Olive · M</span>');
     expect(html).toMatch(/<td class="customer-table__number">2<\/td>/);
     expect(html).toContain(
       '<th scope="row" colspan="3">Total</th><td class="customer-table__number price">$142.00</td>',
